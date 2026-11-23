@@ -11,7 +11,12 @@ Belgilar: **VERIFIED** — kompilyatsiya qilinib testlar bilan tekshirilgan; **I
 - Zaxira formati: eski ilova (Gson) fayllari o'qiladi, yangi v2 format to'liq qaytadi, buzuq fayllar rad etiladi.
 - Statik tekshiruv (`tools/verify.py`): barcha R.string kalitlari, format argumentlari soni va turi, ichki importlar, opt-in'lar, BOM/NBSP, taqiqlangan konstruksiyalar, Room migration, yml ASCII — 0 xato.
 
-## IMPLEMENTED-UNVERIFIED (CI build kutilmoqda)
+## VERIFIED (GitHub Actions, build-3)
+- `:app:assembleRelease` — APK yig'ildi va doimiy kalit bilan imzolandi (release `build-3`).
+- `:core:engine:test` va `:app:testReleaseUnitTest` — o'tdi.
+- `:app:lintRelease` — 0 xato (vidjetdagi RestrictedApi xatosi tuzatildi).
+
+## IMPLEMENTED-UNVERIFIED (kompilyatsiya qilingan, qurilmada hali sinalmagan)
 - Compose + Material 3 yangi dizayn (zumrad/oltin/qog'oz palitra, tungi rejim).
 - Bugun ekrani: kunlik vaqt maqsadi halqasi (standart 60 daqiqa), seriya, davom etish, tezlik, umumiy holat, e'tibor talab betlar, zaxira ogohlantirishi.
 - Mashq: reja tuzish, katta "O'qidim" tugmasi, har bir o'qish vaqti, bet o'rtachasiga nisbatan farq, pauza, bekor qilish, ekran o'chmaydi, yakuniy xulosa.
