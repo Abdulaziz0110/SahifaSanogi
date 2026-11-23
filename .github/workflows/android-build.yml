@@ -1,0 +1,148 @@
+name: Android build
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+  SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+  SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # If a project ZIP was uploaded to the repo root, unpack it synchronously:
+      # everything except .git, .github, signing and the ZIP itself is replaced.
+      - name: Sync project from ZIP
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=( ./*.zip )
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No ZIP in repo root, building sources as they are."
+            exit 0
+          fi
+          if [ ${#zips[@]} -gt 1 ]; then
+            echo "More than one ZIP in repo root: ${zips[*]}"
+            exit 1
+          fi
+          ZIP="${zips[0]}"
+          echo "Syncing from $ZIP"
+          TMP="$(mktemp -d)"
+          unzip -q "$ZIP" -d "$TMP"
+          SRC="$TMP"
+          entries=( "$TMP"/* "$TMP"/.[!.]* )
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then
+            SRC="${entries[0]}"
+          fi
+          if [ ! -f "$SRC/settings.gradle.kts" ] && [ ! -f "$SRC/settings.gradle" ]; then
+            echo "ZIP does not contain a Gradle project root"
+            exit 1
+          fi
+          ZIPNAME="$(basename "$ZIP")"
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name .git ! -name .github ! -name signing ! -name "$ZIPNAME" \
+            -exec rm -rf {} +
+          rsync -a --exclude ".git" --exclude ".github" --exclude "signing" "$SRC"/ ./
+          rm -rf "$TMP"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed after sync."
+          else
+            git commit -m "Sync sources from $ZIPNAME [skip ci]"
+            echo "SYNC_COMMITTED=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      # The signing key is created once and committed, so every next APK
+      # has the same signature and installs as an update.
+      - name: Create signing key on first run
+        run: |
+          set -euo pipefail
+          if [ -f signing/release.jks ]; then
+            echo "Signing key already exists."
+          else
+            mkdir -p signing
+            PASS="${SIGNING_STORE_PASSWORD:-sahifa-sanogi-key}"
+            ALIAS="${SIGNING_KEY_ALIAS:-sahifa}"
+            keytool -genkeypair -v \
+              -keystore signing/release.jks -storetype PKCS12 \
+              -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=Sahifa Sanogi, O=Abdulaziz, C=UZ"
+            git add signing/release.jks
+            git commit -m "Add release signing key [skip ci]"
+            echo "SYNC_COMMITTED=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Push bot commits
+        if: env.SYNC_COMMITTED == '1'
+        run: git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Build release APK
+        run: gradle :app:assembleRelease --stacktrace --no-daemon
+
+      - name: Rename APK
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/SahifaSanogi-${GITHUB_RUN_NUMBER}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SahifaSanogi-apk
+          path: out/*.apk
+          if-no-files-found: error
+
+      - name: Unit tests
+        run: gradle :core:engine:test :app:testReleaseUnitTest --no-daemon
+
+      - name: Lint
+        run: gradle :app:lintRelease --no-daemon
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            core/engine/build/reports/
+            core/engine/build/test-results/
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore

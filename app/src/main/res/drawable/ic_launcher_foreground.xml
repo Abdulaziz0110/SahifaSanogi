@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ochiq mushaf -->
+    <path
+        android:fillColor="#FBF7EE"
+        android:pathData="M54,44 C47,38 38,36 30,37 L30,72 C38,71 47,73 54,78 Z" />
+    <path
+        android:fillColor="#F3ECDD"
+        android:pathData="M54,44 C61,38 70,36 78,37 L78,72 C70,71 61,73 54,78 Z" />
+    <!-- Oltin muqova chizig'i -->
+    <path
+        android:fillColor="#E6C56A"
+        android:pathData="M53,44 L55,44 L55,78 L53,78 Z" />
+    <!-- Sakkiz qirrali yulduz (sanoq belgisi) -->
+    <path
+        android:fillColor="#E6C56A"
+        android:pathData="M54,22 L57.2,28.3 L64,26 L61.7,32.8 L68,36 L61.7,39.2 L64,46 L57.2,43.7 L54,50 L50.8,43.7 L44,46 L46.3,39.2 L40,36 L46.3,32.8 L44,26 L50.8,28.3 Z" />
+    <path
+        android:fillColor="#0F5B4E"
+        android:pathData="M54,31 A5,5 0 1,1 53.99,31 Z" />
+</vector>
