@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="brand_paper">#0C1412</color>
-    <color name="widget_background">#131E1B</color>
-    <color name="widget_text">#E7E3D8</color>
-    <color name="widget_text_secondary">#B7B2A5</color>
-    <color name="widget_accent">#8FD3BF</color>
-    <color name="widget_track">#24332E</color>
 </resources>

@@ -2,9 +2,4 @@
 <resources>
     <color name="brand_emerald">#0F5B4E</color>
     <color name="brand_paper">#FBF7EE</color>
-    <color name="widget_background">#F7F1E4</color>
-    <color name="widget_text">#1B1A17</color>
-    <color name="widget_text_secondary">#5E5A50</color>
-    <color name="widget_accent">#0F5B4E</color>
-    <color name="widget_track">#E3DACA</color>
 </resources>

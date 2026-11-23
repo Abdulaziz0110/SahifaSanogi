@@ -59,6 +59,8 @@ android {
         warningsAsErrors = false
         xmlReport = true
         htmlReport = true
+        textReport = true
+        textOutput = file("stdout")
     }
 
     packaging {

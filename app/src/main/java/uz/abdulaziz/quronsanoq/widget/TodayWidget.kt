@@ -3,6 +3,7 @@ package uz.abdulaziz.quronsanoq.widget
 import android.content.Context
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.GlanceTheme
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -21,7 +22,6 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import uz.abdulaziz.quronsanoq.MainActivity
 import uz.abdulaziz.quronsanoq.QuronApp
 import uz.abdulaziz.quronsanoq.R
@@ -55,38 +55,40 @@ class TodayWidget : GlanceAppWidget() {
         val progress = (minutes.toFloat() / goal.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
 
         provideContent {
-            Column(
-                modifier = GlanceModifier
-                    .fillMaxSize()
-                    .background(R.color.widget_background)
-                    .cornerRadius(R.dimen.widget_corner)
-                    .padding(R.dimen.widget_padding)
-                    .clickable(actionStartActivity<MainActivity>()),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    style = TextStyle(color = ColorProvider(R.color.widget_text_secondary)),
-                    maxLines = 1
-                )
-                Text(
-                    text = minutesText,
-                    style = TextStyle(color = ColorProvider(R.color.widget_text), fontWeight = FontWeight.Bold),
-                    maxLines = 1
-                )
-                Spacer(modifier = GlanceModifier.height(R.dimen.widget_gap))
-                LinearProgressIndicator(
-                    progress = progress,
-                    modifier = GlanceModifier.fillMaxWidth(),
-                    color = ColorProvider(R.color.widget_accent),
-                    backgroundColor = ColorProvider(R.color.widget_track)
-                )
-                Spacer(modifier = GlanceModifier.height(R.dimen.widget_gap))
-                Text(
-                    text = streakText,
-                    style = TextStyle(color = ColorProvider(R.color.widget_text_secondary)),
-                    maxLines = 1
-                )
+            GlanceTheme {
+                Column(
+                    modifier = GlanceModifier
+                        .fillMaxSize()
+                        .background(GlanceTheme.colors.surface)
+                        .cornerRadius(R.dimen.widget_corner)
+                        .padding(R.dimen.widget_padding)
+                        .clickable(actionStartActivity<MainActivity>()),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = title,
+                        style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant),
+                        maxLines = 1
+                    )
+                    Text(
+                        text = minutesText,
+                        style = TextStyle(color = GlanceTheme.colors.onSurface, fontWeight = FontWeight.Bold),
+                        maxLines = 1
+                    )
+                    Spacer(modifier = GlanceModifier.height(R.dimen.widget_gap))
+                    LinearProgressIndicator(
+                        progress = progress,
+                        modifier = GlanceModifier.fillMaxWidth(),
+                        color = GlanceTheme.colors.primary,
+                        backgroundColor = GlanceTheme.colors.surfaceVariant
+                    )
+                    Spacer(modifier = GlanceModifier.height(R.dimen.widget_gap))
+                    Text(
+                        text = streakText,
+                        style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant),
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
