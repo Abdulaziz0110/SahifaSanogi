@@ -122,11 +122,31 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk "out/SahifaSanogi-${GITHUB_RUN_NUMBER}.apk"
 
-      - name: Upload APK
+      # Release assets do not count against the Actions artifact storage quota,
+      # and can be downloaded on the phone as a plain .apk file.
+      - name: Publish APK as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" out/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$(git rev-parse HEAD)" \
+            --title "Sahifa Sanogi build ${GITHUB_RUN_NUMBER}" \
+            --notes "APK from commit $(git rev-parse --short HEAD). Install over the previous build."
+          # keep only the 5 newest build releases
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' \
+            | grep '^build-' | sort -t- -k2 -n -r | tail -n +6 \
+            | while read -r old; do gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; done
+
+      - name: Upload APK artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: SahifaSanogi-apk
           path: out/*.apk
+          retention-days: 7
           if-no-files-found: error
 
       - name: Unit tests
@@ -137,9 +157,11 @@ jobs:
 
       - name: Upload reports
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: reports
+          retention-days: 7
           path: |
             core/engine/build/reports/
             core/engine/build/test-results/
