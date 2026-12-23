@@ -12,11 +12,6 @@ concurrency:
   group: android-build-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-  SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-  SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -88,33 +83,32 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      # The signing key is created once and committed, so every next APK
-      # has the same signature and installs as an update.
-      - name: Create signing key on first run
-        run: |
-          set -euo pipefail
-          if [ -f signing/release.jks ]; then
-            echo "Signing key already exists."
-          else
-            mkdir -p signing
-            PASS="${SIGNING_STORE_PASSWORD:-sahifa-sanogi-key}"
-            ALIAS="${SIGNING_KEY_ALIAS:-sahifa}"
-            keytool -genkeypair -v \
-              -keystore signing/release.jks -storetype PKCS12 \
-              -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=Sahifa Sanogi, O=Abdulaziz, C=UZ"
-            git add signing/release.jks
-            git commit -m "Add release signing key [skip ci]"
-            echo "SYNC_COMMITTED=1" >> "$GITHUB_ENV"
-          fi
-
       - name: Push bot commits
         if: env.SYNC_COMMITTED == '1'
         run: git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Build release APK
         run: gradle :app:assembleRelease --stacktrace --no-daemon
+
+      # Kalit repoda shifrlangan (signing/kalit.p12.gpg), paroli faqat KALIT secret'ida.
+      # Secret bo'lmasa, build faqat sinov uchun: telefondagi ilova ustiga o'rnatilmaydi.
+      - name: Imzolash
+        id: imzo
+        env:
+          KALIT: ${{ secrets.KALIT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$KALIT" ]; then
+            echo "::warning::KALIT secret'i yo'q. Bu APK faqat sinov uchun, telefonga o'rnatmang."
+            echo "belgi=-SINOV" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for f in app/build/outputs/apk/release/*.apk; do
+            bash signing/imzola.sh "$f" "$RUNNER_TEMP/imzoli.apk"
+            mv "$RUNNER_TEMP/imzoli.apk" "$f"
+          done
+          echo "tayyor=1" >> "$GITHUB_OUTPUT"
 
       - name: Rename APK
         run: |
@@ -125,6 +119,7 @@ jobs:
       # Release assets do not count against the Actions artifact storage quota,
       # and can be downloaded on the phone as a plain .apk file.
       - name: Publish APK as GitHub Release
+        if: steps.imzo.outputs.tayyor == '1' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -144,7 +139,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: SahifaSanogi-apk
+          name: SahifaSanogi-apk${{ steps.imzo.outputs.belgi }}
           path: out/*.apk
           retention-days: 7
           if-no-files-found: error
