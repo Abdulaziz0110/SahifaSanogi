@@ -138,6 +138,7 @@ fun SearchScreen(onBack: () -> Unit, openReader: (page: Int, ayah: Int) -> Unit)
 
     // Klaviatura ochiq: natijalar ixcham (har biri 1 qator), shunda ekranga 5 tadan ko'p sig'adi
     val compact = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val arabicQuery = q.any { it in '\u0600'..'\u06FF' }
     Column(Modifier.fillMaxSize().imePadding()) {
         Row(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).padding(start = 4.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
@@ -201,15 +202,23 @@ fun SearchScreen(onBack: () -> Unit, openReader: (page: Int, ayah: Int) -> Unit)
                 }
             }
             items(r.ayahs, key = { "a" + it.id }) { a ->
-                val lines = if (compact) 1 else 2
                 Column(Modifier.fillMaxWidth().clickable { openReader(a.page, a.id) }.padding(horizontal = 20.dp, vertical = if (compact) 8.dp else 12.dp)) {
                     Text(stringResource(R.string.search_ayah_ref, a.surah, a.ayah, a.page), style = Sahifa.type.small, color = c.accent)
                     Spacer(Modifier.height(4.dp))
-                    QuranText(
-                        a.text, Sahifa.type.body.copy(fontFamily = QuranFont, fontSize = 21.sp, lineHeight = 38.sp, textDirection = TextDirection.Rtl),
-                        c.ink, Modifier.fillMaxWidth(), textAlign = TextAlign.Right, maxLines = lines, overflow = TextOverflow.Ellipsis
-                    )
-                    Text(a.uz, style = Sahifa.type.label, color = c.inkSoft, maxLines = lines, overflow = TextOverflow.Ellipsis)
+                    // Klaviatura ochiqda faqat mos kelgan tildagi bitta qator: arabcha so'z — oyat, lotincha — tarjima
+                    if (!compact || arabicQuery) {
+                        QuranText(
+                            a.text, Sahifa.type.body.copy(fontFamily = QuranFont, fontSize = 21.sp, lineHeight = if (compact) 32.sp else 38.sp, textDirection = TextDirection.Rtl),
+                            c.ink, Modifier.fillMaxWidth(), textAlign = TextAlign.Right, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (!compact || !arabicQuery) {
+                        val shown = remember(a.id, q, compact) { matchSnippet(a.uz, q, if (compact) 18 else 60) }
+                        Text(
+                            highlightMatch(shown, q, c.accent), style = Sahifa.type.label, color = if (compact) c.ink else c.inkSoft,
+                            maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
                 SDivider()
             }
@@ -227,4 +236,33 @@ private fun JumpRow(title: String, subtitle: String, onClick: () -> Unit) {
         trailing = { SIcon(R.drawable.ic_chevron, tint = c.inkSoft) },
         onClick = onClick
     )
+}
+
+/** Topilgan so'z qatorda ko'rinsin: undan oldingi uzun qism "…" bilan qisqartiriladi. */
+internal fun matchSnippet(text: String, query: String, before: Int): String {
+    val q = query.trim()
+    if (q.length < 2) return text
+    val i = text.indexOf(q, ignoreCase = true)
+    if (i < 0 || i <= before + 6) return text
+    val cut = text.lastIndexOf(' ', i - before)
+    val start = if (cut < 0) 0 else cut + 1
+    return if (start == 0) text else "\u2026" + text.substring(start)
+}
+
+/** Topilgan so'zni qalin va rangli qiladi (ko'pi bilan 3 marta). */
+internal fun highlightMatch(text: String, query: String, color: androidx.compose.ui.graphics.Color): androidx.compose.ui.text.AnnotatedString {
+    val q = query.trim()
+    return androidx.compose.ui.text.buildAnnotatedString {
+        append(text)
+        if (q.length < 2) return@buildAnnotatedString
+        var from = 0
+        var n = 0
+        while (n < 3) {
+            val i = text.indexOf(q, from, ignoreCase = true)
+            if (i < 0) break
+            addStyle(androidx.compose.ui.text.SpanStyle(color = color, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), i, i + q.length)
+            from = i + q.length
+            n++
+        }
+    }
 }

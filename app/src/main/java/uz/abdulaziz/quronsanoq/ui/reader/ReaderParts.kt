@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -103,11 +104,19 @@ fun ReaderTopBar(
     Column(Modifier.fillMaxWidth().background(bar).windowInsetsPadding(WindowInsets.statusBars)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconAction(R.drawable.ic_back, stringResource(R.string.cd_back), onBack, tint = c.onCover)
-            Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-                FitText(stringResource(R.string.page_n, page), Sahifa.type.name, c.onCover, minScale = 0.7f)
+            BoxWithConstraints(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                 val count = ui.counts[page] ?: 0
                 val target = ui.settings?.targetCount ?: 20
-                FitText(stringResource(R.string.reader_count, count, target), Sahifa.type.small, c.goldBright, minScale = 0.75f)
+                // Tor joyda (kichik ekran, katta yozuv) "O'qildi:" so'zisiz qisqa shakl
+                val countText = if (maxWidth < 120.dp) {
+                    stringResource(R.string.reader_count_short, count, target)
+                } else {
+                    stringResource(R.string.reader_count, count, target)
+                }
+                Column {
+                    FitText(stringResource(R.string.page_n, page), Sahifa.type.name, c.onCover, minScale = 0.7f)
+                    FitText(countText, Sahifa.type.small, c.goldBright, minScale = 0.75f)
+                }
             }
             IconAction(R.drawable.ic_translate, stringResource(R.string.reader_translation), onTranslation, tint = if (translation) c.goldBright else c.onCover)
             IconAction(if (hideMode) R.drawable.ic_eye_off else R.drawable.ic_eye, stringResource(R.string.reader_hide), onHide, tint = if (hideMode) c.goldBright else c.onCover)
@@ -148,24 +157,45 @@ fun ReaderBottomBar(
                 colors = SliderDefaults.colors(thumbColor = c.goldBright, activeTrackColor = c.goldBright, inactiveTrackColor = c.onCoverSoft.copy(alpha = 0.35f))
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            val hp = ui.hifz[page]
-            // Holat belgisi qolgan joyni oladi (tor ekranda kichrayadi), asosiy tugma doim to'liq ko'rinadi
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                Box(Modifier.clip(CircleShape).clickable(onClick = onHifz)) {
-                    StatusTag(hp?.status ?: HifzStatus.NONE, hp?.weak ?: false)
-                }
+        val hp = ui.hifz[page]
+        val status: @Composable () -> Unit = {
+            Box(Modifier.clip(CircleShape).clickable(onClick = onHifz)) {
+                StatusTag(hp?.status ?: HifzStatus.NONE, hp?.weak ?: false)
             }
-            Spacer(Modifier.width(8.dp))
+        }
+        val listen: @Composable () -> Unit = {
             IconAction(R.drawable.ic_headphones, stringResource(R.string.reader_listen), onPlay, tint = c.onCover, background = c.coverDeep)
-            Spacer(Modifier.width(10.dp))
+        }
+        val read: @Composable (Modifier) -> Unit = { m ->
             PrimaryButton(
                 text = stringResource(R.string.reader_read_plus),
                 onClick = onRead,
+                modifier = m,
                 icon = R.drawable.ic_check,
                 container = c.goldBright,
                 content = c.coverDeep
             )
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth < 340.dp) {
+                // Tor ekran: holat va tinglash tepada, asosiy tugma butun eniga — hech biri qisilmaydi
+                Column {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { status() }
+                        listen()
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    read(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { status() }
+                    Spacer(Modifier.width(8.dp))
+                    listen()
+                    Spacer(Modifier.width(10.dp))
+                    read(Modifier)
+                }
+            }
         }
     }
 }

@@ -131,6 +131,7 @@ S = {
     "search_ayah_ref": "%1$d:%2$d · %3$d-bet",
     # o'quvchi
     "reader_count": "O'qildi: %1$d / %2$d",
+    "reader_count_short": "%1$d / %2$d",
     "reader_translation": "Tarjima",
     "reader_hide": "Yodlash sinovi",
     "reader_bookmark": "Betni saqlash",
@@ -175,7 +176,7 @@ S = {
     "repeat_range_sub": "necha marta takrorlansin",
     # bosma mushaf shrifti
     "font_pack_title": "Aniq bosma mushaf",
-    "font_pack_sub": "Qog'oz Madina mushafidagi bilan bir xil harflar (604 bet shrifti, ≈55 MB, bir marta yuklanadi)",
+    "font_pack_sub": "Qog'oz Madina mushafidagi bilan bir xil harflar (604 bet shrifti, ≈53 MB, bir marta yuklanadi)",
     "font_pack_download": "Yuklab olish",
     "font_pack_connecting": "Ulanmoqda…",
     "font_pack_downloading": "Yuklanmoqda: %1$d%% · %2$d / %3$d MB",

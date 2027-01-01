@@ -22,8 +22,9 @@ Belgilar: **VERIFIED** — shu yerda yoki GitHub Actions'da test/yig'ish bilan t
 
 ### Android
 - Room 2 → 3 migratsiyasi: Robolectric testida eski v2 baza (aynan eski sxema) ochilib, betlar, o'qishlar va sessiyalar saqlangani tekshirildi.
-- `:app:compileDebugKotlin`, `:app:assembleRelease`, `:app:lintRelease` — shu yerda o'tdi (GitHub Actions natijasi pastda).
-- Emulyatorsiz rasmlar (Robolectric, `Shots.kt`): yorug', qorong'i, 320 dp + 130% yozuv, klaviatura ochiq (qidiruv), bo'sh holat — hamma asosiy ekran.
+- `:app:assembleRelease`, `:app:lintRelease` (0 xato), `:app:testReleaseUnitTest` — shu yerda o'tdi.
+- GitHub Actions (run 8): build → test → lint → imzolash → `test-8` pre-release (`SahifaSanogi.apk` + `version.json`) — hammasi o'tdi. Aniq mushaf shrifti release'i `mushaf-v1` yaratildi: `mushaf-v1.zip` 53 107 226 bayt, 604 fayl, SHA-256 `mushaf-v1.json`da.
+- Emulyatorsiz rasmlar (Robolectric, `Shots.kt`, 9 ta sinov klassi): yorug', qorong'i, 320 dp + 130% yozuv, klaviatura ochiq (qidiruvda 7 natija ko'rinadi), bo'sh holat — hamma asosiy ekran; oyat raqamlari bezak ichida to'g'ri tartibda (`ShotsAyahMark`).
 - `tools/verify.py`: R.string kalitlari, format argumentlari, importlar, opt-in'lar, taqiqlangan konstruksiyalar, PendingIntent, yml ASCII, repoda sir yo'qligi — 0 xato.
 
 ## IMPLEMENTED-UNVERIFIED (telefonda sinalmagan)

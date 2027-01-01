@@ -45,7 +45,8 @@ Kontrast: `tools/gen_theme.py` 30 juftni tekshiradi, hammasi ≥ 4.5:1.
 - [x] Sanoq (eski Betlar), Mashq (haqiqiy bet bilan), Statistika, Sozlamalar
 - [x] Dialoglar (SahifaDialog), vidjet, ilova belgisi (gen_launcher.py)
 - [x] Yangilovchi, Nima yangi, Muammoni nusxalash
-- [ ] Rasmlar: yorug', qorong'i, klaviatura, katta yozuv + 320 dp, bo'sh — Robolectric (`Shots.kt`, har klass alohida JVM)
+- [x] Rasmlar: yorug', qorong'i, klaviatura, katta yozuv + 320 dp, bo'sh — Robolectric (`Shots.kt`, har klass alohida JVM)
+- [ ] Haqiqiy telefonda sinash (eski 2.0 ustiga o'rnatish, audio, shrift yuklash, o'zi yangilanish)
 
 ## Ishni davom ettirish
 

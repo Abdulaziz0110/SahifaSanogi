@@ -36,7 +36,7 @@ sealed interface FontPackState {
 
 /**
  * Bosma Madina mushafi (1405-h.) bilan piksel-piksel bir xil ko'rinish uchun 604 ta bet shrifti (QCF V1).
- * Ilova hajmini oshirmaslik uchun ixtiyoriy: GitHub Release'dan (mushaf-v1) bir marta yuklab olinadi (≈55 MB).
+ * Ilova hajmini oshirmaslik uchun ixtiyoriy: GitHub Release'dan (mushaf-v1) bir marta yuklab olinadi (≈53 MB).
  * Release'ni workflow o'zi yasaydi; yonidagi mushaf-v1.json da SHA-256 va hajm bor — zip shu bilan tekshiriladi.
  * Uzilib qolsa, qolgan joyidan davom etadi.
  */
