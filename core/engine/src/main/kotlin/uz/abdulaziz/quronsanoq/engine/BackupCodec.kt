@@ -17,6 +17,27 @@ data class BackupReading(
     val readAt: Long
 )
 
+/** Saqlangan joy: [kind] 0 — oyat, 1 — bet, 2 — sura. */
+data class BackupBookmark(
+    val kind: Int,
+    val surah: Int,
+    val ayah: Int,
+    val page: Int,
+    val note: String,
+    val color: Int,
+    val createdAt: Long
+)
+
+data class BackupHifz(
+    val page: Int,
+    val status: Int,
+    val strength: Int,
+    val lastReviewDay: Long?,
+    val memorizedDay: Long?,
+    val reviews: Int,
+    val weak: Boolean
+)
+
 data class BackupData(
     val formatVersion: Int,
     val exportedAt: Long,
@@ -26,7 +47,10 @@ data class BackupData(
     val dailyGoalMinutes: Int?,
     val pages: List<BackupPage>,
     val sessions: List<BackupSession>,
-    val readings: List<BackupReading>
+    val readings: List<BackupReading>,
+    val bookmarks: List<BackupBookmark> = emptyList(),
+    val hifz: List<BackupHifz> = emptyList(),
+    val duaFavorites: List<String> = emptyList()
 )
 
 class BackupFormatException(message: String) : Exception(message)
@@ -34,12 +58,13 @@ class BackupFormatException(message: String) : Exception(message)
 /**
  * Zaxira formati.
  * v1 — eski ilova (Gson): targetCount, totalPages, khatmCount, pages[], exportedAt.
- * v2 — yangi: formatVersion=2, qo'shimcha dailyGoalMinutes, sessions[], readings[].
+ * v2 — formatVersion=2, qo'shimcha dailyGoalMinutes, sessions[], readings[].
+ * v3 — saqlanganlar (bookmarks[]), yodlash holati (hifz[]), sevimli duolar (duaFavorites[]).
  * Eski v1 fayllar ham to'liq o'qiladi (juz raqami qayta hisoblanadi, shuning uchun saqlanmaydi).
  */
 object BackupCodec {
 
-    const val CURRENT_VERSION = 2
+    const val CURRENT_VERSION = 3
     const val MAX_TOTAL_PAGES = 2000
 
     fun encode(data: BackupData): String {
@@ -82,6 +107,33 @@ object BackupCodec {
                 )
             )
         })
+        root["bookmarks"] = JsonValue.Arr(data.bookmarks.map { b ->
+            JsonValue.Obj(
+                linkedMapOf(
+                    "kind" to JsonValue.Num(b.kind.toLong()),
+                    "surah" to JsonValue.Num(b.surah.toLong()),
+                    "ayah" to JsonValue.Num(b.ayah.toLong()),
+                    "page" to JsonValue.Num(b.page.toLong()),
+                    "note" to JsonValue.Str(b.note),
+                    "color" to JsonValue.Num(b.color.toLong()),
+                    "createdAt" to JsonValue.Num(b.createdAt)
+                )
+            )
+        })
+        root["hifz"] = JsonValue.Arr(data.hifz.map { h ->
+            JsonValue.Obj(
+                linkedMapOf(
+                    "page" to JsonValue.Num(h.page.toLong()),
+                    "status" to JsonValue.Num(h.status.toLong()),
+                    "strength" to JsonValue.Num(h.strength.toLong()),
+                    "lastReviewDay" to (h.lastReviewDay?.let { JsonValue.Num(it) } ?: JsonValue.Null),
+                    "memorizedDay" to (h.memorizedDay?.let { JsonValue.Num(it) } ?: JsonValue.Null),
+                    "reviews" to JsonValue.Num(h.reviews.toLong()),
+                    "weak" to JsonValue.Bool(h.weak)
+                )
+            )
+        })
+        root["duaFavorites"] = JsonValue.Arr(data.duaFavorites.map { JsonValue.Str(it) })
         return Json.write(JsonValue.Obj(root))
     }
 
@@ -139,6 +191,42 @@ object BackupCodec {
             BackupReading(sid, page, reqLong(o, "durationMillis").coerceAtLeast(0L), reqLong(o, "readAt"))
         } ?: emptyList()
 
+        val bookmarks = (f["bookmarks"] as? JsonValue.Arr)?.items?.map { item ->
+            val o = (item as? JsonValue.Obj)?.fields ?: throw BackupFormatException("bookmarks elementi noto'g'ri")
+            val kind = reqLong(o, "kind").toInt()
+            if (kind !in 0..2) throw BackupFormatException("saqlangan joy turi noto'g'ri: $kind")
+            BackupBookmark(
+                kind = kind,
+                surah = reqLong(o, "surah").toInt(),
+                ayah = reqLong(o, "ayah").toInt(),
+                page = reqLong(o, "page").toInt(),
+                note = (o["note"] as? JsonValue.Str)?.value ?: "",
+                color = (optLong(o, "color") ?: 0L).toInt(),
+                createdAt = optLong(o, "createdAt") ?: 0L
+            )
+        } ?: emptyList()
+
+        val hifzSeen = HashSet<Int>()
+        val hifz = (f["hifz"] as? JsonValue.Arr)?.items?.map { item ->
+            val o = (item as? JsonValue.Obj)?.fields ?: throw BackupFormatException("hifz elementi noto'g'ri")
+            val page = reqLong(o, "page").toInt()
+            if (page !in 1..totalPages) throw BackupFormatException("hifz beti noto'g'ri: $page")
+            if (!hifzSeen.add(page)) throw BackupFormatException("hifz takroriy bet: $page")
+            val status = reqLong(o, "status").toInt()
+            if (status !in 0..2) throw BackupFormatException("hifz holati noto'g'ri: $status")
+            BackupHifz(
+                page = page,
+                status = status,
+                strength = (optLong(o, "strength") ?: 1L).toInt().coerceIn(1, HifzPlanner.MAX_STRENGTH),
+                lastReviewDay = optLong(o, "lastReviewDay"),
+                memorizedDay = optLong(o, "memorizedDay"),
+                reviews = (optLong(o, "reviews") ?: 0L).toInt().coerceAtLeast(0),
+                weak = (o["weak"] as? JsonValue.Bool)?.value ?: false
+            )
+        } ?: emptyList()
+
+        val favorites = (f["duaFavorites"] as? JsonValue.Arr)?.items?.mapNotNull { (it as? JsonValue.Str)?.value } ?: emptyList()
+
         return BackupData(
             formatVersion = version,
             exportedAt = exportedAt,
@@ -148,7 +236,10 @@ object BackupCodec {
             dailyGoalMinutes = dailyGoal,
             pages = pages,
             sessions = sessions,
-            readings = readings
+            readings = readings,
+            bookmarks = bookmarks,
+            hifz = hifz,
+            duaFavorites = favorites.distinct()
         )
     }
 

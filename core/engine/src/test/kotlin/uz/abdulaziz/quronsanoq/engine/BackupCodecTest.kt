@@ -32,7 +32,7 @@ class BackupCodecTest {
     @Test
     fun roundTripV2() {
         val original = BackupData(
-            formatVersion = 2,
+            formatVersion = BackupCodec.CURRENT_VERSION,
             exportedAt = 1_800_000_000_000,
             targetCount = 10,
             totalPages = 604,
@@ -49,6 +49,32 @@ class BackupCodecTest {
         val back = BackupCodec.decode(text)
         assertEquals(original, back)
         assertTrue(text.contains("\"juz\":30"))
+    }
+
+    @Test
+    fun roundTripV3WithHifzAndBookmarks() {
+        val original = BackupData(
+            formatVersion = 3, exportedAt = 5, targetCount = 20, totalPages = 604, khatmCount = 0, dailyGoalMinutes = 60,
+            pages = listOf(BackupPage(1, 1, 1)), sessions = emptyList(), readings = emptyList(),
+            bookmarks = listOf(BackupBookmark(0, 2, 255, 42, "Oyatal kursiy", 1, 77), BackupBookmark(2, 36, 0, 440, "", 0, 78)),
+            hifz = listOf(BackupHifz(604, 2, 5, 20000, 19900, 12, false), BackupHifz(603, 1, 1, null, null, 0, true)),
+            duaFavorites = listOf("sayyid", "tong1")
+        )
+        assertEquals(original, BackupCodec.decode(BackupCodec.encode(original)))
+        val oldV2 = BackupCodec.decode("{\"formatVersion\":2,\"totalPages\":604,\"targetCount\":20,\"pages\":[{\"pageNumber\":1,\"readCount\":3}]}")
+        assertTrue(oldV2.hifz.isEmpty() && oldV2.bookmarks.isEmpty())
+        for (bad in listOf(
+            "{\"formatVersion\":3,\"totalPages\":604,\"targetCount\":20,\"pages\":[{\"pageNumber\":1,\"readCount\":3}],\"hifz\":[{\"page\":700,\"status\":2}]}",
+            "{\"formatVersion\":3,\"totalPages\":604,\"targetCount\":20,\"pages\":[{\"pageNumber\":1,\"readCount\":3}],\"hifz\":[{\"page\":1,\"status\":9}]}",
+            "{\"formatVersion\":3,\"totalPages\":604,\"targetCount\":20,\"pages\":[{\"pageNumber\":1,\"readCount\":3}],\"bookmarks\":[{\"kind\":5,\"surah\":1,\"ayah\":1,\"page\":1}]}"
+        )) {
+            try {
+                BackupCodec.decode(bad)
+                fail("Qabul qilinmasligi kerak edi: $bad")
+            } catch (e: BackupFormatException) {
+                // kutilgan
+            }
+        }
     }
 
     @Test

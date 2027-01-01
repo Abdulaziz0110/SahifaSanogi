@@ -1,4 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_theme.py yasaydi: qo'lda o'zgartirmang -->
 <resources>
-    <color name="brand_paper">#0C1412</color>
+    <color name="s_paper">#0E1412</color>
+    <color name="s_card">#18211E</color>
+    <color name="s_card_alt">#212C28</color>
+    <color name="s_line">#2E3B36</color>
+    <color name="s_ink">#EDE7D9</color>
+    <color name="s_ink_soft">#B4AD9E</color>
+    <color name="s_cover">#123B30</color>
+    <color name="s_cover_deep">#0B2A22</color>
+    <color name="s_on_cover">#F2EBD7</color>
+    <color name="s_on_cover_soft">#B8CCC2</color>
+    <color name="s_gold">#E4C477</color>
+    <color name="s_gold_bright">#E9CB84</color>
+    <color name="s_gold_tint">#3A3120</color>
+    <color name="s_accent">#7FCBAF</color>
+    <color name="s_on_accent">#0A2A21</color>
+    <color name="s_accent_tint">#1E3A31</color>
+    <color name="s_ribbon">#E86A73</color>
+    <color name="s_on_ribbon">#2A0A0D</color>
+    <color name="s_ribbon_tint">#3F2326</color>
+    <color name="s_learning">#8DB9E6</color>
+    <color name="s_learning_tint">#1E2E3E</color>
+    <color name="s_weak">#F0A069</color>
+    <color name="s_weak_tint">#3B2A1F</color>
+    <color name="s_done">#E4C477</color>
+    <color name="s_done_tint">#3A3120</color>
+    <color name="s_error">#F2B8B5</color>
+    <color name="s_page_paper">#101513</color>
+    <color name="s_page_ink">#E9E3D3</color>
+    <color name="s_page_frame">#B8974E</color>
+    <color name="s_page_highlight">#3E3A22</color>
+    <color name="s_page_test">#26302C</color>
 </resources>

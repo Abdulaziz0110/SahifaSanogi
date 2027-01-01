@@ -1,0 +1,1764 @@
+{
+ "version": 1,
+ "source": "Hisnul Muslim (Said al-Qahtoniy); Qur'on oyatlari mushaf bazasidan",
+ "categories": [
+  {
+   "id": "tong",
+   "title": "Tong zikrlari",
+   "icon": "sun_horizon"
+  },
+  {
+   "id": "kech",
+   "title": "Kechki zikrlar",
+   "icon": "moon_stars"
+  },
+  {
+   "id": "namoz",
+   "title": "Namozda",
+   "icon": "mosque"
+  },
+  {
+   "id": "namozdan",
+   "title": "Namozdan keyin",
+   "icon": "list_checks"
+  },
+  {
+   "id": "quran",
+   "title": "Qur'ondagi duolar",
+   "icon": "quran"
+  },
+  {
+   "id": "hofiz",
+   "title": "Tilovat va hifz",
+   "icon": "book_bookmark"
+  },
+  {
+   "id": "uyqu",
+   "title": "Uyqu va uyg'onish",
+   "icon": "moon"
+  },
+  {
+   "id": "kundalik",
+   "title": "Kundalik hayot",
+   "icon": "home"
+  },
+  {
+   "id": "ramazon",
+   "title": "Ro'za va Ramazon",
+   "icon": "calendar"
+  },
+  {
+   "id": "safar",
+   "title": "Safar",
+   "icon": "forward"
+  },
+  {
+   "id": "qiyin",
+   "title": "G'am va qiyinchilikda",
+   "icon": "heart"
+  },
+  {
+   "id": "istigfor",
+   "title": "Istig'for va tasbeh",
+   "icon": "sparkle"
+  },
+  {
+   "id": "bemor",
+   "title": "Bemor va marhumlar",
+   "icon": "hourglass"
+  },
+  {
+   "id": "tabiat",
+   "title": "Yomg'ir, shamol, oy",
+   "icon": "sun"
+  }
+ ],
+ "duas": [
+  {
+   "id": "tong_kursi",
+   "cat": "tong",
+   "title": "Oyatal kursi",
+   "ayah": "2:255",
+   "tr": "Allohu la ilaha illa huval hayyul qoyyum. La ta'xuzuhu sinatuv-va la navm. Lahu ma fis-samavati va ma fil arz. Man zallazi yashfa'u 'indahu illa bi iznih. Ya'lamu ma bayna aydihim va ma xolfahum. Va la yuhituna bi shay'im-min 'ilmihi illa bima sha'. Vasi'a kursiyyuhus-samavati val arz. Va la ya'uduhu hifzuhuma va huval 'aliyyul 'aziym.",
+   "src": "Nasoiy, Hokim",
+   "note": "Tongda o'qigan kishi kechgacha, kechqurun o'qigan tonggacha jinlardan himoyada bo'ladi."
+  },
+  {
+   "id": "tong_muavvizat",
+   "cat": "tong",
+   "title": "Ixlos, Falaq va Nos",
+   "ayah": "112:1-114:6",
+   "tr": "Qul huvallohu ahad. Allohus-somad. Lam yalid va lam yulad. Va lam yakun lahu kufuvan ahad.\nQul a'uzu bi robbil falaq. Min sharri ma xolaq. Va min sharri g'osiqin iza vaqob. Va min sharrin-naffasati fil 'uqod. Va min sharri hasidin iza hasad.\nQul a'uzu bi robbin-nas. Malikin-nas. Ilahin-nas. Min sharril vasvasil xonnas. Allazi yuvasvisu fi sudurin-nas. Minal jinnati van-nas.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Tong va kechda uch martadan o'qish hamma narsadan kifoya qiladi.",
+   "count": 3
+  },
+  {
+   "id": "tong_asbahna",
+   "cat": "tong",
+   "title": "Asbahna va asbahal mulku lillah",
+   "ar": "أَصْبَحْنا وَأَصْبَحَ المُلْكُ لله وَالحَمدُ لله، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير، رَبِّ أسْأَلُكَ خَيرَ ما في هذا اليوم وَخَيرَ ما بَعْدَه، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذا اليوم وَشَرِّ ما بَعْدَه، رَبِّ أَعوذُ بِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر",
+   "tr": "Asbahna va asbahal mulku lillah, valhamdu lillah. La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamd, va huva 'ala kulli shay'in qodir. Robbi as'aluka xoyro ma fi hazal yavmi va xoyro ma ba'dah, va a'uzu bika min sharri ma fi hazal yavmi va sharri ma ba'dah. Robbi a'uzu bika minal kasali va su'il kibar. Robbi a'uzu bika min 'azabin fin-nari va 'azabin fil qobr.",
+   "uz": "Tongga yetdik, mulk ham Allohniki bo'lib tongga yetdi. Hamd Allohgadir. Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir va U har narsaga qodirdir. Robbim, Sendan shu kunning yaxshiligini va undan keyingisining yaxshiligini so'rayman, shu kunning yomonligidan va undan keyingisining yomonligidan panoh so'rayman. Robbim, dangasalikdan va qarilikning yomonligidan panoh so'rayman. Robbim, do'zaxdagi azobdan va qabrdagi azobdan panoh so'rayman.",
+   "src": "Muslim"
+  },
+  {
+   "id": "tong_sayyid",
+   "cat": "tong",
+   "title": "Sayyidul istig'for",
+   "ar": "اللّهمَّ أَنْتَ رَبِّي لا إلهَ إلاّ أَنْتَ، خَلَقْتَني وَأَنا عَبْدُك، وَأَنا عَلى عَهْدِكَ وَوَعْدِكَ ما اسْتَطَعْت، أَعوذُ بِكَ مِنْ شَرِّ ما صَنَعْت، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبوءُ بِذَنْبي فَاغْفِرْ لي فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْتَ",
+   "tr": "Allohumma anta robbi, la ilaha illa ant. Xolaqtani va ana 'abduk, va ana 'ala 'ahdika va va'dika mastato't. A'uzu bika min sharri ma sona't. Abu'u laka bi ni'matika 'alayya, va abu'u bi zanbi, fag'firli, fa innahu la yag'firuz-zunuba illa ant.",
+   "uz": "Allohim, Sen mening Robbimsan, Sendan o'zga iloh yo'q. Meni Sen yaratding, men Sening bandangman. Qo'limdan kelgancha Senga bergan ahdim va va'damda turibman. Qilgan ishlarimning yomonligidan Senga panoh so'rayman. Menga bergan ne'matlaringni e'tirof etaman va gunohimni ham e'tirof etaman. Meni kechir, chunki gunohlarni Sendan boshqa hech kim kechirmaydi.",
+   "src": "Buxoriy",
+   "note": "Kim bunga ishonib tongda aytsa va kech kirmasdan vafot etsa, jannat ahlidandir."
+  },
+  {
+   "id": "tong_roziytu",
+   "cat": "tong",
+   "title": "Roziytu billahi robba",
+   "ar": "رَضيتُ بِاللهِ رَبَّاً وَبِالإسْلامِ ديناً وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
+   "tr": "Roziytu billahi robba, va bil islami dina, va bi Muhammadin sollallohu 'alayhi va sallama nabiyya.",
+   "uz": "Allohni Robb deb, Islomni din deb va Muhammad sollallohu alayhi vasallamni Payg'ambar deb rozi bo'ldim.",
+   "src": "Abu Dovud, Ahmad",
+   "count": 3
+  },
+  {
+   "id": "tong_ushhiduk",
+   "cat": "tong",
+   "title": "Allohni guvoh qilish",
+   "ar": "اللّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُك، وَأُشْهِدُ حَمَلَةَ عَرْشِك، وَمَلَائِكَتَكَ، وَجَميعَ خَلْقِك، أَنَّكَ أَنْتَ اللهُ لا إلهَ إلاّ أَنْتَ وَحْدَكَ لا شَريكَ لَك، وَأَنَّ مُحَمّداً عَبْدُكَ وَرَسولُك",
+   "tr": "Allohumma inni asbahtu ushhiduka va ushhidu hamalata 'arshika va mala'ikataka va jami'a xolqika annaka antallohu la ilaha illa anta vahdaka la sharika lak, va anna Muhammadan 'abduka va rosuluk.",
+   "uz": "Allohim, men tongga yetdim. Seni, Arshingni ko'taruvchilarni, farishtalaringni va barcha maxluqotingni guvoh qilamanki, albatta Sen Allohsan, Sendan o'zga iloh yo'q, yolg'izsan, sheriging yo'q va Muhammad Sening bandang va Rasulingdir.",
+   "src": "Abu Dovud",
+   "count": 4
+  },
+  {
+   "id": "tong_nimat",
+   "cat": "tong",
+   "title": "Ne'mat uchun shukr",
+   "ar": "اللّهُمَّ ما أَصْبَحَ بي مِنْ نِعْمَةٍ أَو بِأَحَدٍ مِنْ خَلْقِك، فَمِنْكَ وَحْدَكَ لا شريكَ لَك، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر",
+   "tr": "Allohumma ma asbaha bi min ni'matin av bi ahadin min xolqika fa minka vahdaka la sharika lak, fa lakal hamdu va lakash-shukr.",
+   "uz": "Allohim, menda yoki maxluqotingdan biror kishida tongda bo'lgan har bir ne'mat faqat yolg'iz Sendandir, sheriging yo'q. Hamd ham, shukr ham Sengadir.",
+   "src": "Abu Dovud",
+   "note": "Kim buni tongda aytsa, o'sha kunning shukrini ado etgan bo'ladi."
+  },
+  {
+   "id": "tong_hasbiy",
+   "cat": "tong",
+   "title": "Hasbiyallohu",
+   "ar": "حَسْبِيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ العَرْشِ العَظيم",
+   "tr": "Hasbiyallohu la ilaha illa huva, 'alayhi tavakkaltu va huva robbul 'arshil 'aziym.",
+   "uz": "Menga Alloh kifoya. Undan o'zga iloh yo'q. Unga tavakkal qildim. U ulug' Arshning Robbidir.",
+   "src": "Abu Dovud",
+   "count": 7
+  },
+  {
+   "id": "tong_bismillah",
+   "cat": "tong",
+   "title": "Hech narsa zarar bermaydi",
+   "ar": "بِسمِ اللهِ الذي لا يَضُرُّ مَعَ اسمِهِ شَيءٌ في الأرْضِ وَلا في السّماءِ وَهوَ السّميعُ العَليم",
+   "tr": "Bismillahillazi la yazurru ma'asmihi shay'un fil arzi va la fis-sama'i va huvas-sami'ul 'aliym.",
+   "uz": "Ismi bilan yerda ham, osmonda ham hech narsa zarar bera olmaydigan Allohning nomi bilan. U eshituvchi va biluvchidir.",
+   "src": "Abu Dovud, Termiziy",
+   "count": 3
+  },
+  {
+   "id": "tong_bika",
+   "cat": "tong",
+   "title": "Allohumma bika asbahna",
+   "ar": "اللّهُمَّ بِكَ أَصْبَحْنا وَبِكَ أَمْسَينا، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُور",
+   "tr": "Allohumma bika asbahna va bika amsayna, va bika nahya va bika namutu va ilaykan-nushur.",
+   "uz": "Allohim, Sening izning bilan tongga yetdik, Sening izning bilan kechga yetdik. Sening izning bilan yashaymiz va o'lamiz. Qayta tirilish ham Sening huzuringgadir.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "tong_fitra",
+   "cat": "tong",
+   "title": "Islom fitratida",
+   "ar": "أَصْبَحْنا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ",
+   "tr": "Asbahna 'ala fitratil islam, va 'ala kalimatil ixlos, va 'ala dini nabiyyina Muhammadin sollallohu 'alayhi va sallam, va 'ala millati abina Ibrohima hanifan muslima, va ma kana minal mushrikin.",
+   "uz": "Islom fitratida, ixlos kalimasida, Payg'ambarimiz Muhammad sollallohu alayhi vasallamning dinida va otamiz Ibrohimning haq yo'ldagi musulmon millatida tongga yetdik. U mushriklardan bo'lmagan edi.",
+   "src": "Ahmad"
+  },
+  {
+   "id": "tong_subhan_adad",
+   "cat": "tong",
+   "title": "Maxluqoti soni qadar tasbeh",
+   "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِه، وَرِضا نَفْسِه، وَزِنَةَ عَرْشِه، وَمِدادَ كَلِماتِه",
+   "tr": "Subhanallohi va bihamdihi 'adada xolqihi, va rizo nafsihi, va zinata 'arshihi, va midada kalimatih.",
+   "uz": "Allohni maxluqotining soni qadar, O'zi rozi bo'ladigan qadar, Arshining vazni qadar va so'zlarining siyohi qadar hamd bilan poklab yod etaman.",
+   "src": "Muslim",
+   "count": 3
+  },
+  {
+   "id": "tong_afiyat",
+   "cat": "tong",
+   "title": "Badanga salomatlik",
+   "ar": "اللّهُمَّ عافِني في بَدَني، اللّهُمَّ عافِني في سَمْعي، اللّهُمَّ عافِني في بَصَري، لا إلهَ إلاّ أَنْتَ",
+   "tr": "Allohumma 'afini fi badani, Allohumma 'afini fi sam'i, Allohumma 'afini fi basori, la ilaha illa ant.",
+   "uz": "Allohim, badanimga salomatlik ber. Allohim, quloqlarimga salomatlik ber. Allohim, ko'zlarimga salomatlik ber. Sendan o'zga iloh yo'q.",
+   "src": "Abu Dovud",
+   "count": 3
+  },
+  {
+   "id": "tong_kufr",
+   "cat": "tong",
+   "title": "Kufr va faqirlikdan panoh",
+   "ar": "اللّهُمَّ إِنّي أَعوذُ بِكَ مِنَ الْكُفر، وَالفَقْر، وَأَعوذُ بِكَ مِنْ عَذابِ القَبْر، لا إلهَ إلاّ أَنْتَ",
+   "tr": "Allohumma inni a'uzu bika minal kufri val faqr, va a'uzu bika min 'azabil qobr, la ilaha illa ant.",
+   "uz": "Allohim, kufrdan va faqirlikdan Sening panohingga qochaman, qabr azobidan Sening panohingga qochaman. Sendan o'zga iloh yo'q.",
+   "src": "Abu Dovud",
+   "count": 3
+  },
+  {
+   "id": "tong_afv",
+   "cat": "tong",
+   "title": "Afv va ofiyat so'rash",
+   "ar": "اللّهُمَّ إِنِّي أسْأَلُكَ العَفْوَ وَالعافِيةَ في الدُّنْيا وَالآخِرَة، اللّهُمَّ إِنِّي أسْأَلُكَ العَفْوَ وَالعافِيةَ في ديني وَدُنْيايَ وَأهْلي وَمالي، اللّهُمَّ اسْتُرْ عوْراتي وَآمِنْ رَوْعاتي، اللّهُمَّ احْفَظْني مِن بَينِ يَدَيَّ وَمِن خَلْفي وَعَن يَميني وَعَن شِمالي، وَمِن فَوْقي، وَأَعوذُ بِعَظَمَتِكَ أَن أُغْتالَ مِن تَحْتي",
+   "tr": "Allohumma inni as'alukal 'afva val 'afiyata fid-dunya val axiroh. Allohumma inni as'alukal 'afva val 'afiyata fi dini va dunyaya va ahli va mali. Allohummastur 'avroti va amin rav'ati. Allohummahfazni min bayni yadayya va min xolfi va 'an yamini va 'an shimali va min favqi, va a'uzu bi 'azomatika an ug'tala min tahti.",
+   "uz": "Allohim, Sendan dunyo va oxiratda afv va ofiyat so'rayman. Allohim, dinimda, dunyomda, ahlimda va molimda afv va ofiyat so'rayman. Allohim, aybimni yashir, qo'rquvlarimdan omonlikda qil. Allohim, meni oldimdan, ortimdan, o'ngimdan, chapimdan va tepamdan himoya qil. Ostimdan halok qilinishimdan ulug'liging bilan panoh so'rayman.",
+   "src": "Abu Dovud, Ibn Moja"
+  },
+  {
+   "id": "tong_yahayyu",
+   "cat": "tong",
+   "title": "Ya Hayyu ya Qoyyum",
+   "ar": "يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+   "tr": "Ya Hayyu ya Qoyyum, bi rohmatika astag'is, aslih li sha'ni kullahu va la takilni ila nafsi torfata 'ayn.",
+   "uz": "Ey Tirik, ey Qoyyum! Rahmating bilan yordam so'rayman. Barcha ishlarimni isloh qil va meni ko'z ochib-yumguncha ham o'z nafsimga topshirib qo'yma.",
+   "src": "Hokim, Nasoiy"
+  },
+  {
+   "id": "tong_alimal",
+   "cat": "tong",
+   "title": "Nafs va shayton yomonligidan",
+   "ar": "اللّهُمَّ عالِمَ الغَيْبِ وَالشّهادَةِ فاطِرَ السّماواتِ وَالأرْضِ رَبَّ كلِّ شَيءٍ وَمَليكَه، أَشْهَدُ أَنْ لا إِلهَ إِلاّ أَنْت، أَعوذُ بِكَ مِن شَرِّ نَفْسي وَمِن شَرِّ الشَّيْطانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلى نَفْسي سوءاً أَوْ أَجُرَّهُ إِلى مُسْلِم",
+   "tr": "Allohumma 'alimal g'oybi vash-shahadati, fatiros-samavati val arz, robba kulli shay'in va malikah. Ashhadu an la ilaha illa ant. A'uzu bika min sharri nafsi va min sharrish-shaytoni va shirkih, va an aqtarifa 'ala nafsi su'an av ajurrohu ila muslim.",
+   "uz": "Allohim, ey g'aybni ham, ko'rinib turganni ham biluvchi, osmonlar va yerni yaratuvchi, har narsaning Robbi va Egasi! Sendan o'zga iloh yo'q deb guvohlik beraman. Nafsimning yomonligidan, shaytonning yomonligi va shirkidan, o'zimga biror yomonlik qilishimdan yoki uni biror musulmonga yetkazishimdan Sening panohingga qochaman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "tong_salovat",
+   "cat": "tong",
+   "title": "Payg'ambarimizga salovat",
+   "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد",
+   "tr": "Allohumma solli va sallim va barik 'ala nabiyyina Muhammad.",
+   "uz": "Allohim, Payg'ambarimiz Muhammadga salovat, salom va baraka yo'lla.",
+   "src": "Tabaroniy",
+   "count": 10
+  },
+  {
+   "id": "tong_tahlil",
+   "cat": "tong",
+   "title": "La ilaha illallohu vahdahu",
+   "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+   "tr": "La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamdu va huva 'ala kulli shay'in qodir.",
+   "uz": "Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir. U har narsaga qodirdir.",
+   "src": "Buxoriy, Muslim",
+   "note": "Kuniga yuz marta aytgan kishiga o'nta qul ozod qilgan savobi beriladi, yuzta yaxshilik yoziladi, yuzta yomonligi o'chiriladi.",
+   "count": 100
+  },
+  {
+   "id": "tong_subhan",
+   "cat": "tong",
+   "title": "Subhanallohi va bihamdih",
+   "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ",
+   "tr": "Subhanallohi va bihamdih.",
+   "uz": "Allohni hamd bilan poklab yod etaman.",
+   "src": "Muslim",
+   "note": "Kim tongda va kechda yuz martadan aytsa, qiyomat kuni undan afzalroq narsa bilan hech kim kelmaydi, faqat shuncha yoki undan ko'p aytgan kishi bundan mustasno.",
+   "count": 100
+  },
+  {
+   "id": "tong_istigfor",
+   "cat": "tong",
+   "title": "Astag'firulloha va atubu ilayh",
+   "ar": "أسْتَغْفِرُ اللهَ وَأتُوبُ إلَيْهِ",
+   "tr": "Astag'firulloha va atubu ilayh.",
+   "uz": "Allohdan mag'firat so'rayman va Unga tavba qilaman.",
+   "src": "Buxoriy, Muslim",
+   "count": 100
+  },
+  {
+   "id": "kech_kursi",
+   "cat": "kech",
+   "title": "Oyatal kursi",
+   "ayah": "2:255",
+   "tr": "Allohu la ilaha illa huval hayyul qoyyum. La ta'xuzuhu sinatuv-va la navm. Lahu ma fis-samavati va ma fil arz. Man zallazi yashfa'u 'indahu illa bi iznih. Ya'lamu ma bayna aydihim va ma xolfahum. Va la yuhituna bi shay'im-min 'ilmihi illa bima sha'. Vasi'a kursiyyuhus-samavati val arz. Va la ya'uduhu hifzuhuma va huval 'aliyyul 'aziym.",
+   "src": "Nasoiy, Hokim",
+   "note": "Tongda o'qigan kishi kechgacha, kechqurun o'qigan tonggacha jinlardan himoyada bo'ladi."
+  },
+  {
+   "id": "kech_baqara",
+   "cat": "kech",
+   "title": "Baqara surasining oxiri",
+   "ayah": "2:285-286",
+   "tr": "Amanar-rosulu bima unzila ilayhi mir-robbihi val mu'minun. Kullun amana billahi va mala'ikatihi va kutubihi va rusulih. La nufarriqu bayna ahadim-mir-rusulih. Va qolu sami'na va ato'na, g'ufronaka robbana va ilaykal masir. La yukallifullohu nafsan illa vus'aha. Laha ma kasabat va 'alayha maktasabat. Robbana la tu'axizna in nasina av axto'na. Robbana va la tahmil 'alayna isron kama hamaltahu 'alallazina min qoblina. Robbana va la tuhammilna ma la toqota lana bih. Va'fu 'anna, vag'fir lana, varhamna. Anta mavlana fansurna 'alal qovmil kafirin.",
+   "src": "Buxoriy, Muslim",
+   "note": "Kim kechasi bu ikki oyatni o'qisa, unga kifoya qiladi."
+  },
+  {
+   "id": "kech_muavvizat",
+   "cat": "kech",
+   "title": "Ixlos, Falaq va Nos",
+   "ayah": "112:1-114:6",
+   "tr": "Qul huvallohu ahad. Allohus-somad. Lam yalid va lam yulad. Va lam yakun lahu kufuvan ahad.\nQul a'uzu bi robbil falaq. Min sharri ma xolaq. Va min sharri g'osiqin iza vaqob. Va min sharrin-naffasati fil 'uqod. Va min sharri hasidin iza hasad.\nQul a'uzu bi robbin-nas. Malikin-nas. Ilahin-nas. Min sharril vasvasil xonnas. Allazi yuvasvisu fi sudurin-nas. Minal jinnati van-nas.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Tong va kechda uch martadan o'qish hamma narsadan kifoya qiladi.",
+   "count": 3
+  },
+  {
+   "id": "kech_amsayna",
+   "cat": "kech",
+   "title": "Amsayna va amsal mulku lillah",
+   "ar": "أَمْسَيْنا وَأَمْسى الملكُ لله وَالحَمدُ لله، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير، رَبِّ أسْأَلُكَ خَيرَ ما في هذهِ اللَّيْلَةِ وَخَيرَ ما بَعْدَها، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذهِ اللَّيْلةِ وَشَرِّ ما بَعْدَها، رَبِّ أَعوذُ بِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر",
+   "tr": "Amsayna va amsal mulku lillah, valhamdu lillah. La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamd, va huva 'ala kulli shay'in qodir. Robbi as'aluka xoyro ma fi hazihil laylati va xoyro ma ba'daha, va a'uzu bika min sharri ma fi hazihil laylati va sharri ma ba'daha. Robbi a'uzu bika minal kasali va su'il kibar. Robbi a'uzu bika min 'azabin fin-nari va 'azabin fil qobr.",
+   "uz": "Kechga yetdik, mulk ham Allohniki bo'lib kechga yetdi. Hamd Allohgadir. Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir va U har narsaga qodirdir. Robbim, Sendan shu kechaning yaxshiligini va undan keyingisining yaxshiligini so'rayman, shu kechaning yomonligidan va undan keyingisining yomonligidan panoh so'rayman. Robbim, dangasalikdan va qarilikning yomonligidan panoh so'rayman. Robbim, do'zaxdagi azobdan va qabrdagi azobdan panoh so'rayman.",
+   "src": "Muslim"
+  },
+  {
+   "id": "kech_sayyid",
+   "cat": "kech",
+   "title": "Sayyidul istig'for",
+   "ar": "اللّهمَّ أَنْتَ رَبِّي لا إلهَ إلاّ أَنْتَ، خَلَقْتَني وَأَنا عَبْدُك، وَأَنا عَلى عَهْدِكَ وَوَعْدِكَ ما اسْتَطَعْت، أَعوذُ بِكَ مِنْ شَرِّ ما صَنَعْت، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبوءُ بِذَنْبي فَاغْفِرْ لي فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْتَ",
+   "tr": "Allohumma anta robbi, la ilaha illa ant. Xolaqtani va ana 'abduk, va ana 'ala 'ahdika va va'dika mastato't. A'uzu bika min sharri ma sona't. Abu'u laka bi ni'matika 'alayya, va abu'u bi zanbi, fag'firli, fa innahu la yag'firuz-zunuba illa ant.",
+   "uz": "Allohim, Sen mening Robbimsan, Sendan o'zga iloh yo'q. Meni Sen yaratding, men Sening bandangman. Qo'limdan kelgancha Senga bergan ahdim va va'damda turibman. Qilgan ishlarimning yomonligidan Senga panoh so'rayman. Menga bergan ne'matlaringni e'tirof etaman va gunohimni ham e'tirof etaman. Meni kechir, chunki gunohlarni Sendan boshqa hech kim kechirmaydi.",
+   "src": "Buxoriy",
+   "note": "Kim bunga ishonib kechqurun aytsa va tong otmasdan vafot etsa, jannat ahlidandir."
+  },
+  {
+   "id": "kech_roziytu",
+   "cat": "kech",
+   "title": "Roziytu billahi robba",
+   "ar": "رَضيتُ بِاللهِ رَبَّاً وَبِالإسْلامِ ديناً وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
+   "tr": "Roziytu billahi robba, va bil islami dina, va bi Muhammadin sollallohu 'alayhi va sallama nabiyya.",
+   "uz": "Allohni Robb deb, Islomni din deb va Muhammad sollallohu alayhi vasallamni Payg'ambar deb rozi bo'ldim.",
+   "src": "Abu Dovud, Ahmad",
+   "count": 3
+  },
+  {
+   "id": "kech_ushhiduk",
+   "cat": "kech",
+   "title": "Allohni guvoh qilish",
+   "ar": "اللّهُمَّ إِنِّي أَمسيتُ أُشْهِدُك، وَأُشْهِدُ حَمَلَةَ عَرْشِك، وَمَلَائِكَتَكَ، وَجَميعَ خَلْقِك، أَنَّكَ أَنْتَ اللهُ لا إلهَ إلاّ أَنْتَ وَحْدَكَ لا شَريكَ لَك، وَأَنَّ مُحَمّداً عَبْدُكَ وَرَسولُك",
+   "tr": "Allohumma inni amsaytu ushhiduka va ushhidu hamalata 'arshika va mala'ikataka va jami'a xolqika annaka antallohu la ilaha illa anta vahdaka la sharika lak, va anna Muhammadan 'abduka va rosuluk.",
+   "uz": "Allohim, men kechga yetdim. Seni, Arshingni ko'taruvchilarni, farishtalaringni va barcha maxluqotingni guvoh qilamanki, albatta Sen Allohsan, Sendan o'zga iloh yo'q, yolg'izsan, sheriging yo'q va Muhammad Sening bandang va Rasulingdir.",
+   "src": "Abu Dovud",
+   "count": 4
+  },
+  {
+   "id": "kech_nimat",
+   "cat": "kech",
+   "title": "Ne'mat uchun shukr",
+   "ar": "اللّهُمَّ ما أَمسى بي مِنْ نِعْمَةٍ أَو بِأَحَدٍ مِنْ خَلْقِك، فَمِنْكَ وَحْدَكَ لا شريكَ لَك، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر",
+   "tr": "Allohumma ma amsa bi min ni'matin av bi ahadin min xolqika fa minka vahdaka la sharika lak, fa lakal hamdu va lakash-shukr.",
+   "uz": "Allohim, menda yoki maxluqotingdan biror kishida kechqurun bo'lgan har bir ne'mat faqat yolg'iz Sendandir, sheriging yo'q. Hamd ham, shukr ham Sengadir.",
+   "src": "Abu Dovud",
+   "note": "Kim buni kechqurun aytsa, o'sha kechaning shukrini ado etgan bo'ladi."
+  },
+  {
+   "id": "kech_hasbiy",
+   "cat": "kech",
+   "title": "Hasbiyallohu",
+   "ar": "حَسْبِيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ العَرْشِ العَظيم",
+   "tr": "Hasbiyallohu la ilaha illa huva, 'alayhi tavakkaltu va huva robbul 'arshil 'aziym.",
+   "uz": "Menga Alloh kifoya. Undan o'zga iloh yo'q. Unga tavakkal qildim. U ulug' Arshning Robbidir.",
+   "src": "Abu Dovud",
+   "count": 7
+  },
+  {
+   "id": "kech_bismillah",
+   "cat": "kech",
+   "title": "Hech narsa zarar bermaydi",
+   "ar": "بِسمِ اللهِ الذي لا يَضُرُّ مَعَ اسمِهِ شَيءٌ في الأرْضِ وَلا في السّماءِ وَهوَ السّميعُ العَليم",
+   "tr": "Bismillahillazi la yazurru ma'asmihi shay'un fil arzi va la fis-sama'i va huvas-sami'ul 'aliym.",
+   "uz": "Ismi bilan yerda ham, osmonda ham hech narsa zarar bera olmaydigan Allohning nomi bilan. U eshituvchi va biluvchidir.",
+   "src": "Abu Dovud, Termiziy",
+   "count": 3
+  },
+  {
+   "id": "kech_bika",
+   "cat": "kech",
+   "title": "Allohumma bika amsayna",
+   "ar": "اللّهُمَّ بِكَ أَمْسَينا وَبِكَ أَصْبَحْنا، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+   "tr": "Allohumma bika amsayna va bika asbahna, va bika nahya va bika namutu va ilaykal masir.",
+   "uz": "Allohim, Sening izning bilan kechga yetdik, Sening izning bilan tongga yetdik. Sening izning bilan yashaymiz va o'lamiz. Qaytish ham Sengadir.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "kech_fitra",
+   "cat": "kech",
+   "title": "Islom fitratida",
+   "ar": "أَمْسَيْنَا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ",
+   "tr": "Amsayna 'ala fitratil islam, va 'ala kalimatil ixlos, va 'ala dini nabiyyina Muhammadin sollallohu 'alayhi va sallam, va 'ala millati abina Ibrohima hanifan muslima, va ma kana minal mushrikin.",
+   "uz": "Islom fitratida, ixlos kalimasida, Payg'ambarimiz Muhammad sollallohu alayhi vasallamning dinida va otamiz Ibrohimning haq yo'ldagi musulmon millatida kechga yetdik. U mushriklardan bo'lmagan edi.",
+   "src": "Ahmad"
+  },
+  {
+   "id": "kech_subhan_adad",
+   "cat": "kech",
+   "title": "Maxluqoti soni qadar tasbeh",
+   "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِه، وَرِضا نَفْسِه، وَزِنَةَ عَرْشِه، وَمِدادَ كَلِماتِه",
+   "tr": "Subhanallohi va bihamdihi 'adada xolqihi, va rizo nafsihi, va zinata 'arshihi, va midada kalimatih.",
+   "uz": "Allohni maxluqotining soni qadar, O'zi rozi bo'ladigan qadar, Arshining vazni qadar va so'zlarining siyohi qadar hamd bilan poklab yod etaman.",
+   "src": "Muslim",
+   "count": 3
+  },
+  {
+   "id": "kech_afiyat",
+   "cat": "kech",
+   "title": "Badanga salomatlik",
+   "ar": "اللّهُمَّ عافِني في بَدَني، اللّهُمَّ عافِني في سَمْعي، اللّهُمَّ عافِني في بَصَري، لا إلهَ إلاّ أَنْتَ",
+   "tr": "Allohumma 'afini fi badani, Allohumma 'afini fi sam'i, Allohumma 'afini fi basori, la ilaha illa ant.",
+   "uz": "Allohim, badanimga salomatlik ber. Allohim, quloqlarimga salomatlik ber. Allohim, ko'zlarimga salomatlik ber. Sendan o'zga iloh yo'q.",
+   "src": "Abu Dovud",
+   "count": 3
+  },
+  {
+   "id": "kech_afv",
+   "cat": "kech",
+   "title": "Afv va ofiyat so'rash",
+   "ar": "اللّهُمَّ إِنِّي أسْأَلُكَ العَفْوَ وَالعافِيةَ في الدُّنْيا وَالآخِرَة، اللّهُمَّ إِنِّي أسْأَلُكَ العَفْوَ وَالعافِيةَ في ديني وَدُنْيايَ وَأهْلي وَمالي، اللّهُمَّ اسْتُرْ عوْراتي وَآمِنْ رَوْعاتي، اللّهُمَّ احْفَظْني مِن بَينِ يَدَيَّ وَمِن خَلْفي وَعَن يَميني وَعَن شِمالي، وَمِن فَوْقي، وَأَعوذُ بِعَظَمَتِكَ أَن أُغْتالَ مِن تَحْتي",
+   "tr": "Allohumma inni as'alukal 'afva val 'afiyata fid-dunya val axiroh. Allohumma inni as'alukal 'afva val 'afiyata fi dini va dunyaya va ahli va mali. Allohummastur 'avroti va amin rav'ati. Allohummahfazni min bayni yadayya va min xolfi va 'an yamini va 'an shimali va min favqi, va a'uzu bi 'azomatika an ug'tala min tahti.",
+   "uz": "Allohim, Sendan dunyo va oxiratda afv va ofiyat so'rayman. Allohim, dinimda, dunyomda, ahlimda va molimda afv va ofiyat so'rayman. Allohim, aybimni yashir, qo'rquvlarimdan omonlikda qil. Allohim, meni oldimdan, ortimdan, o'ngimdan, chapimdan va tepamdan himoya qil. Ostimdan halok qilinishimdan ulug'liging bilan panoh so'rayman.",
+   "src": "Abu Dovud, Ibn Moja"
+  },
+  {
+   "id": "kech_yahayyu",
+   "cat": "kech",
+   "title": "Ya Hayyu ya Qoyyum",
+   "ar": "يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+   "tr": "Ya Hayyu ya Qoyyum, bi rohmatika astag'is, aslih li sha'ni kullahu va la takilni ila nafsi torfata 'ayn.",
+   "uz": "Ey Tirik, ey Qoyyum! Rahmating bilan yordam so'rayman. Barcha ishlarimni isloh qil va meni ko'z ochib-yumguncha ham o'z nafsimga topshirib qo'yma.",
+   "src": "Hokim, Nasoiy"
+  },
+  {
+   "id": "kech_alimal",
+   "cat": "kech",
+   "title": "Nafs va shayton yomonligidan",
+   "ar": "اللّهُمَّ عالِمَ الغَيْبِ وَالشّهادَةِ فاطِرَ السّماواتِ وَالأرْضِ رَبَّ كلِّ شَيءٍ وَمَليكَه، أَشْهَدُ أَنْ لا إِلهَ إِلاّ أَنْت، أَعوذُ بِكَ مِن شَرِّ نَفْسي وَمِن شَرِّ الشَّيْطانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلى نَفْسي سوءاً أَوْ أَجُرَّهُ إِلى مُسْلِم",
+   "tr": "Allohumma 'alimal g'oybi vash-shahadati, fatiros-samavati val arz, robba kulli shay'in va malikah. Ashhadu an la ilaha illa ant. A'uzu bika min sharri nafsi va min sharrish-shaytoni va shirkih, va an aqtarifa 'ala nafsi su'an av ajurrohu ila muslim.",
+   "uz": "Allohim, ey g'aybni ham, ko'rinib turganni ham biluvchi, osmonlar va yerni yaratuvchi, har narsaning Robbi va Egasi! Sendan o'zga iloh yo'q deb guvohlik beraman. Nafsimning yomonligidan, shaytonning yomonligi va shirkidan, o'zimga biror yomonlik qilishimdan yoki uni biror musulmonga yetkazishimdan Sening panohingga qochaman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "kech_kalimat",
+   "cat": "kech",
+   "title": "Allohning mukammal kalimalari bilan",
+   "ar": "أَعوذُ بِكَلِماتِ اللّهِ التّامّاتِ مِنْ شَرِّ ما خَلَق",
+   "tr": "A'uzu bi kalimatillahit-tammati min sharri ma xolaq.",
+   "uz": "Allohning mukammal kalimalari bilan U yaratgan narsalarning yomonligidan panoh so'rayman.",
+   "src": "Muslim",
+   "count": 3
+  },
+  {
+   "id": "kech_salovat",
+   "cat": "kech",
+   "title": "Payg'ambarimizga salovat",
+   "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد",
+   "tr": "Allohumma solli va sallim va barik 'ala nabiyyina Muhammad.",
+   "uz": "Allohim, Payg'ambarimiz Muhammadga salovat, salom va baraka yo'lla.",
+   "src": "Tabaroniy",
+   "count": 10
+  },
+  {
+   "id": "kech_subhan",
+   "cat": "kech",
+   "title": "Subhanallohi va bihamdih",
+   "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ",
+   "tr": "Subhanallohi va bihamdih.",
+   "uz": "Allohni hamd bilan poklab yod etaman.",
+   "src": "Muslim",
+   "count": 100
+  },
+  {
+   "id": "namoz_azon",
+   "cat": "namoz",
+   "title": "Azondan keyingi duo",
+   "ar": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ",
+   "tr": "Allohumma robba hazihid-da'vatit-tammati vas-solatil qo'imah, ati Muhammadanil vasilata val fazilah, vab'ashu maqomam-mahmudanillazi va'adtah, innaka la tuxliful mi'ad.",
+   "uz": "Allohim, ey ushbu mukammal da'vatning va qoim bo'ladigan namozning Robbi! Muhammadga vasila va fazilatni ber, Sen va'da qilgan maqtovli maqomga uni yetkaz. Albatta, Sen va'dangga xilof qilmaysan.",
+   "src": "Buxoriy; oxirgi jumla — Bayhaqiy",
+   "note": "Kim azonni eshitgach buni aytsa, qiyomat kuni unga shafoat vojib bo'ladi."
+  },
+  {
+   "id": "namoz_sano",
+   "cat": "namoz",
+   "title": "Sano (Subhanaka)",
+   "ar": "سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلاَ إِلَهَ غَيْرُكَ",
+   "tr": "Subhanakallohumma va bihamdika, va tabarokasmuka, va ta'ala jadduka, va la ilaha g'oyruk.",
+   "uz": "Allohim, Seni hamd bilan poklab yod etaman. Isming barakotlidir, ulug'liging oliydir. Sendan o'zga iloh yo'q.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Namoz boshida, takbirdan keyin o'qiladi."
+  },
+  {
+   "id": "namoz_ruku",
+   "cat": "namoz",
+   "title": "Ruku tasbehi",
+   "ar": "سُبْحانَ رَبِّيَ الْعَظِيمِ",
+   "tr": "Subhana robbiyal 'aziym.",
+   "uz": "Ulug' Robbimni poklab yod etaman.",
+   "src": "Abu Dovud, Termiziy",
+   "count": 3
+  },
+  {
+   "id": "namoz_qavma",
+   "cat": "namoz",
+   "title": "Rukudan turganda",
+   "ar": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ\nرَبَّنَا وَلَكَ الْحَمْدُ، حَمْداً كَثيراً طَيِّباً مُبارَكاً فِيهِ",
+   "tr": "Sami'allohu liman hamidah.\nRobbana va lakal hamd, hamdan kasiron toyyiban mubarakan fih.",
+   "uz": "Alloh Unga hamd aytganni eshitdi.\nRobbimiz, hamd Sengadir: ko'p, pok va barakotli hamd.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "namoz_sajda",
+   "cat": "namoz",
+   "title": "Sajda tasbehi",
+   "ar": "سُبْحَانَ رَبِّيَ الأَعْلَى",
+   "tr": "Subhana robbiyal a'la.",
+   "uz": "Oliy Robbimni poklab yod etaman.",
+   "src": "Abu Dovud, Termiziy",
+   "count": 3
+  },
+  {
+   "id": "namoz_jalsa",
+   "cat": "namoz",
+   "title": "Ikki sajda orasida",
+   "ar": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
+   "tr": "Robbig'firli, robbig'firli.",
+   "uz": "Robbim, meni kechir. Robbim, meni kechir.",
+   "src": "Abu Dovud, Ibn Moja"
+  },
+  {
+   "id": "namoz_tahiyyat",
+   "cat": "namoz",
+   "title": "Tashahhud (At-tahiyyat)",
+   "ar": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسولُهُ",
+   "tr": "At-tahiyyatu lillahi vas-solavatu vat-toyyibat. As-salamu 'alayka ayyuhan-nabiyyu va rohmatullohi va barokatuh. As-salamu 'alayna va 'ala 'ibadillahis-solihin. Ashhadu an la ilaha illalloh, va ashhadu anna Muhammadan 'abduhu va rosuluh.",
+   "uz": "Barcha tahiyyalar, namozlar va pok so'zlar Alloh uchundir. Ey Payg'ambar, sizga salom, Allohning rahmati va barakotlari bo'lsin. Bizga va Allohning solih bandalariga salom bo'lsin. Allohdan o'zga iloh yo'q deb guvohlik beraman va Muhammad Uning bandasi va Rasuli deb guvohlik beraman.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "namoz_salovat",
+   "cat": "namoz",
+   "title": "Salovoti Ibrohimiya",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+   "tr": "Allohumma solli 'ala Muhammadin va 'ala ali Muhammad, kama sollayta 'ala Ibrohima va 'ala ali Ibrohim, innaka hamidum-majid. Allohumma barik 'ala Muhammadin va 'ala ali Muhammad, kama barokta 'ala Ibrohima va 'ala ali Ibrohim, innaka hamidum-majid.",
+   "uz": "Allohim, Ibrohimga va Ibrohimning oilasiga rahmat yog'dirganingdek, Muhammadga va Muhammadning oilasiga ham rahmat yog'dir. Albatta, Sen maqtovga loyiq va ulug'san. Allohim, Ibrohimga va Ibrohimning oilasiga baraka berganingdek, Muhammadga va Muhammadning oilasiga ham baraka ber. Albatta, Sen maqtovga loyiq va ulug'san.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "namoz_zolamtu",
+   "cat": "namoz",
+   "title": "Salomdan oldingi duo",
+   "ar": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً، وَلاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الغَفورُ الرَّحيمُ",
+   "tr": "Allohumma inni zolamtu nafsi zulman kasiro, va la yag'firuz-zunuba illa ant, fag'firli mag'firatam-min 'indika varhamni, innaka antal g'afurur-rohim.",
+   "uz": "Allohim, men o'zimga ko'p zulm qildim. Gunohlarni faqat Sen kechirasan. O'z huzuringdan meni kechir va menga rahm qil. Albatta, Sen kechiruvchi va rahmlisan.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "namoz_qunut",
+   "cat": "namoz",
+   "title": "Qunut duosi (vitr)",
+   "ar": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+   "tr": "Allohumma inna nasta'inuka va nastag'firuka va nu'minu bika va natavakkalu 'alayka va nusni 'alaykal xoyro kullahu, nashkuruka va la nakfuruka, va naxla'u va natruku may-yafjuruk. Allohumma iyyaka na'budu va laka nusolli va nasjudu, va ilayka nas'a va nahfidu, narju rohmataka va naxsha 'azabaka, inna 'azabaka bil kuffari mulhiq.",
+   "uz": "Allohim, albatta biz Sendan yordam so'raymiz, Sendan mag'firat so'raymiz, Senga iymon keltiramiz, Senga tavakkal qilamiz va Senga barcha yaxshiliklar bilan sano aytamiz. Senga shukr qilamiz, noshukrlik qilmaymiz. Senga itoatsizlik qilgan kimsani tark etamiz va undan ajralamiz. Allohim, faqat Senga ibodat qilamiz, Sen uchun namoz o'qiymiz va sajda qilamiz. Senga intilamiz va Senga xizmatga shoshilamiz. Rahmatingdan umid qilamiz va azobingdan qo'rqamiz. Albatta, Sening azobing kofirlarga yetguvchidir.",
+   "src": "Hanafiy mazhabida vitr namozida o'qiladi (Ibn Abu Shayba, Bayhaqiy rivoyatlari)"
+  },
+  {
+   "id": "namoz_qunut2",
+   "cat": "namoz",
+   "title": "Qunut: Allohummahdiniy",
+   "ar": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ؛ فَإِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ، إِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ، وَلاَ يَعِزُّ مَنْ عَادَيْتَ، تَبارَكْتَ رَبَّنا وَتَعَالَيْتَ",
+   "tr": "Allohummahdini fiman hadayt, va 'afini fiman 'afayt, va tavallani fiman tavallayt, va barik li fima a'toyt, va qini sharro ma qozoyt, fa innaka taqzi va la yuqzo 'alayk, innahu la yazillu man valayt, va la ya'izzu man 'adayt, tabarokta robbana va ta'alayt.",
+   "uz": "Allohim, hidoyat berganlaring qatorida menga ham hidoyat ber, ofiyat berganlaring qatorida menga ham ofiyat ber, do'st tutganlaring qatorida meni ham do'st tut, bergan narsalaringga baraka ber va hukm qilgan narsangning yomonligidan saqla. Albatta, Sen hukm qilasan, Senga hukm qilinmaydi. Sen do'st tutgan kishi xor bo'lmaydi, Sen dushman tutgan kishi aziz bo'lmaydi. Robbimiz, Sen barakotli va oliysan.",
+   "src": "Abu Dovud, Termiziy, Nasoiy"
+  },
+  {
+   "id": "namoz_istixora",
+   "cat": "namoz",
+   "title": "Istixora duosi",
+   "ar": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",
+   "tr": "Allohumma inni astaxiruka bi 'ilmika, va astaqdiruka bi qudratika, va as'aluka min fazlikal 'aziym, fa innaka taqdiru va la aqdiru, va ta'lamu va la a'lamu, va anta 'allamul g'uyub. Allohumma in kunta ta'lamu anna hazal amro xoyrun li fi dini va ma'ashi va 'aqibati amri, faqdurhu li va yassirhu li, summa barik li fih. Va in kunta ta'lamu anna hazal amro sharrun li fi dini va ma'ashi va 'aqibati amri, fasrifhu 'anni vasrifni 'anhu, vaqdur liyal xoyro haysu kana, summa arzini bih.",
+   "uz": "Allohim, ilming bilan Sendan yaxshisini tanlashni so'rayman, qudrating bilan Sendan kuch so'rayman va ulug' fazlingdan so'rayman. Albatta, Sen qodirsan, men qodir emasman. Sen bilasan, men bilmayman. Sen g'aybni yaxshi biluvchisan. Allohim, agar bu ish dinimda, hayotimda va ishimning oqibatida men uchun yaxshi ekanini bilsang, uni menga nasib et, oson qil va menga barakali qil. Agar bu ish dinimda, hayotimda va ishimning oqibatida men uchun yomon ekanini bilsang, uni mendan, meni undan uzoqlashtir. Qayerda bo'lsa ham menga yaxshilikni nasib et va meni undan rozi qil.",
+   "src": "Buxoriy",
+   "note": "Ikki rakat nafl namozdan keyin o'qiladi. \"Hazal amro\" deganda ko'nglidagi ishni niyat qiladi."
+  },
+  {
+   "id": "nk_istigfor",
+   "cat": "namozdan",
+   "title": "Salomdan keyin",
+   "ar": "أَسْتَغْفِرُ اللَّهَ، اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
+   "tr": "Astag'firulloh (3 marta). Allohumma antas-salamu va minkas-salam, tabarokta ya zal jalali val ikrom.",
+   "uz": "Allohdan mag'firat so'rayman (3 marta). Allohim, Sen Salomsan, tinchlik Sendandir. Ey ulug'lik va ikrom egasi, Sen barakotlisan.",
+   "src": "Muslim"
+  },
+  {
+   "id": "nk_tahlil",
+   "cat": "namozdan",
+   "title": "Sen bergan narsani to'suvchi yo'q",
+   "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ",
+   "tr": "La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamdu va huva 'ala kulli shay'in qodir. Allohumma la mani'a lima a'toyta, va la mu'tiya lima mana'ta, va la yanfa'u zal jaddi minkal jadd.",
+   "uz": "Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir. U har narsaga qodirdir. Allohim, Sen bergan narsani to'suvchi yo'q, Sen to'sgan narsani beruvchi yo'q. Boylik egasiga Sening huzuringda boyligi foyda bermaydi.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "nk_tasbih",
+   "cat": "namozdan",
+   "title": "Tasbeh: 33 martadan",
+   "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+   "tr": "Subhanalloh, valhamdu lillah, vallohu akbar (33 martadan). La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamdu va huva 'ala kulli shay'in qodir.",
+   "uz": "Alloh pokdir, hamd Allohgadir, Alloh buyukdir (33 martadan). Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir. U har narsaga qodirdir.",
+   "src": "Muslim",
+   "note": "So'ng \"La ilaha illallohu vahdahu...\" bilan yuzga yetkaziladi. Dengiz ko'pigicha bo'lsa ham xatolari kechiriladi.",
+   "count": 33
+  },
+  {
+   "id": "nk_kursi",
+   "cat": "namozdan",
+   "title": "Oyatal kursi",
+   "ayah": "2:255",
+   "tr": "Allohu la ilaha illa huval hayyul qoyyum. La ta'xuzuhu sinatuv-va la navm. Lahu ma fis-samavati va ma fil arz. Man zallazi yashfa'u 'indahu illa bi iznih. Ya'lamu ma bayna aydihim va ma xolfahum. Va la yuhituna bi shay'im-min 'ilmihi illa bima sha'. Vasi'a kursiyyuhus-samavati val arz. Va la ya'uduhu hifzuhuma va huval 'aliyyul 'aziym.",
+   "src": "Nasoiy",
+   "note": "Kim har farz namozdan keyin Oyatal kursini o'qisa, uni jannatga kirishdan faqat o'lim to'sib turadi."
+  },
+  {
+   "id": "nk_muavvizat",
+   "cat": "namozdan",
+   "title": "Ixlos, Falaq va Nos",
+   "ayah": "112:1-114:6",
+   "tr": "Qul huvallohu ahad. Allohus-somad. Lam yalid va lam yulad. Va lam yakun lahu kufuvan ahad.\nQul a'uzu bi robbil falaq. Min sharri ma xolaq. Va min sharri g'osiqin iza vaqob. Va min sharrin-naffasati fil 'uqod. Va min sharri hasidin iza hasad.\nQul a'uzu bi robbin-nas. Malikin-nas. Ilahin-nas. Min sharril vasvasil xonnas. Allazi yuvasvisu fi sudurin-nas. Minal jinnati van-nas.",
+   "src": "Abu Dovud",
+   "note": "Har namozdan keyin bir martadan o'qiladi."
+  },
+  {
+   "id": "nk_ain",
+   "cat": "namozdan",
+   "title": "Zikr va shukrga yordam",
+   "ar": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبادَتِكَ",
+   "tr": "Allohumma a'inni 'ala zikrika va shukrika va husni 'ibadatik.",
+   "uz": "Allohim, Seni zikr qilishimga, Senga shukr qilishimga va Senga chiroyli ibodat qilishimga yordam ber.",
+   "src": "Abu Dovud, Nasoiy",
+   "note": "Payg'ambarimiz Muozga buni har namozdan keyin tark etmaslikni vasiyat qilganlar."
+  },
+  {
+   "id": "nk_ilm",
+   "cat": "namozdan",
+   "title": "Bomdoddan keyin",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
+   "tr": "Allohumma inni as'aluka 'ilman nafi'a, va rizqon toyyiba, va 'amalan mutaqobbala.",
+   "uz": "Allohim, Sendan foydali ilm, pok rizq va qabul bo'ladigan amal so'rayman.",
+   "src": "Ibn Moja"
+  },
+  {
+   "id": "q_2_201",
+   "cat": "quran",
+   "title": "Dunyo va oxirat yaxshiligi",
+   "ayah": "2:201",
+   "tr": "Robbana atina fid-dunya hasanatan va fil axiroti hasanatan va qina 'azaban-nar.",
+   "src": "Qur'on, 2:201",
+   "note": "Payg'ambarimiz eng ko'p qiladigan duo (Buxoriy, Muslim)."
+  },
+  {
+   "id": "q_2_127",
+   "cat": "quran",
+   "title": "Amalimizni qabul qil",
+   "ayah": "2:127",
+   "tr": "Robbana taqobbal minna innaka antas-sami'ul 'aliym.",
+   "src": "Qur'on, 2:127"
+  },
+  {
+   "id": "q_2_128",
+   "cat": "quran",
+   "title": "Tavbamizni qabul qil",
+   "ayah": "2:128",
+   "tr": "Robbana vaj'alna muslimayni laka va min zurriyyatina ummatam-muslimatal lak, va arina manasikana va tub 'alayna, innaka antat-tavvabur-rohim.",
+   "src": "Qur'on, 2:128"
+  },
+  {
+   "id": "q_2_250",
+   "cat": "quran",
+   "title": "Sabr va g'alaba so'rash",
+   "ayah": "2:250",
+   "tr": "Robbana afrig' 'alayna sobron va sabbit aqdamana vansurna 'alal qovmil kafirin.",
+   "src": "Qur'on, 2:250"
+  },
+  {
+   "id": "q_2_286",
+   "cat": "quran",
+   "title": "Bizga og'ir yuk yuklama",
+   "ayah": "2:286",
+   "tr": "Robbana la tu'axizna in nasina av axto'na. Robbana va la tahmil 'alayna isron kama hamaltahu 'alallazina min qoblina. Robbana va la tuhammilna ma la toqota lana bih. Va'fu 'anna, vag'fir lana, varhamna. Anta mavlana fansurna 'alal qovmil kafirin.",
+   "src": "Qur'on, 2:286"
+  },
+  {
+   "id": "q_3_8",
+   "cat": "quran",
+   "title": "Qalbimizni og'dirma",
+   "ayah": "3:8",
+   "tr": "Robbana la tuzig' qulubana ba'da iz hadaytana va hab lana mil-ladunka rohmah, innaka antal vahhab.",
+   "src": "Qur'on, 3:8"
+  },
+  {
+   "id": "q_3_16",
+   "cat": "quran",
+   "title": "Iymonimiz uchun mag'firat",
+   "ayah": "3:16",
+   "tr": "Robbana innana amanna fag'fir lana zunubana va qina 'azaban-nar.",
+   "src": "Qur'on, 3:16"
+  },
+  {
+   "id": "q_3_38",
+   "cat": "quran",
+   "title": "Solih farzand so'rash",
+   "ayah": "3:38",
+   "tr": "Robbi hab li mil-ladunka zurriyyatan toyyibah, innaka sami'ud-du'a.",
+   "src": "Qur'on, 3:38",
+   "note": "Zakariyo alayhissalom duosi."
+  },
+  {
+   "id": "q_3_53",
+   "cat": "quran",
+   "title": "Guvohlar qatorida yoz",
+   "ayah": "3:53",
+   "tr": "Robbana amanna bima anzalta vattaba'nar-rosula faktubna ma'ash-shahidin.",
+   "src": "Qur'on, 3:53"
+  },
+  {
+   "id": "q_3_147",
+   "cat": "quran",
+   "title": "Gunoh va isrofimizni kechir",
+   "ayah": "3:147",
+   "tr": "Robbanag'fir lana zunubana va isrofana fi amrina va sabbit aqdamana vansurna 'alal qovmil kafirin.",
+   "src": "Qur'on, 3:147"
+  },
+  {
+   "id": "q_3_173",
+   "cat": "quran",
+   "title": "Hasbunalloh",
+   "ayah": "3:173",
+   "tr": "Hasbunallohu va ni'mal vakil.",
+   "src": "Qur'on, 3:173",
+   "note": "Ibrohim alayhissalom olovga tashlanganda shu so'zni aytgan (Buxoriy)."
+  },
+  {
+   "id": "q_3_191_194",
+   "cat": "quran",
+   "title": "Tafakkur qiluvchilar duosi",
+   "ayah": "3:191-194",
+   "src": "Qur'on, 3:191-194"
+  },
+  {
+   "id": "q_7_23",
+   "cat": "quran",
+   "title": "Odam alayhissalom duosi",
+   "ayah": "7:23",
+   "tr": "Robbana zolamna anfusana va in lam tag'fir lana va tarhamna lanakunanna minal xosirin.",
+   "src": "Qur'on, 7:23"
+  },
+  {
+   "id": "q_7_126",
+   "cat": "quran",
+   "title": "Sabr va musulmon holda vafot",
+   "ayah": "7:126",
+   "tr": "Robbana afrig' 'alayna sobron va tavaffana muslimin.",
+   "src": "Qur'on, 7:126"
+  },
+  {
+   "id": "q_10_85_86",
+   "cat": "quran",
+   "title": "Zolimlardan najot",
+   "ayah": "10:85-86",
+   "tr": "Robbana la taj'alna fitnatal lil qovmiz-zolimin. Va najjina bi rohmatika minal qovmil kafirin.",
+   "src": "Qur'on, 10:85-86"
+  },
+  {
+   "id": "q_11_47",
+   "cat": "quran",
+   "title": "Nuh alayhissalom tavbasi",
+   "ayah": "11:47",
+   "tr": "Robbi inni a'uzu bika an as'alaka ma laysa li bihi 'ilm, va illa tag'fir li va tarhamni akum minal xosirin.",
+   "src": "Qur'on, 11:47"
+  },
+  {
+   "id": "q_12_101",
+   "cat": "quran",
+   "title": "Musulmon holda vafot",
+   "ayah": "12:101",
+   "tr": "Tavaffani muslimav-va alhiqni bis-solihin.",
+   "src": "Qur'on, 12:101",
+   "note": "Yusuf alayhissalom duosi."
+  },
+  {
+   "id": "q_14_40_41",
+   "cat": "quran",
+   "title": "Namozni qoim qiluvchi qil",
+   "ayah": "14:40-41",
+   "tr": "Robbij'alni muqimas-solati va min zurriyyati, robbana va taqobbal du'a. Robbanag'fir li va li validayya va lil mu'minina yavma yaqumul hisab.",
+   "src": "Qur'on, 14:40-41",
+   "note": "Ibrohim alayhissalom duosi."
+  },
+  {
+   "id": "q_17_24",
+   "cat": "quran",
+   "title": "Ota-ona haqqiga duo",
+   "ayah": "17:24",
+   "tr": "Robbirhamhuma kama robbayani sog'iro.",
+   "src": "Qur'on, 17:24"
+  },
+  {
+   "id": "q_17_80",
+   "cat": "quran",
+   "title": "Sidq bilan kirish va chiqish",
+   "ayah": "17:80",
+   "tr": "Robbi adxilni mudxola sidqin va axrijni muxroja sidqin vaj'al li mil-ladunka sultonan nasiro.",
+   "src": "Qur'on, 17:80"
+  },
+  {
+   "id": "q_18_10",
+   "cat": "quran",
+   "title": "Rahmat va to'g'ri yo'l",
+   "ayah": "18:10",
+   "tr": "Robbana atina mil-ladunka rohmatan va hayyi' lana min amrina rashada.",
+   "src": "Qur'on, 18:10",
+   "note": "G'or egalarining duosi."
+  },
+  {
+   "id": "q_20_25_28",
+   "cat": "quran",
+   "title": "Ko'ksimni keng qil",
+   "ayah": "20:25-28",
+   "tr": "Robbishroh li sadri. Va yassir li amri. Vahlul 'uqdatam-mil-lisani. Yafqohu qovli.",
+   "src": "Qur'on, 20:25-28",
+   "note": "Muso alayhissalom duosi."
+  },
+  {
+   "id": "q_20_114",
+   "cat": "quran",
+   "title": "Ilmimni ziyoda qil",
+   "ayah": "20:114",
+   "tr": "Robbi zidni 'ilma.",
+   "src": "Qur'on, 20:114"
+  },
+  {
+   "id": "q_21_83",
+   "cat": "quran",
+   "title": "Ayyub alayhissalom duosi",
+   "ayah": "21:83",
+   "tr": "Anni massaniyaz-zurru va anta arhamur-rohimin.",
+   "src": "Qur'on, 21:83"
+  },
+  {
+   "id": "q_21_87",
+   "cat": "quran",
+   "title": "Yunus alayhissalom duosi",
+   "ayah": "21:87",
+   "tr": "La ilaha illa anta subhanaka inni kuntu minaz-zolimin.",
+   "src": "Qur'on, 21:87",
+   "note": "Bu duo bilan qilingan har bir musulmonning duosi ijobat bo'ladi (Termiziy)."
+  },
+  {
+   "id": "q_21_89",
+   "cat": "quran",
+   "title": "Zakariyo alayhissalom duosi",
+   "ayah": "21:89",
+   "tr": "Robbi la tazarni fardan va anta xoyrul varisin.",
+   "src": "Qur'on, 21:89"
+  },
+  {
+   "id": "q_23_29",
+   "cat": "quran",
+   "title": "Barakali manzil",
+   "ayah": "23:29",
+   "tr": "Robbi anzilni munzalam-mubarokan va anta xoyrul munzilin.",
+   "src": "Qur'on, 23:29",
+   "note": "Nuh alayhissalom duosi."
+  },
+  {
+   "id": "q_23_97_98",
+   "cat": "quran",
+   "title": "Shaytonlar vasvasasidan panoh",
+   "ayah": "23:97-98",
+   "tr": "Robbi a'uzu bika min hamazatish-shayatin. Va a'uzu bika robbi ay-yahzurun.",
+   "src": "Qur'on, 23:97-98"
+  },
+  {
+   "id": "q_23_109",
+   "cat": "quran",
+   "title": "Iymon keltirdik, kechir",
+   "ayah": "23:109",
+   "tr": "Robbana amanna fag'fir lana varhamna va anta xoyrur-rohimin.",
+   "src": "Qur'on, 23:109"
+  },
+  {
+   "id": "q_23_118",
+   "cat": "quran",
+   "title": "Eng yaxshi rahm qiluvchi",
+   "ayah": "23:118",
+   "tr": "Robbig'fir varham va anta xoyrur-rohimin.",
+   "src": "Qur'on, 23:118"
+  },
+  {
+   "id": "q_25_65_66",
+   "cat": "quran",
+   "title": "Jahannam azobidan panoh",
+   "ayah": "25:65-66",
+   "tr": "Robbanasrif 'anna 'azaba jahannam, inna 'azabaha kana g'orama. Innaha sa'at mustaqorrov-va muqoma.",
+   "src": "Qur'on, 25:65-66"
+  },
+  {
+   "id": "q_25_74",
+   "cat": "quran",
+   "title": "Oila va farzandlar uchun",
+   "ayah": "25:74",
+   "tr": "Robbana hab lana min azvajina va zurriyyatina qurrota a'yun, vaj'alna lil muttaqina imama.",
+   "src": "Qur'on, 25:74"
+  },
+  {
+   "id": "q_26_83_85",
+   "cat": "quran",
+   "title": "Ibrohim alayhissalom duosi",
+   "ayah": "26:83-85",
+   "tr": "Robbi hab li hukmav-va alhiqni bis-solihin. Vaj'al li lisana sidqin fil axirin. Vaj'alni miv-varosati jannatin-na'im.",
+   "src": "Qur'on, 26:83-85"
+  },
+  {
+   "id": "q_27_19",
+   "cat": "quran",
+   "title": "Shukr qilishga muvaffaqiyat",
+   "ayah": "27:19",
+   "tr": "Robbi avzi'ni an ashkuro ni'matakallati an'amta 'alayya va 'ala validayya va an a'mala solihan tarzohu va adxilni bi rohmatika fi 'ibadikas-solihin.",
+   "src": "Qur'on, 27:19",
+   "note": "Sulaymon alayhissalom duosi."
+  },
+  {
+   "id": "q_28_16",
+   "cat": "quran",
+   "title": "Muso alayhissalom tavbasi",
+   "ayah": "28:16",
+   "tr": "Robbi inni zolamtu nafsi fag'firli.",
+   "src": "Qur'on, 28:16"
+  },
+  {
+   "id": "q_28_24",
+   "cat": "quran",
+   "title": "Yaxshilikka muhtojman",
+   "ayah": "28:24",
+   "tr": "Robbi inni lima anzalta ilayya min xoyrin faqir.",
+   "src": "Qur'on, 28:24",
+   "note": "Muso alayhissalom duosi."
+  },
+  {
+   "id": "q_46_15",
+   "cat": "quran",
+   "title": "Shukr va solih zurriyot",
+   "ayah": "46:15",
+   "src": "Qur'on, 46:15"
+  },
+  {
+   "id": "q_59_10",
+   "cat": "quran",
+   "title": "Mo'min birodarlar uchun",
+   "ayah": "59:10",
+   "tr": "Robbanag'fir lana va li ixvaninallazina sabaquna bil iymani va la taj'al fi qulubina g'illal lillazina amanu robbana innaka ro'ufur-rohim.",
+   "src": "Qur'on, 59:10"
+  },
+  {
+   "id": "q_66_8",
+   "cat": "quran",
+   "title": "Nurimizni to'liq qil",
+   "ayah": "66:8",
+   "tr": "Robbana atmim lana nurana vag'fir lana, innaka 'ala kulli shay'in qodir.",
+   "src": "Qur'on, 66:8"
+  },
+  {
+   "id": "q_71_28",
+   "cat": "quran",
+   "title": "Ota-onaga va mo'minlarga mag'firat",
+   "ayah": "71:28",
+   "tr": "Robbig'fir li va li validayya va liman daxola baytiya mu'minav-va lil mu'minina val mu'minat.",
+   "src": "Qur'on, 71:28",
+   "note": "Nuh alayhissalom duosi."
+  },
+  {
+   "id": "h_istiaza",
+   "cat": "hofiz",
+   "title": "Tilovatdan oldin (isti'oza)",
+   "ar": "أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+   "tr": "A'uzu billahi minash-shaytonir rojim.",
+   "uz": "Quvilgan shaytondan Allohning panohiga qochaman.",
+   "src": "Nahl surasi, 98-oyat"
+  },
+  {
+   "id": "h_zidni",
+   "cat": "hofiz",
+   "title": "Ilmimni ziyoda qil",
+   "ayah": "20:114",
+   "tr": "Robbi zidni 'ilma.",
+   "src": "Qur'on, 20:114",
+   "note": "Bu oyatda vahiy tugamasidan Qur'onni o'qishga shoshilmaslik ham buyurilgan."
+  },
+  {
+   "id": "h_sharh",
+   "cat": "hofiz",
+   "title": "Ko'ksimni keng qil",
+   "ayah": "20:25-28",
+   "tr": "Robbishroh li sadri. Va yassir li amri. Vahlul 'uqdatam-mil-lisani. Yafqohu qovli.",
+   "src": "Qur'on, 20:25-28"
+  },
+  {
+   "id": "h_rabi",
+   "cat": "hofiz",
+   "title": "Qur'onni qalbim bahori qil",
+   "ar": "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي",
+   "tr": "Allohumma inni 'abduka, ibnu 'abdika, ibnu amatika, nasiyati biyadika, mazin fiyya hukmuka, 'adlun fiyya qozo'uka. As'aluka bi kulli ismin huva laka sammayta bihi nafsaka, av anzaltahu fi kitabika, av 'allamtahu ahadan min xolqika, avista'sarta bihi fi 'ilmil g'oybi 'indak, an taj'alal Qur'ana robi'a qolbi, va nura sodri, va jala'a huzni, va zahaba hammi.",
+   "uz": "Allohim, men Sening bandangman, bandangning o'g'liman, cho'ringning o'g'liman. Peshonam Sening qo'lingda, hukming menda o'tuvchi, qazoing men haqimda adolatlidir. O'zingni atagan yoki Kitobingda nozil qilgan yoki maxluqotingdan biriga o'rgatgan yoki huzuringdagi g'ayb ilmida saqlab qo'ygan har bir isming bilan so'raymanki, Qur'onni qalbimning bahori, ko'ksimning nuri, qayg'uimning ketishi va tashvishimning yo'qolishi qil.",
+   "src": "Ahmad",
+   "note": "Kim g'am-tashvishda buni aytsa, Alloh g'amini ketkazib, o'rniga quvonch beradi."
+  },
+  {
+   "id": "h_sajda",
+   "cat": "hofiz",
+   "title": "Tilovat sajdasida",
+   "ar": "سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، فَتَبارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
+   "tr": "Sajada vajhiya lillazi xolaqohu va shaqqo sam'ahu va basorahu bi havlihi va quvvatih, fatabarokallohu ahsanul xoliqin.",
+   "uz": "Yuzim uni yaratgan, o'z kuchi va quvvati bilan uning qulog'i va ko'zini ochgan Zotga sajda qildi. Yaratuvchilarning eng go'zali Alloh barakotlidir.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "h_sajda2",
+   "cat": "hofiz",
+   "title": "Tilovat sajdasida ajr so'rash",
+   "ar": "اللَّهُمَّ اكْتُبْ لِي بِهَا عِنْدَكَ أَجْراً، وَضَعْ عَنِّي بِهَا وِزْراً، وَاجْعَلْهَا لِي عِنْدَكَ ذُخْراً، وَتَقَبَّلْهَا مِنِّي كَمَا تَقَبَّلْتَهَا مِنْ عَبْدِكَ دَاوُدَ",
+   "tr": "Allohummaktub li biha 'indaka ajro, va zo' 'anni biha vizro, vaj'alha li 'indaka zuxro, va taqobbalha minni kama taqobbaltaha min 'abdika Dovud.",
+   "uz": "Allohim, bu sajda sababli huzuringda menga ajr yoz, u sababli gunohimni ket, uni huzuringda men uchun zaxira qil va bandang Dovuddan qabul qilganingdek mendan ham qabul qil.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "h_majlis",
+   "cat": "hofiz",
+   "title": "Tilovat va majlis oxirida",
+   "ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+   "tr": "Subhanakallohumma va bihamdika, ashhadu an la ilaha illa ant, astag'firuka va atubu ilayk.",
+   "uz": "Allohim, Seni hamd bilan poklab yod etaman. Sendan o'zga iloh yo'q deb guvohlik beraman. Sendan mag'firat so'rayman va Senga tavba qilaman.",
+   "src": "Abu Dovud, Termiziy, Nasoiy",
+   "note": "Majlisdagi behuda so'zlarga kafforat bo'ladi. Payg'ambarimiz tilovat va namozdan keyin ham shuni aytganlar (Nasoiy)."
+  },
+  {
+   "id": "u_uygonish",
+   "cat": "uyqu",
+   "title": "Uyg'onganda",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ",
+   "tr": "Alhamdu lillahillazi ahyana ba'da ma amatana va ilayhin-nushur.",
+   "uz": "Bizni o'ldirganidan (uxlatganidan) keyin tiriltirgan Allohga hamd bo'lsin. Qayta tirilish Unga tomondir.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "u_uygonish2",
+   "cat": "uyqu",
+   "title": "Uyg'onganda shukr",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لي بِذِكْرِهِ",
+   "tr": "Alhamdu lillahillazi 'afani fi jasadi, va rodda 'alayya ruhi, va azina li bi zikrih.",
+   "uz": "Jasadimga salomatlik bergan, ruhimni menga qaytargan va O'zini zikr qilishimga izn bergan Allohga hamd bo'lsin.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "u_bismika",
+   "cat": "uyqu",
+   "title": "Uxlashdan oldin",
+   "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+   "tr": "Bismika Allohumma amutu va ahya.",
+   "uz": "Allohim, Sening isming bilan o'laman (uxlayman) va tirilaman (uyg'onaman).",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "u_muavvizat",
+   "cat": "uyqu",
+   "title": "Ixlos, Falaq, Nos va puflash",
+   "ayah": "112:1-114:6",
+   "tr": "Qul huvallohu ahad. Allohus-somad. Lam yalid va lam yulad. Va lam yakun lahu kufuvan ahad.\nQul a'uzu bi robbil falaq. Min sharri ma xolaq. Va min sharri g'osiqin iza vaqob. Va min sharrin-naffasati fil 'uqod. Va min sharri hasidin iza hasad.\nQul a'uzu bi robbin-nas. Malikin-nas. Ilahin-nas. Min sharril vasvasil xonnas. Allazi yuvasvisu fi sudurin-nas. Minal jinnati van-nas.",
+   "src": "Buxoriy",
+   "note": "Kaftlarni jamlab ularga puflaydi, uch surani o'qiydi va qo'li yetgan joyiga, boshi va yuzidan boshlab surtadi. Buni uch marta qiladi.",
+   "count": 3
+  },
+  {
+   "id": "u_kursi",
+   "cat": "uyqu",
+   "title": "Uxlashdan oldin Oyatal kursi",
+   "ayah": "2:255",
+   "tr": "Allohu la ilaha illa huval hayyul qoyyum. La ta'xuzuhu sinatuv-va la navm. Lahu ma fis-samavati va ma fil arz. Man zallazi yashfa'u 'indahu illa bi iznih. Ya'lamu ma bayna aydihim va ma xolfahum. Va la yuhituna bi shay'im-min 'ilmihi illa bima sha'. Vasi'a kursiyyuhus-samavati val arz. Va la ya'uduhu hifzuhuma va huval 'aliyyul 'aziym.",
+   "src": "Buxoriy",
+   "note": "Kim uxlashdan oldin o'qisa, tonggacha Alloh tomonidan qo'riqchi bo'ladi va shayton unga yaqinlashmaydi."
+  },
+  {
+   "id": "u_baqara",
+   "cat": "uyqu",
+   "title": "Baqara surasining oxiri",
+   "ayah": "2:285-286",
+   "tr": "Amanar-rosulu bima unzila ilayhi mir-robbihi val mu'minun. Kullun amana billahi va mala'ikatihi va kutubihi va rusulih. La nufarriqu bayna ahadim-mir-rusulih. Va qolu sami'na va ato'na, g'ufronaka robbana va ilaykal masir. La yukallifullohu nafsan illa vus'aha. Laha ma kasabat va 'alayha maktasabat. Robbana la tu'axizna in nasina av axto'na. Robbana va la tahmil 'alayna isron kama hamaltahu 'alallazina min qoblina. Robbana va la tuhammilna ma la toqota lana bih. Va'fu 'anna, vag'fir lana, varhamna. Anta mavlana fansurna 'alal qovmil kafirin.",
+   "src": "Buxoriy, Muslim",
+   "note": "Kim kechasi bu ikki oyatni o'qisa, unga kifoya qiladi."
+  },
+  {
+   "id": "u_janbi",
+   "cat": "uyqu",
+   "title": "Yonboshlaganda",
+   "ar": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+   "tr": "Bismika robbi voza'tu janbi va bika arfa'uh, fa in amsakta nafsi farhamha, va in arsaltaha fahfazha bima tahfazu bihi 'ibadakas-solihin.",
+   "uz": "Robbim, Sening isming bilan yonboshimni qo'ydim va Sening izning bilan uni ko'taraman. Agar jonimni olib qolsang, unga rahm qil. Agar uni qo'yib yuborsang, solih bandalaringni qanday himoya qilsang, uni ham shunday himoya qil.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "u_qini",
+   "cat": "uyqu",
+   "title": "Azobingdan saqla",
+   "ar": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+   "tr": "Allohumma qini 'azabaka yavma tab'asu 'ibadak.",
+   "uz": "Allohim, bandalaringni qayta tiriltiradigan kuningda meni azobingdan saqla.",
+   "src": "Abu Dovud, Termiziy",
+   "count": 3
+  },
+  {
+   "id": "u_tasbih",
+   "cat": "uyqu",
+   "title": "Uxlashdan oldin tasbeh",
+   "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ",
+   "tr": "Subhanalloh (33 marta), Alhamdu lillah (33 marta), Allohu akbar (34 marta).",
+   "uz": "Alloh pokdir (33 marta), hamd Allohgadir (33 marta), Alloh buyukdir (34 marta).",
+   "src": "Buxoriy, Muslim",
+   "note": "Payg'ambarimiz buni Fotima va Aliga xizmatkordan yaxshiroq deb o'rgatganlar."
+  },
+  {
+   "id": "u_aslamtu",
+   "cat": "uyqu",
+   "title": "Uxlashdan oldin tavakkul",
+   "ar": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+   "tr": "Allohumma aslamtu nafsi ilayk, va favvaztu amri ilayk, va vajjahtu vajhi ilayk, va alja'tu zohri ilayk, rog'batan va rohbatan ilayk, la malja'a va la manja minka illa ilayk. Amantu bi kitabikallazi anzalt, va bi nabiyyikallazi arsalt.",
+   "uz": "Allohim, o'zimni Senga topshirdim, ishimni Senga havola qildim, yuzimni Senga qaratdim, orqamni Senga suyadim: Senga rag'bat va Sendan qo'rquv bilan. Sendan qochib boradigan va qutuladigan joy yo'q, faqat Sening O'zingga. Sen nozil qilgan Kitobingga va Sen yuborgan Payg'ambaringga iymon keltirdim.",
+   "src": "Buxoriy, Muslim",
+   "note": "Kim shu kechasi vafot etsa, fitrat ustida vafot etadi."
+  },
+  {
+   "id": "u_tunda",
+   "cat": "uyqu",
+   "title": "Tunda uyg'onib ketganda",
+   "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ الْوَاحِدُ الْقَهّارُ، رَبُّ السَّمَوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزيزُ الْغَفَّارُ",
+   "tr": "La ilaha illallohul vahidul qohhar, robbus-samavati val arzi va ma baynahumal 'azizul g'affar.",
+   "uz": "Yagona, qahr qiluvchi Allohdan o'zga iloh yo'q. U osmonlar, yer va ularning orasidagi narsalarning Robbi, aziz va o'ta kechiruvchidir.",
+   "src": "Nasoiy, Hokim"
+  },
+  {
+   "id": "u_qorqinch",
+   "cat": "uyqu",
+   "title": "Qo'rqib uyg'onganda",
+   "ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّياطِينِ وَأَنْ يَحْضُرُونِ",
+   "tr": "A'uzu bi kalimatillahit-tammati min g'azobihi va 'iqobihi, va sharri 'ibadihi, va min hamazatish-shayatini va ay-yahzurun.",
+   "uz": "Allohning mukammal kalimalari bilan Uning g'azabidan, iqobidan, bandalarining yomonligidan, shaytonlarning vasvasalaridan va ularning yonimga kelishidan panoh so'rayman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "d_uydan",
+   "cat": "kundalik",
+   "title": "Uydan chiqayotganda",
+   "ar": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ",
+   "tr": "Bismillahi tavakkaltu 'alallohi, va la havla va la quvvata illa billah.",
+   "uz": "Allohning nomi bilan. Allohga tavakkal qildim. Kuch ham, quvvat ham faqat Alloh bilandir.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Bu aytilganda \"Hidoyat topding, kifoya qilinding va saqlanding\" deyiladi va shayton undan uzoqlashadi."
+  },
+  {
+   "id": "d_uyga",
+   "cat": "kundalik",
+   "title": "Uyga kirganda",
+   "ar": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+   "tr": "Bismillahi valajna, va bismillahi xorojna, va 'alallohi robbina tavakkalna.",
+   "uz": "Allohning nomi bilan kirdik, Allohning nomi bilan chiqdik va Robbimiz Allohga tavakkal qildik.",
+   "src": "Abu Dovud",
+   "note": "So'ng oila a'zolariga salom beradi."
+  },
+  {
+   "id": "d_masjidga",
+   "cat": "kundalik",
+   "title": "Masjidga kirganda",
+   "ar": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+   "tr": "Bismillahi vas-solatu vas-salamu 'ala rosulillah. Allohummaftah li abvaba rohmatik.",
+   "uz": "Allohning nomi bilan. Allohning Rasuliga salovat va salom bo'lsin. Allohim, menga rahmating eshiklarini och.",
+   "src": "Muslim, Abu Dovud",
+   "note": "Masjidga o'ng oyoq bilan kiriladi."
+  },
+  {
+   "id": "d_masjiddan",
+   "cat": "kundalik",
+   "title": "Masjiddan chiqqanda",
+   "ar": "بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
+   "tr": "Bismillahi vas-solatu vas-salamu 'ala rosulillah. Allohumma inni as'aluka min fazlik. Allohumma'simni minash-shaytonir rojim.",
+   "uz": "Allohning nomi bilan. Allohning Rasuliga salovat va salom bo'lsin. Allohim, Sendan fazlingni so'rayman. Allohim, meni quvilgan shaytondan saqla.",
+   "src": "Muslim, Ibn Moja",
+   "note": "Masjiddan chap oyoq bilan chiqiladi."
+  },
+  {
+   "id": "d_hojat_kir",
+   "cat": "kundalik",
+   "title": "Hojatxonaga kirishda",
+   "ar": "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبائِث",
+   "tr": "Bismillah. Allohumma inni a'uzu bika minal xubusi val xoba'is.",
+   "uz": "Allohning nomi bilan. Allohim, erkak va ayol shaytonlardan (barcha nopoklikdan) Sening panohingga qochaman.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "d_hojat_chiq",
+   "cat": "kundalik",
+   "title": "Hojatxonadan chiqqanda",
+   "ar": "غُفْرَانَكَ",
+   "tr": "G'ufronak.",
+   "uz": "(Allohim,) Sendan mag'firat so'rayman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "d_tahorat",
+   "cat": "kundalik",
+   "title": "Tahoratdan keyin",
+   "ar": "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ\nاللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+   "tr": "Ashhadu an la ilaha illallohu vahdahu la sharika lah, va ashhadu anna Muhammadan 'abduhu va rosuluh. Allohummaj'alni minat-tavvabina vaj'alni minal mutatohhirin.",
+   "uz": "Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q deb guvohlik beraman va Muhammad Uning bandasi va Rasuli deb guvohlik beraman. Allohim, meni tavba qiluvchilardan va poklanuvchilardan qil.",
+   "src": "Muslim, Termiziy",
+   "note": "Kim buni aytsa, jannatning sakkiz eshigi ochiladi, xohlaganidan kiradi."
+  },
+  {
+   "id": "d_kiyim",
+   "cat": "kundalik",
+   "title": "Kiyim kiyganda",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
+   "tr": "Alhamdu lillahillazi kasani haza va rozaqonihi min g'oyri havlin minni va la quvvah.",
+   "uz": "Menga buni kiydirgan va mening kuch-quvvatimsiz uni rizq qilib bergan Allohga hamd bo'lsin.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Kim buni aytsa, oldingi gunohlari kechiriladi."
+  },
+  {
+   "id": "d_yangi_kiyim",
+   "cat": "kundalik",
+   "title": "Yangi kiyim kiyganda",
+   "ar": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+   "tr": "Allohumma lakal hamdu anta kasavtanihi, as'aluka min xoyrihi va xoyri ma suni'a lah, va a'uzu bika min sharrihi va sharri ma suni'a lah.",
+   "uz": "Allohim, Senga hamd bo'lsin, uni menga Sen kiydirding. Sendan uning yaxshiligini va u nima uchun yaratilgan bo'lsa, o'shaning yaxshiligini so'rayman. Uning yomonligidan va u nima uchun yaratilgan bo'lsa, o'shaning yomonligidan panoh so'rayman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "d_ovqat",
+   "cat": "kundalik",
+   "title": "Ovqatdan oldin",
+   "ar": "بِسْمِ اللَّهِ\nبِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+   "tr": "Bismillah.\n(Esdan chiqsa:) Bismillahi fi avvalihi va axirih.",
+   "uz": "Allohning nomi bilan.\n(Boshida aytish esdan chiqsa:) Boshida ham, oxirida ham Allohning nomi bilan.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "d_ovqat_keyin",
+   "cat": "kundalik",
+   "title": "Ovqatdan keyin",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
+   "tr": "Alhamdu lillahillazi at'amani haza va rozaqonihi min g'oyri havlin minni va la quvvah.",
+   "uz": "Menga buni yedirgan va mening kuch-quvvatimsiz rizq qilib bergan Allohga hamd bo'lsin.",
+   "src": "Abu Dovud, Termiziy, Ibn Moja",
+   "note": "Kim buni aytsa, oldingi gunohlari kechiriladi."
+  },
+  {
+   "id": "d_mezbon",
+   "cat": "kundalik",
+   "title": "Mezbon haqqiga duo",
+   "ar": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُم، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+   "tr": "Allohumma barik lahum fima rozaqtahum, vag'fir lahum varhamhum.",
+   "uz": "Allohim, ularga bergan rizqingda baraka ber, ularni kechir va ularga rahm qil.",
+   "src": "Muslim"
+  },
+  {
+   "id": "d_aksirish",
+   "cat": "kundalik",
+   "title": "Aksirganda",
+   "ar": "الْحَمْدُ لِلَّهِ\nيَرْحَمُكَ اللَّهُ\nيَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+   "tr": "Alhamdu lillah.\nYarhamukalloh.\nYahdikumullohu va yuslihu balakum.",
+   "uz": "Aksirgan kishi: \"Hamd Allohga.\"\nEshitgan kishi: \"Alloh senga rahm qilsin.\"\nAksirgan javobi: \"Alloh sizlarni hidoyat qilsin va holingizni isloh qilsin.\"",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "d_nikoh",
+   "cat": "kundalik",
+   "title": "Yangi turmush qurganlarga",
+   "ar": "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
+   "tr": "Barokallohu laka va baroka 'alayka va jama'a baynakuma fi xoyr.",
+   "uz": "Alloh senga baraka bersin, senga barakasini yog'dirsin va ikkingizni yaxshilikda jamlasin.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "d_jazak",
+   "cat": "kundalik",
+   "title": "Yaxshilik qilganga",
+   "ar": "جَزَاكَ اللَّهُ خَيْراً",
+   "tr": "Jazakallohu xoyro.",
+   "uz": "Alloh senga yaxshilik bilan mukofot bersin.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "d_bozor",
+   "cat": "kundalik",
+   "title": "Bozorga kirganda",
+   "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لاِ يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+   "tr": "La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamd, yuhyi va yumitu va huva hayyun la yamut, biyadihil xoyr, va huva 'ala kulli shay'in qodir.",
+   "uz": "Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir. U tiriltiradi va o'ldiradi. U o'lmaydigan Tirikdir. Yaxshilik Uning qo'lida. U har narsaga qodirdir.",
+   "src": "Termiziy, Ibn Moja"
+  },
+  {
+   "id": "d_xursand",
+   "cat": "kundalik",
+   "title": "Xursand yoki xafa bo'lganda",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ\nالْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ",
+   "tr": "Alhamdu lillahillazi bi ni'matihi tatimmus-solihat.\nAlhamdu lillahi 'ala kulli hal.",
+   "uz": "(Xursand bo'lganda:) Ne'mati bilan yaxshi ishlar to'liq bo'ladigan Allohga hamd bo'lsin.\n(Yoqmagan ish bo'lganda:) Har qanday holda ham Allohga hamd bo'lsin.",
+   "src": "Ibn Moja, Hokim"
+  },
+  {
+   "id": "r_saharlik",
+   "cat": "ramazon",
+   "title": "Saharlik duosi (niyat)",
+   "ar": "نَوَيْتُ أَنْ أَصُومَ صَوْمَ شَهْرِ رَمَضَانَ مِنَ الْفَجْرِ إِلَى الْمَغْرِبِ خَالِصًا لِلَّهِ تَعَالَى، اللَّهُ أَكْبَرُ",
+   "tr": "Navaytu an asuma sovma shahri Ramazona minal fajri ilal mag'ribi, xolisan lillahi ta'ala. Allohu akbar.",
+   "uz": "Ramazon oyining ro'zasini subhdan to kun botguncha xolis Alloh taolo uchun tutishni niyat qildim. Alloh buyukdir.",
+   "src": "O'zbekiston musulmonlari idorasi taqvimidagi niyat",
+   "note": "Niyat qalb bilan qilinadi, til bilan aytish yaxshi."
+  },
+  {
+   "id": "r_iftorlik",
+   "cat": "ramazon",
+   "title": "Iftorlik duosi",
+   "ar": "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ، فَاغْفِرْ لِي يَا غَفَّارُ مَا قَدَّمْتُ وَمَا أَخَّرْتُ",
+   "tr": "Allohumma laka sumtu va bika amantu va 'alayka tavakkaltu va 'ala rizqika aftartu, fag'firli ya G'offaru ma qoddamtu va ma axxortu.",
+   "uz": "Allohim, Sen uchun ro'za tutdim, Senga iymon keltirdim, Senga tavakkal qildim va bergan rizqing bilan og'iz ochdim. Ey gunohlarni kechiruvchi Zot, mening oldingi va keyingi gunohlarimni kechir.",
+   "src": "Hanafiy faqihlar kitoblarida; qisqa shakli — Abu Dovud"
+  },
+  {
+   "id": "r_zahaba",
+   "cat": "ramazon",
+   "title": "Og'iz ochgandan keyin",
+   "ar": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+   "tr": "Zahabaz-zoma'u vabtallatil 'uruqu va sabatal ajru in sha Alloh.",
+   "uz": "Chanqoq ketdi, tomirlar namlandi va, Alloh xohlasa, ajr sobit bo'ldi.",
+   "src": "Abu Dovud"
+  },
+  {
+   "id": "r_rahmat",
+   "cat": "ramazon",
+   "title": "Iftorda mag'firat so'rash",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",
+   "tr": "Allohumma inni as'aluka bi rohmatikallati vasi'at kulla shay'in an tag'fira li.",
+   "uz": "Allohim, hamma narsani qamrab olgan rahmating bilan so'raymanki, meni kechirgin.",
+   "src": "Ibn Moja"
+  },
+  {
+   "id": "r_qadr",
+   "cat": "ramazon",
+   "title": "Qadr kechasi duosi",
+   "ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+   "tr": "Allohumma innaka 'afuvvun tuhibbul 'afva fa'fu 'anni.",
+   "uz": "Allohim, albatta Sen afv qiluvchisan, afvni yaxshi ko'rasan, meni afv qil.",
+   "src": "Termiziy, Ibn Moja",
+   "note": "Oisha onamiz Qadr kechasida nima deyishni so'raganlarida Payg'ambarimiz shuni o'rgatganlar."
+  },
+  {
+   "id": "s_minish",
+   "cat": "safar",
+   "title": "Ulovga minganda",
+   "ar": "بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+   "tr": "Bismillah, valhamdu lillah. Subhanallazi saxxoro lana haza va ma kunna lahu muqrinin. Va inna ila robbina lamunqolibun. Alhamdu lillah, alhamdu lillah, alhamdu lillah. Allohu akbar, Allohu akbar, Allohu akbar. Subhanakallohumma inni zolamtu nafsi fag'firli, fa innahu la yag'firuz-zunuba illa ant.",
+   "uz": "Allohning nomi bilan. Hamd Allohga. Bizga buni bo'ysundirgan Zot pokdir, biz bunga qodir emas edik. Albatta, biz Robbimizga qaytuvchimiz. Hamd Allohga (3 marta). Alloh buyukdir (3 marta). Allohim, Sen poksan, men o'zimga zulm qildim, meni kechir, chunki gunohlarni faqat Sen kechirasan.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "s_safar",
+   "cat": "safar",
+   "title": "Safar duosi",
+   "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+   "tr": "Allohu akbar, Allohu akbar, Allohu akbar. Subhanallazi saxxoro lana haza va ma kunna lahu muqrinin. Va inna ila robbina lamunqolibun. Allohumma inna nas'aluka fi safarina hazal birro vat-taqva, va minal 'amali ma tarzo. Allohumma havvin 'alayna safarana haza vatvi 'anna bu'dah. Allohumma antas-sohibu fis-safar, val xolifatu fil ahl. Allohumma inni a'uzu bika min va'sa'is-safar, va ka'abatil manzar, va su'il munqolabi fil mali val ahl.",
+   "uz": "Alloh buyukdir (3 marta). Bizga buni bo'ysundirgan Zot pokdir, biz bunga qodir emas edik. Albatta, biz Robbimizga qaytuvchimiz. Allohim, biz Sendan ushbu safarimizda yaxshilik va taqvo hamda Sen rozi bo'ladigan amalni so'raymiz. Allohim, bu safarimizni bizga oson qil va uzoqligini qisqart. Allohim, Sen safarda hamroh va ortimizdagi ahlimizga qaraguvchisan. Allohim, safar mashaqqatidan, ko'ngilsiz manzaradan va molu ahlimizga yomon holda qaytishdan Sening panohingga qochaman.",
+   "src": "Muslim",
+   "note": "Qaytishda ham shularni aytib, \"Oyibuna, toibuna, 'obiduna, li robbina hamidun\" deb qo'shadi."
+  },
+  {
+   "id": "s_qaytish",
+   "cat": "safar",
+   "title": "Safardan qaytganda",
+   "ar": "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ",
+   "tr": "Oyibuna, toibuna, 'obiduna, li robbina hamidun.",
+   "uz": "Qaytuvchimiz, tavba qiluvchimiz, ibodat qiluvchimiz, Robbimizga hamd aytuvchimiz.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "s_vido",
+   "cat": "safar",
+   "title": "Safarga ketayotganni kuzatganda",
+   "ar": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
+   "tr": "Astavdi'ullaha dinaka va amanataka va xovatima 'amalik.",
+   "uz": "Diningni, omonatingni va amallaringning oxirini Allohga omonat topshiraman.",
+   "src": "Abu Dovud, Termiziy"
+  },
+  {
+   "id": "s_vido2",
+   "cat": "safar",
+   "title": "Musofir qoluvchilarga",
+   "ar": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ",
+   "tr": "Astavdi'ukumullohallazi la tazi'u vado'i'uh.",
+   "uz": "Sizlarni omonatlari zoye bo'lmaydigan Allohga omonat topshiraman.",
+   "src": "Ibn Moja, Ahmad"
+  },
+  {
+   "id": "s_zuvvad",
+   "cat": "safar",
+   "title": "Musofirga duo",
+   "ar": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ",
+   "tr": "Zavvadakallohut-taqva, va g'afaro zanbaka, va yassaro lakal xoyro haysu ma kunt.",
+   "uz": "Alloh senga taqvoni yo'l ozig'i qilsin, gunohingni kechirsin va qayerda bo'lsang ham yaxshilikni oson qilsin.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "q_hamm",
+   "cat": "qiyin",
+   "title": "G'am va tashvishda",
+   "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+   "tr": "Allohumma inni a'uzu bika minal hammi val hazan, val 'ajzi val kasal, val buxli val jubn, va zola'id-dayni va g'olabatir-rijal.",
+   "uz": "Allohim, g'am va qayg'udan, ojizlik va dangasalikdan, baxillik va qo'rqoqlikdan, qarz og'irligidan va odamlarning zo'ravonligidan Sening panohingga qochaman.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "q_rabi",
+   "cat": "qiyin",
+   "title": "Qattiq g'amda",
+   "ar": "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي",
+   "tr": "Allohumma inni 'abduka, ibnu 'abdika, ibnu amatika, nasiyati biyadika, mazin fiyya hukmuka, 'adlun fiyya qozo'uka. As'aluka bi kulli ismin huva laka sammayta bihi nafsaka, av anzaltahu fi kitabika, av 'allamtahu ahadan min xolqika, avista'sarta bihi fi 'ilmil g'oybi 'indak, an taj'alal Qur'ana robi'a qolbi, va nura sodri, va jala'a huzni, va zahaba hammi.",
+   "uz": "Allohim, men Sening bandangman, bandangning o'g'liman, cho'ringning o'g'liman. Peshonam Sening qo'lingda, hukming menda o'tuvchi, qazoing men haqimda adolatlidir. O'zingni atagan yoki Kitobingda nozil qilgan yoki maxluqotingdan biriga o'rgatgan yoki huzuringdagi g'ayb ilmida saqlab qo'ygan har bir isming bilan so'raymanki, Qur'onni qalbimning bahori, ko'ksimning nuri, qayg'uimning ketishi va tashvishimning yo'qolishi qil.",
+   "src": "Ahmad",
+   "note": "Kim g'am-tashvishda buni aytsa, Alloh g'amini ketkazib, o'rniga quvonch beradi."
+  },
+  {
+   "id": "q_karb",
+   "cat": "qiyin",
+   "title": "Og'ir kunda",
+   "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+   "tr": "La ilaha illallohul 'aziymul halim. La ilaha illallohu robbul 'arshil 'aziym. La ilaha illallohu robbus-samavati va robbul arzi va robbul 'arshil karim.",
+   "uz": "Ulug' va halim Allohdan o'zga iloh yo'q. Ulug' Arshning Robbi Allohdan o'zga iloh yo'q. Osmonlarning Robbi, yerning Robbi va karamli Arshning Robbi Allohdan o'zga iloh yo'q.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "q_karb2",
+   "cat": "qiyin",
+   "title": "Rahmatingdan umidvorman",
+   "ar": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+   "tr": "Allohumma rohmataka arju, fala takilni ila nafsi torfata 'ayn, va aslih li sha'ni kullah, la ilaha illa ant.",
+   "uz": "Allohim, rahmatingdan umid qilaman. Meni ko'z ochib-yumguncha ham o'z nafsimga topshirib qo'yma. Barcha ishlarimni isloh qil. Sendan o'zga iloh yo'q.",
+   "src": "Abu Dovud"
+  },
+  {
+   "id": "q_yunus",
+   "cat": "qiyin",
+   "title": "Yunus alayhissalom duosi",
+   "ar": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ",
+   "tr": "La ilaha illa anta subhanaka inni kuntu minaz-zolimin.",
+   "uz": "Sendan o'zga iloh yo'q. Sen poksan. Albatta, men zolimlardan bo'ldim.",
+   "src": "Termiziy"
+  },
+  {
+   "id": "q_karb3",
+   "cat": "qiyin",
+   "title": "Alloh mening Robbim",
+   "ar": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً",
+   "tr": "Allohu Allohu robbi la ushriku bihi shay'a.",
+   "uz": "Alloh, Alloh mening Robbim. Unga hech narsani sherik qilmayman.",
+   "src": "Abu Dovud"
+  },
+  {
+   "id": "q_qarz",
+   "cat": "qiyin",
+   "title": "Qarzdan qutulish uchun",
+   "ar": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكِ عَمَّنْ سِوَاكَ",
+   "tr": "Allohummakfini bi halalika 'an haromik, va ag'nini bi fazlika 'amman sivak.",
+   "uz": "Allohim, haloling bilan meni haromingdan behojat qil va fazling bilan meni Sendan boshqalardan behojat qil.",
+   "src": "Termiziy",
+   "note": "Tog'dek qarzi bo'lsa ham, Alloh uni ado qilib beradi."
+  },
+  {
+   "id": "q_oson",
+   "cat": "qiyin",
+   "title": "Ish qiyin bo'lganda",
+   "ar": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً",
+   "tr": "Allohumma la sahla illa ma ja'altahu sahla, va anta taj'alul hazna iza shi'ta sahla.",
+   "uz": "Allohim, Sen oson qilgan narsadan boshqa oson narsa yo'q. Sen xohlasang, qiyinni ham oson qilasan.",
+   "src": "Ibn Hibbon"
+  },
+  {
+   "id": "q_musibat",
+   "cat": "qiyin",
+   "title": "Musibat yetganda",
+   "ar": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرَاً مِنْهَا",
+   "tr": "Inna lillahi va inna ilayhi roji'un. Allohumma'jurni fi musibati va axlif li xoyron minha.",
+   "uz": "Albatta, biz Allohnikimiz va albatta Unga qaytuvchimiz. Allohim, musibatim uchun menga ajr ber va o'rniga undan yaxshirog'ini ber.",
+   "src": "Muslim"
+  },
+  {
+   "id": "q_qadar",
+   "cat": "qiyin",
+   "title": "Yoqmagan ish bo'lganda",
+   "ar": "قَدَرُ اللَّهُ وَمَا شَاءَ فَعَلَ",
+   "tr": "Qoddarollohu va ma sha'a fa'al.",
+   "uz": "Alloh taqdir qildi, xohlaganini qildi.",
+   "src": "Muslim"
+  },
+  {
+   "id": "q_gazab",
+   "cat": "qiyin",
+   "title": "G'azablanganda",
+   "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+   "tr": "A'uzu billahi minash-shaytonir rojim.",
+   "uz": "Quvilgan shaytondan Allohning panohiga qochaman.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "q_vasvasa",
+   "cat": "qiyin",
+   "title": "Iymonga vasvasa kelganda",
+   "ar": "آمَنْتُ بِاللَّهِ وَرُسُلِهِ",
+   "tr": "Amantu billahi va rusulih.",
+   "uz": "Allohga va Uning payg'ambarlariga iymon keltirdim.",
+   "src": "Muslim"
+  },
+  {
+   "id": "i_sayyid",
+   "cat": "istigfor",
+   "title": "Sayyidul istig'for",
+   "ar": "اللّهمَّ أَنْتَ رَبِّي لا إلهَ إلاّ أَنْتَ، خَلَقْتَني وَأَنا عَبْدُك، وَأَنا عَلى عَهْدِكَ وَوَعْدِكَ ما اسْتَطَعْت، أَعوذُ بِكَ مِنْ شَرِّ ما صَنَعْت، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبوءُ بِذَنْبي فَاغْفِرْ لي فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْتَ",
+   "tr": "Allohumma anta robbi, la ilaha illa ant. Xolaqtani va ana 'abduk, va ana 'ala 'ahdika va va'dika mastato't. A'uzu bika min sharri ma sona't. Abu'u laka bi ni'matika 'alayya, va abu'u bi zanbi, fag'firli, fa innahu la yag'firuz-zunuba illa ant.",
+   "uz": "Allohim, Sen mening Robbimsan, Sendan o'zga iloh yo'q. Meni Sen yaratding, men Sening bandangman. Qo'limdan kelgancha Senga bergan ahdim va va'damda turibman. Qilgan ishlarimning yomonligidan Senga panoh so'rayman. Menga bergan ne'matlaringni e'tirof etaman va gunohimni ham e'tirof etaman. Meni kechir, chunki gunohlarni Sendan boshqa hech kim kechirmaydi.",
+   "src": "Buxoriy",
+   "note": "Istig'forning eng afzali."
+  },
+  {
+   "id": "i_azim",
+   "cat": "istigfor",
+   "title": "Astag'firullohal 'aziym",
+   "ar": "أسْتَغْفِرُ اللهَ العَظِيمَ الَّذِي لاَ إلَهَ إلاَّ هُوَ، الحَيُّ القَيُّومُ، وَأتُوبُ إلَيهِ",
+   "tr": "Astag'firullohal 'aziymallazi la ilaha illa huval hayyul qoyyumu va atubu ilayh.",
+   "uz": "O'zidan o'zga iloh yo'q, Tirik va Qoyyum bo'lgan ulug' Allohdan mag'firat so'rayman va Unga tavba qilaman.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Kim buni aytsa, jangdan qochgan bo'lsa ham kechiriladi.",
+   "count": 3
+  },
+  {
+   "id": "i_100",
+   "cat": "istigfor",
+   "title": "Kuniga yuz marta istig'for",
+   "ar": "أسْتَغْفِرُ اللهَ وَأتُوبُ إلَيْهِ",
+   "tr": "Astag'firulloha va atubu ilayh.",
+   "uz": "Allohdan mag'firat so'rayman va Unga tavba qilaman.",
+   "src": "Buxoriy, Muslim",
+   "count": 100
+  },
+  {
+   "id": "i_kalimatan",
+   "cat": "istigfor",
+   "title": "Tilga yengil, tarozida og'ir",
+   "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ",
+   "tr": "Subhanallohi va bihamdihi, subhanallohil 'aziym.",
+   "uz": "Allohni hamd bilan poklab yod etaman. Ulug' Allohni poklab yod etaman.",
+   "src": "Buxoriy, Muslim",
+   "note": "Bu ikki kalima tilga yengil, tarozida og'ir va Rahmonga mahbubdir."
+  },
+  {
+   "id": "i_baqiyat",
+   "cat": "istigfor",
+   "title": "Eng suyukli to'rt kalima",
+   "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ",
+   "tr": "Subhanalloh, valhamdu lillah, va la ilaha illalloh, vallohu akbar.",
+   "uz": "Alloh pokdir, hamd Allohgadir, Allohdan o'zga iloh yo'q, Alloh buyukdir.",
+   "src": "Muslim",
+   "note": "Bu so'zlarni aytish quyosh chiqqan barcha narsadan suyukliroqdir."
+  },
+  {
+   "id": "i_havqala",
+   "cat": "istigfor",
+   "title": "Jannat xazinasi",
+   "ar": "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+   "tr": "La havla va la quvvata illa billah.",
+   "uz": "Kuch ham, quvvat ham faqat Alloh bilandir.",
+   "src": "Buxoriy, Muslim",
+   "note": "Bu jannat xazinalaridan bir xazinadir."
+  },
+  {
+   "id": "i_subhan",
+   "cat": "istigfor",
+   "title": "Subhanallohi va bihamdih",
+   "ar": "سُبْحانَ اللهِ وَبِحَمْدِهِ",
+   "tr": "Subhanallohi va bihamdih.",
+   "uz": "Allohni hamd bilan poklab yod etaman.",
+   "src": "Muslim",
+   "note": "Kim kuniga yuz marta aytsa, dengiz ko'pigicha bo'lsa ham xatolari kechiriladi (Buxoriy).",
+   "count": 100
+  },
+  {
+   "id": "i_tahlil",
+   "cat": "istigfor",
+   "title": "La ilaha illallohu vahdahu",
+   "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+   "tr": "La ilaha illallohu vahdahu la sharika lah, lahul mulku va lahul hamdu va huva 'ala kulli shay'in qodir.",
+   "uz": "Yolg'iz Allohdan o'zga iloh yo'q, Uning sherigi yo'q. Mulk ham, hamd ham Unikidir. U har narsaga qodirdir.",
+   "src": "Buxoriy, Muslim",
+   "count": 100
+  },
+  {
+   "id": "i_salovat",
+   "cat": "istigfor",
+   "title": "Salovat",
+   "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد",
+   "tr": "Allohumma solli va sallim va barik 'ala nabiyyina Muhammad.",
+   "uz": "Allohim, Payg'ambarimiz Muhammadga salovat, salom va baraka yo'lla.",
+   "src": "Tabaroniy",
+   "count": 10
+  },
+  {
+   "id": "i_besh",
+   "cat": "istigfor",
+   "title": "Besh narsa so'rash",
+   "ar": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
+   "tr": "Allohummag'firli, varhamni, vahdini, va 'afini, varzuqni.",
+   "uz": "Allohim, meni kechir, menga rahm qil, meni hidoyat qil, menga ofiyat ber va menga rizq ber.",
+   "src": "Muslim"
+  },
+  {
+   "id": "b_labas",
+   "cat": "bemor",
+   "title": "Bemorni ko'rganda",
+   "ar": "لاَ بأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+   "tr": "La ba'sa tohurun in sha Alloh.",
+   "uz": "Zarari yo'q, Alloh xohlasa, (bu kasallik gunohlardan) poklovchidir.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "b_shifo",
+   "cat": "bemor",
+   "title": "Bemorga shifo so'rash",
+   "ar": "أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ",
+   "tr": "As'alullohal 'aziyma robbal 'arshil 'aziymi ay-yashfiyak.",
+   "uz": "Ulug' Arshning Robbi, ulug' Allohdan senga shifo berishini so'rayman.",
+   "src": "Abu Dovud, Termiziy",
+   "note": "Ajali yetmagan bemor uchun yetti marta aytilsa, Alloh unga shifo beradi.",
+   "count": 7
+  },
+  {
+   "id": "b_ogriq",
+   "cat": "bemor",
+   "title": "Badanda og'riq bo'lganda",
+   "ar": "بِسْمِ اللَّهِ\nأَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+   "tr": "Bismillah (3 marta).\nA'uzu billahi va qudratihi min sharri ma ajidu va uhaziru (7 marta).",
+   "uz": "Allohning nomi bilan (3 marta).\nSezayotgan va qo'rqayotgan narsamning yomonligidan Alloh va Uning qudrati bilan panoh so'rayman (7 marta).",
+   "src": "Muslim",
+   "note": "Qo'lni og'riyotgan joyga qo'yib aytiladi."
+  },
+  {
+   "id": "b_janoza",
+   "cat": "bemor",
+   "title": "Janoza duosi",
+   "ar": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلاَمِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الإِيمَانِ، اللَّهُمَّ لاَ تَحْرِمْنَا أَجْرَهُ، وَلاَ تُضِلَّنَا بَعْدَهُ",
+   "tr": "Allohummag'fir li hayyina va mayyitina, va shahidina va g'o'ibina, va sog'irina va kabirina, va zakarina va unsana. Allohumma man ahyaytahu minna fa ahyihi 'alal islam, va man tavaffaytahu minna fatavaffahu 'alal iyman. Allohumma la tahrimna ajrahu va la tuzillana ba'dah.",
+   "uz": "Allohim, tirigimizni va o'ligimizni, hozirimizni va g'oyibimizni, kichigimizni va kattamizni, erkagimizni va ayolimizni kechir. Allohim, bizdan kimni tirik qoldirsang, Islomda yashat, kimni vafot ettirsang, iymon bilan vafot ettir. Allohim, bizni uning ajridan mahrum qilma va undan keyin bizni yo'ldan ozdirma.",
+   "src": "Termiziy, Abu Dovud, Ibn Moja",
+   "note": "Hanafiy mazhabida janoza namozining uchinchi takbiridan keyin o'qiladi."
+  },
+  {
+   "id": "b_mayyit",
+   "cat": "bemor",
+   "title": "Marhum uchun duo",
+   "ar": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، وَزَوْجَاً خَيْراً مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ القَبْرِ وَعَذَابِ النَّارِ",
+   "tr": "Allohummag'fir lahu varhamhu, va 'afihi va'fu 'anhu, va akrim nuzulahu, va vassi' mudxolahu, vag'silhu bil ma'i vas-salji val barod, va naqqihi minal xoto'ya kama naqqaytas-savbal abyaza minad-danas, va abdilhu doron xoyron min dorihi, va ahlan xoyron min ahlihi, va zavjan xoyron min zavjihi, va adxilhul jannata, va a'izhu min 'azabil qobri va 'azabin-nar.",
+   "uz": "Allohim, uni kechir, unga rahm qil, unga ofiyat ber va uni afv et. Uning manzilini hurmatli qil, kirish joyini keng qil. Uni suv, qor va do'l bilan yuv. Oq kiyimni kirdan tozalaganingdek, uni xatolardan tozala. Unga hovlisidan yaxshiroq hovli, ahlidan yaxshiroq ahl va juftidan yaxshiroq juft ber. Uni jannatga kirit va qabr azobidan hamda do'zax azobidan saqla.",
+   "src": "Muslim"
+  },
+  {
+   "id": "b_taziya",
+   "cat": "bemor",
+   "title": "Ta'ziya bildirganda",
+   "ar": "إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى",
+   "tr": "Inna lillahi ma axoza va lahu ma a'to, va kullu shay'in 'indahu bi ajalim-musamma.",
+   "uz": "Albatta, olgan narsasi ham Allohniki, bergan narsasi ham Uniki. Uning huzurida har bir narsaning belgilangan muddati bor.",
+   "src": "Buxoriy, Muslim",
+   "note": "So'ng \"Sabr qiling va savobini Allohdan umid qiling\" deyiladi."
+  },
+  {
+   "id": "b_dafn",
+   "cat": "bemor",
+   "title": "Dafndan keyin",
+   "ar": "اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ",
+   "tr": "Allohummag'fir lahu, Allohumma sabbithu.",
+   "uz": "Allohim, uni kechir. Allohim, uni (savolda) sobit qil.",
+   "src": "Abu Dovud"
+  },
+  {
+   "id": "b_qabr",
+   "cat": "bemor",
+   "title": "Qabristonni ziyorat qilganda",
+   "ar": "السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ، مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ، وَيَرْحَمُ اللَّهُ الْمُسْتَقدِمِينَ مِنَّا وَالْمُسْتأْخِرِينَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+   "tr": "As-salamu 'alaykum ahlad-diyari minal mu'minina val muslimin, va inna in sha Allohu bikum lahiqun, va yarhamullohul mustaqdimina minna val musta'xirin. As'alulloha lana va lakumul 'afiyah.",
+   "uz": "Ey bu diyorning mo'min va musulmon ahli, sizlarga salom bo'lsin. Alloh xohlasa, biz ham sizlarga qo'shilguvchimiz. Alloh bizdan oldin ketganlarga ham, keyin qolganlarga ham rahm qilsin. Allohdan biz uchun ham, sizlar uchun ham ofiyat so'rayman.",
+   "src": "Muslim"
+  },
+  {
+   "id": "tb_yomgir",
+   "cat": "tabiat",
+   "title": "Yomg'ir yog'ganda",
+   "ar": "اللَّهُمَّ صَيِّباً نَافِعاً",
+   "tr": "Allohumma soyyiban nafi'a.",
+   "uz": "Allohim, foydali yomg'ir qil.",
+   "src": "Buxoriy"
+  },
+  {
+   "id": "tb_yomgirdan",
+   "cat": "tabiat",
+   "title": "Yomg'irdan keyin",
+   "ar": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+   "tr": "Mutirna bi fazlillahi va rohmatih.",
+   "uz": "Allohning fazli va rahmati bilan bizga yomg'ir yog'dirildi.",
+   "src": "Buxoriy, Muslim"
+  },
+  {
+   "id": "tb_sorash",
+   "cat": "tabiat",
+   "title": "Yomg'ir so'rash",
+   "ar": "اللَّهُمَّ اسْقِنَا غَيْثاً مُغِيثاً مَرِيئاً مَرِيعاً، نَافِعاً غَيْرَ ضَارٍّ، عَاجِلاً غَيْرَ آجِلٍ",
+   "tr": "Allohummasqina g'oysan mug'isan mari'an mari'a, nafi'an g'oyra zorr, 'ajilan g'oyra ajil.",
+   "uz": "Allohim, bizni yordam beruvchi, yoqimli, hosil beruvchi, zararsiz foydali, kechiktirmasdan tez yog'adigan yomg'ir bilan sug'or.",
+   "src": "Abu Dovud"
+  },
+  {
+   "id": "tb_shamol",
+   "cat": "tabiat",
+   "title": "Shamol esganda",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+   "tr": "Allohumma inni as'aluka xoyroha va xoyro ma fiha va xoyro ma ursilat bih, va a'uzu bika min sharriha va sharri ma fiha va sharri ma ursilat bih.",
+   "uz": "Allohim, Sendan uning yaxshiligini, undagi narsaning yaxshiligini va u nima bilan yuborilgan bo'lsa, o'shaning yaxshiligini so'rayman. Uning yomonligidan, undagi narsaning yomonligidan va u nima bilan yuborilgan bo'lsa, o'shaning yomonligidan Sening panohingga qochaman.",
+   "src": "Muslim"
+  },
+  {
+   "id": "tb_momaqaldiroq",
+   "cat": "tabiat",
+   "title": "Momaqaldiroq eshitilganda",
+   "ar": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلاَئِكةُ مِنْ خِيفَتِهِ",
+   "tr": "Subhanallazi yusabbihur-ro'du bi hamdihi val mala'ikatu min xifatih.",
+   "uz": "Momaqaldiroq Uni hamd bilan poklab yod etadigan, farishtalar esa Uning qo'rquvidan tasbeh aytadigan Zot pokdir.",
+   "src": "Imom Molik, \"Muvatto\""
+  },
+  {
+   "id": "tb_hilol",
+   "cat": "tabiat",
+   "title": "Yangi oyni ko'rganda",
+   "ar": "اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلاَمَةِ وَالْإِسْلاَمِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ",
+   "tr": "Allohu akbar. Allohumma ahillahu 'alayna bil amni val iymani vas-salamati val islami vat-tavfiqi lima tuhibbu robbana va tarzo. Robbuna va robbukalloh.",
+   "uz": "Alloh buyukdir. Allohim, bu oyni bizga omonlik, iymon, salomatlik va Islom bilan hamda Robbimiz, Sen yaxshi ko'rgan va rozi bo'lgan ishlarga muvaffaqiyat bilan chiqar. (Ey oy,) bizning Robbimiz ham, sening Robbing ham Allohdir.",
+   "src": "Termiziy, Dorimiy"
+  }
+ ]
+}
