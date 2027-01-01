@@ -17,19 +17,19 @@ Belgilar: **VERIFIED** — shu yerda yoki GitHub Actions'da test/yig'ish bilan t
 - `duas.json`: 183 duo, 14 bo'lim, takror id yo'q, Qur'on oyatlari havolasi to'g'ri.
 
 ### Ma'lumot
-- `quran.db`: 604 bet, 6236 oyat, 114 sura; har betning 15 qatori quran.com V1 (1405-h. Madina mushafi) joylashuvidan, matn KFGQPC Hafs; o'zbekcha tarjima — Muhammad Sodiq Muhammad Yusuf.
+- `quran.db` (ma'lumot versiyasi 3): 604 bet, 6236 oyat, 114 sura; har betning 15 qatori **1441-h. Madina mushafi** tartibida (Quran for Android'dagi nashr). Qatorlar quran.com so'zlari (sura bo'yicha olingan, `by_page` so'z tashlab ketgani uchun) va QCF V4 shrift enlari bo'yicha qayta tiklangan (`tools/quran/qcf1441.py`). Quran for Android `ayahinfo_1440.db` bilan solishtirildi (faqat tekshiruv uchun, ilovaga kirmaydi): **6236/6236** oyat belgisi, **112/112** sura sarlavhasi, **17/17** o'rtalangan qator bir xil. Matn KFGQPC Hafs; o'zbekcha tarjima — Muhammad Sodiq Muhammad Yusuf.
 - Duolar matni `tools/duas/build_duas.py` bilan ochiq bazadan olingan va tozalangan (NFC, tatvilsiz); qunut, saharlik, iftorlik va Qadr kechasi duolari qo'shimcha manbalar bilan solishtirilgan.
 
 ### Android
 - Room 2 → 3 migratsiyasi: Robolectric testida eski v2 baza (aynan eski sxema) ochilib, betlar, o'qishlar va sessiyalar saqlangani tekshirildi.
 - `:app:assembleRelease`, `:app:lintRelease` (0 xato), `:app:testReleaseUnitTest` — shu yerda o'tdi.
-- GitHub Actions (run 8): build → test → lint → imzolash → `test-8` pre-release (`SahifaSanogi.apk` + `version.json`) — hammasi o'tdi. Aniq mushaf shrifti release'i `mushaf-v1` yaratildi: `mushaf-v1.zip` 53 107 226 bayt, 604 fayl, SHA-256 `mushaf-v1.json`da.
-- Emulyatorsiz rasmlar (Robolectric, `Shots.kt`, 9 ta sinov klassi): yorug', qorong'i, 320 dp + 130% yozuv, klaviatura ochiq (qidiruvda 7 natija ko'rinadi), bo'sh holat — hamma asosiy ekran; oyat raqamlari bezak ichida to'g'ri tartibda (`ShotsAyahMark`).
+- GitHub Actions: build → test → lint → imzolash → `test-N` pre-release (`SahifaSanogi.apk` + `version.json`). 1441 shrift to'plami `mushaf-1441` Release'ini CI o'zi yasaydi (`tools/quran/make_1441_pack.py`, fontTools 4.67.0); shu yerda yasalgani: 52 881 171 bayt, 604 fayl. Eski `mushaf-v1` Release'i GitHub'da qoldi, ilova uni endi ishlatmaydi.
+- Emulyatorsiz rasmlar (Robolectric, `Shots.kt`, 11 ta rasm klassi + `MigrationTest`): yorug', qorong'i, 320 dp + 130% yozuv, klaviatura ochiq (qidiruvda 7 natija ko'rinadi), bo'sh holat — hamma asosiy ekran; oyat raqamlari bezak ichida to'g'ri tartibda (`ShotsAyahMark`). Asl 1441 shrift bilan: 385-bet (Quran for Android rasmi bilan yonma-yon solishtirildi — qatorlar so'zma-so'z bir xil), 1–2-betlar, 42-bet tungi 320 dp (`ShotsPrint`, `ShotsPrintSmall`, `-PshotFonts=<v4mono papka>`); shrift bannerining 3 holati 320 dp + 130% yozuvda (`ShotsFontBanner`).
 - `tools/verify.py`: R.string kalitlari, format argumentlari, importlar, opt-in'lar, taqiqlangan konstruksiyalar, PendingIntent, yml ASCII, repoda sir yo'qligi — 0 xato.
 
 ## IMPLEMENTED-UNVERIFIED (telefonda sinalmagan)
 - Mushaf o'quvchi: 604 bet varaqlash (o'ngdan chapga), oyatni bosib turish varag'i (saqlash, nusxalash, tinglash, tarjima), tarjima sahifasi, kunduzgi/sepiya/tungi bet, ekran o'chmasligi.
-- Aniq bosma mushaf: 604 bet shrifti (QCF V1) yuklab olish — foizli, uzilsa davom etadi, SHA-256 tekshiriladi. Shrift to'plami GitHub Release `mushaf-v1`'da.
+- Asl mushaf ko'rinishi (1441-h. nashr): 604 bet shrifti (≈53 MB) Wi-Fi'da o'zi yuklanadi, mobil internetda mushaf tepasidagi bannerdan; foizli, uzilsa qolgan joyidan davom etadi, SHA-256 va hajm tekshiriladi. Bet to'liq enda 15 qator, yashil oyat belgilari, bezakli sura sarlavhasi, bismilla bosma nusxadagidek. Shrift yuklanmaguncha ichki Hafs shrifti bilan ko'rsatiladi.
 - Yodlash sinovi (yashirish rejimi): so'zma-so'z yoki oyatma-oyat ochish, baholash.
 - Qori tilovati: 10 qori, oyat/oraliq takrori, oyatni kuzatib belgilash, bildirishnomada boshqaruv, internetsiz eshitish uchun kesh.
 - Hifz: kunlik reja, xarita (604 bet), sinov, reja sozlamalari.
@@ -46,7 +46,13 @@ Belgilar: **VERIFIED** — shu yerda yoki GitHub Actions'da test/yig'ish bilan t
 - `update/Updater.kt`: PackageInstaller natijasi uchun PendingIntent Android 12+ da `FLAG_MUTABLE` — tizim o'rnatish holatini shu intentga yozadi, IMMUTABLE bo'lsa natija kelmaydi. Intent ilovaning o'z qabul qiluvchisiga aniq (explicit) yo'naltirilgan.
 
 ## Ruxsatlar
-- `INTERNET` yangi qo'shildi: tilovat audiosi, aniq mushaf shrifti va yangilanish uchun. Qur'on matni, tarjima va duolar ilova ichida, internetsiz ishlaydi.
+- `INTERNET`: tilovat audiosi, asl mushaf shrifti va yangilanish uchun. Qur'on matni, tarjima va duolar ilova ichida, internetsiz ishlaydi.
+- `ACCESS_NETWORK_STATE` (yangi): shrift to'plamini faqat Wi-Fi'da (pulsiz tarmoqda) o'zi yuklash uchun.
+
+## Shriftlar litsenziyasi
+- Bet shriftlari: King Fahd majmuasi (KFGQPC) QCF V4, quran.com orqali. Shrift ichida: "All rights reserved", "NOT FOR SALE" — faqat bepul, notijorat ilovada ishlatiladi. Repoga qo'shilmaydi, faqat `mushaf-1441` Release'idan yuklanadi.
+- Sura nomlari shrifti `res/font/sura_names.ttf`: quran.com-frontend-next (MIT, IcoMoon).
+- Ichki matn shrifti: KFGQPC Uthmanic Hafs.
 
 ## 2.0 dan o'tish
 - 3.0 xuddi shu kalit bilan imzolanadi, shuning uchun 2.0 ustidan o'rnatiladi va ma'lumot saqlanadi (Room 2 → 3 migratsiyasi). 2.0 da yangilovchi yo'q, shuning uchun birinchi marta qo'lda o'rnatiladi, keyingilari o'zi keladi.

@@ -8,6 +8,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -89,7 +90,16 @@ fun ReaderScreen(initialPage: Int, initialAyah: Int, startHidden: Boolean, onBac
     val meta = ui.meta
     val colors = pageColors(settings?.readerTheme ?: 0, Sahifa.colors)
     val pager = rememberPagerState(initialPage = vm.startPage - 1) { 604 }
+    // Quran for Android'dagidek: bet to'liq ekranda, tugmalar bir bosishda chiqadi. Birinchi ochilishda
+    // tugmalar bir necha soniya ko'rinib turadi (qayerdaligini bilish uchun), keyin o'zi yashirinadi.
     var overlay by rememberSaveable { mutableStateOf(true) }
+    var touched by remember { mutableStateOf(false) }
+    var showFontBanner by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        vm.autoDownloadFonts()
+        kotlinx.coroutines.delay(3500)
+        if (!touched && !hideMode) overlay = false
+    }
     var translation by rememberSaveable { mutableStateOf(false) }
     var highlight by rememberSaveable { mutableIntStateOf(initialAyah) }
     var sheetAyah by remember { mutableStateOf<Ayah?>(null) }
@@ -168,6 +178,9 @@ fun ReaderScreen(initialPage: Int, initialAyah: Int, startHidden: Boolean, onBac
                 val pageData = data
                 Column(Modifier.fillMaxSize().padding(WindowInsets.statusBars.asPaddingValues()).padding(WindowInsets.navigationBars.asPaddingValues())) {
                     PageLabels(pageData, ui, colors)
+                    if (!translation && showFontBanner && fontPack !is FontPackState.Installed && settings.useV1Font) {
+                        FontBanner(fontPack, colors, onDownload = vm::downloadFonts, onLater = { showFontBanner = false })
+                    }
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         if (pageData == null) return@Box
                         if (translation) {
@@ -176,21 +189,21 @@ fun ReaderScreen(initialPage: Int, initialAyah: Int, startHidden: Boolean, onBac
                                 sheetAyah = a
                             })
                         } else {
-                            val family = remember(p, settings.useV1Font, fontPack) {
-                                if (settings.useV1Font && fontPack is FontPackState.Installed) vm.typeface(p)?.let { FontFamily(it) } else null
-                            }
+                            val usePrint = settings.useV1Font && fontPack is FontPackState.Installed
+                            val family = remember(p, usePrint) { if (usePrint) vm.typeface(p)?.let { FontFamily(it) } else null }
+                            val basmalaFamily = remember(usePrint) { if (usePrint) vm.typeface(1)?.let { FontFamily(it) } else null }
                             MushafPage(
                                 data = pageData,
                                 meta = meta,
-                                font = family?.let { MushafFont.V1(it) } ?: MushafFont.Hafs,
+                                font = family?.let { MushafFont.Print(it, basmalaFamily) } ?: MushafFont.Hafs,
                                 colors = colors,
-                                surahNameAr = { id -> ui.surahs.getOrNull(id - 1)?.nameAr ?: "" },
-                                modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp),
+                                modifier = Modifier.fillMaxSize(),
                                 selectedAyah = highlight,
                                 playingAyah = if (audio.active) audio.ayahId else 0,
                                 hide = if (hideMode) hide[p] ?: HideState() else null,
                                 bookmarked = p in ui.bookmarkedPages,
                                 onTap = { box ->
+                                    touched = true
                                     vm.interact()
                                     val hs = hide[p] ?: HideState()
                                     if (hideMode && box != null && !box.isEnd && box.index !in hs.revealed && box.ayahId !in hs.revealedAyahs) {
@@ -342,14 +355,62 @@ fun ReaderScreen(initialPage: Int, initialAyah: Int, startHidden: Boolean, onBac
 
 @Composable
 private fun PageLabels(data: MushafPageData?, ui: ReaderUi, colors: PageColors) {
+    // Quran for Android'dagidek: chapda sura nomi, o'ngda juz — mayda, xira
     Row(Modifier.fillMaxWidth().height(30.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
         if (data == null) return@Row
+        val names = data.surahIds.mapNotNull { ui.surahs.getOrNull(it - 1)?.nameUz }
         Text(
-            stringResource(R.string.juz_hizb, data.juz, data.hizb),
-            style = Sahifa.type.small, color = colors.soft, modifier = Modifier.weight(1f)
+            if (names.isEmpty()) "" else stringResource(R.string.surah_of, names.joinToString(" · ")),
+            style = Sahifa.type.small, color = colors.soft, maxLines = 1, modifier = Modifier.weight(1f)
         )
-        val names = data.surahIds.mapNotNull { ui.surahs.getOrNull(it - 1)?.nameUz }.joinToString(" · ")
-        Text(names, style = Sahifa.type.small, color = colors.soft, maxLines = 1)
+        Text(stringResource(R.string.juz_n, data.juz), style = Sahifa.type.small, color = colors.soft, maxLines = 1)
+    }
+}
+
+@Composable
+internal fun FontBanner(state: FontPackState, colors: PageColors, onDownload: () -> Unit, onLater: () -> Unit) {
+    // Matn to'liq enda, tugmalar alohida qatorda — kichik ekran va katta yozuvda ham sinmaydi
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+            .background(colors.markerFill, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+            .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 2.dp)
+    ) {
+        val fraction = when (state) {
+            is FontPackState.Downloading -> state.fraction
+            is FontPackState.Installing -> state.fraction
+            else -> null
+        }
+        if (fraction != null) {
+            Text(
+                stringResource(R.string.font_banner_progress, (fraction * 100).toInt()),
+                style = Sahifa.type.label, color = colors.ink, modifier = Modifier.padding(end = 8.dp)
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                uz.abdulaziz.quronsanoq.ui.kit.LinearMeter(fraction, Modifier.weight(1f).padding(end = 4.dp), color = colors.marker)
+                uz.abdulaziz.quronsanoq.ui.kit.TextAction(stringResource(R.string.font_banner_hide), onLater, color = colors.soft)
+            }
+        } else {
+            val failed = state as? FontPackState.Failed
+            Text(stringResource(R.string.font_banner_title), style = Sahifa.type.label, color = colors.ink)
+            Text(
+                stringResource(
+                    when (failed?.reason) {
+                        FontPackState.Reason.NETWORK -> R.string.font_pack_fail_network
+                        FontPackState.Reason.CHECKSUM -> R.string.font_pack_fail_checksum
+                        FontPackState.Reason.STORAGE -> R.string.font_pack_fail_storage
+                        null -> R.string.font_banner_sub
+                    }
+                ),
+                style = Sahifa.type.small, color = colors.soft, modifier = Modifier.padding(top = 2.dp, end = 8.dp)
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                uz.abdulaziz.quronsanoq.ui.kit.TextAction(stringResource(R.string.font_banner_later), onLater, color = colors.soft)
+                uz.abdulaziz.quronsanoq.ui.kit.TextAction(
+                    stringResource(if (failed != null) R.string.action_retry else R.string.font_pack_download),
+                    onDownload, color = colors.marker
+                )
+            }
+        }
     }
 }
 

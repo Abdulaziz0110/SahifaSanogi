@@ -149,6 +149,22 @@ abstract class Kit {
         settle(300)
     }
 
+    /** Ekranning ulushlar bilan berilgan nuqtasiga bosish (masalan, mushaf betining o'rtasi). */
+    fun tapAt(a: Activity, fx: Float, fy: Float) {
+        val v = a.window.decorView
+        val x = v.width * fx
+        val y = v.height * fy
+        val t = android.os.SystemClock.uptimeMillis()
+        val down = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, x, y, 0)
+        val up = android.view.MotionEvent.obtain(t, t + 60, android.view.MotionEvent.ACTION_UP, x, y, 0)
+        v.dispatchTouchEvent(down)
+        settle(80)
+        v.dispatchTouchEvent(up)
+        down.recycle()
+        up.recycle()
+        settle(700)
+    }
+
     fun scroll(a: Activity, dy: Float) {
         nodes(a).lastOrNull { it.config.getOrNull(SemanticsActions.ScrollBy) != null && it.size.height > 300 }
             ?.config?.getOrNull(SemanticsActions.ScrollBy)?.action?.invoke(0f, dy)

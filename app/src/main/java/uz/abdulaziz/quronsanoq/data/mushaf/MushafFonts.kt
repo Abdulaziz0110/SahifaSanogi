@@ -35,16 +35,25 @@ sealed interface FontPackState {
 }
 
 /**
- * Bosma Madina mushafi (1405-h.) bilan piksel-piksel bir xil ko'rinish uchun 604 ta bet shrifti (QCF V1).
- * Ilova hajmini oshirmaslik uchun ixtiyoriy: GitHub Release'dan (mushaf-v1) bir marta yuklab olinadi (≈53 MB).
- * Release'ni workflow o'zi yasaydi; yonidagi mushaf-v1.json da SHA-256 va hajm bor — zip shu bilan tekshiriladi.
- * Uzilib qolsa, qolgan joyidan davom etadi.
+ * 1441-h. Madina mushafi (King Fahd majmuasi) bilan bir xil ko'rinish uchun 604 ta bet shrifti (QCF V4, bir rangli).
+ * Ilova hajmini oshirmaslik uchun alohida: GitHub Release'dan (mushaf-1441) bir marta yuklab olinadi (≈53 MB).
+ * Release'ni workflow o'zi yasaydi; yonidagi mushaf-1441.json da SHA-256 va hajm bor — zip shu bilan tekshiriladi.
+ * Uzilib qolsa, qolgan joyidan davom etadi. Wi-Fi'da o'qish oynasi ochilganda o'zi boshlanadi.
  */
 class MushafFonts(private val context: Context, private val scope: CoroutineScope) {
 
-    private val dir: File get() = File(context.filesDir, "mushaf_v1")
+    private val dir: File get() = File(context.filesDir, "mushaf_1441")
     private val marker: File get() = File(dir, "ok-$PACK_VERSION")
-    private val partFile: File get() = File(context.cacheDir, "mushaf-v1.zip.part")
+    private val partFile: File get() = File(context.cacheDir, "mushaf-1441.zip.part")
+
+    init {
+        // 1405 nashrining eski shriftlari (3.0.9 gacha) endi kerak emas — qatorlar 1441 bo'yicha
+        scope.launch(Dispatchers.IO) {
+            File(context.filesDir, "mushaf_v1").deleteRecursively()
+            File(context.filesDir, "mushaf_v1.tmp").deleteRecursively()
+            File(context.cacheDir, "mushaf-v1.zip.part").delete()
+        }
+    }
 
     private val _state = MutableStateFlow(if (isInstalled()) FontPackState.Installed else FontPackState.NotInstalled)
     val state: StateFlow<FontPackState> = _state.asStateFlow()
@@ -67,11 +76,35 @@ class MushafFonts(private val context: Context, private val scope: CoroutineScop
         }
     }
 
+    /** Fayllar tashqaridan o'zgargan bo'lsa (masalan, sinovda), holatni qayta o'qiydi. */
+    fun refresh() {
+        if (job?.isActive == true) return
+        typefaces.evictAll()
+        _state.value = if (isInstalled()) FontPackState.Installed else FontPackState.NotInstalled
+    }
+
     fun sizeOnDisk(): Long = dir.listFiles()?.sumOf { it.length() } ?: 0L
 
     fun start() {
         if (job?.isActive == true || isInstalled()) return
         job = scope.launch(Dispatchers.IO) { run() }
+    }
+
+    /** Pullik bo'lmagan tarmoqda (Wi-Fi) o'zi yuklay boshlaydi; mobil internetda foydalanuvchi tugmani bosadi. */
+    fun startIfUnmetered() {
+        if (job?.isActive == true || isInstalled()) return
+        if (_state.value is FontPackState.Failed) return
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return
+        val caps = try {
+            cm.getNetworkCapabilities(cm.activeNetwork)
+        } catch (e: SecurityException) {
+            null
+        } ?: return
+        if (caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        ) {
+            start()
+        }
     }
 
     fun cancel() {
@@ -185,7 +218,7 @@ class MushafFonts(private val context: Context, private val scope: CoroutineScop
     }
 
     private fun install(zip: File) {
-        val tmp = File(context.filesDir, "mushaf_v1.tmp")
+        val tmp = File(context.filesDir, "mushaf_1441.tmp")
         tmp.deleteRecursively()
         if (!tmp.mkdirs()) throw IOException("papka yaratilmadi")
         var count = 0
@@ -211,11 +244,11 @@ class MushafFonts(private val context: Context, private val scope: CoroutineScop
     companion object {
         const val PAGES = 604
         const val PACK_VERSION = 1
-        private const val BASE = "https://github.com/Abdulaziz0110/SahifaSanogi/releases/download/mushaf-v1/"
-        const val PACK_URL = BASE + "mushaf-v1.zip"
-        const val MANIFEST_URL = BASE + "mushaf-v1.json"
+        private const val BASE = "https://github.com/Abdulaziz0110/SahifaSanogi/releases/download/mushaf-1441/"
+        const val PACK_URL = BASE + "mushaf-1441.zip"
+        const val MANIFEST_URL = BASE + "mushaf-1441.json"
         /** Taxminiy hajm: manifest kelguncha foiz chizig'i uchun. */
-        const val APPROX_SIZE = 55_000_000L
+        const val APPROX_SIZE = 52_900_000L
         private val NAME_RX = Regex("""p\d{1,3}\.ttf""")
 
         fun sha256(file: File): String = file.inputStream().use { sha256(it) }

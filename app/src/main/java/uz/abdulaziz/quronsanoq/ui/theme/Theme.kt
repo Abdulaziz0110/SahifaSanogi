@@ -140,23 +140,32 @@ data class PageColors(
     val playing: Color,
     val test: Color,
     val soft: Color,
-    val dark: Boolean
+    val dark: Boolean,
+    /** Oyat belgisi halqasi va raqami, ichki foni. */
+    val marker: Color,
+    val markerFill: Color,
+    /** Sura sarlavhasi ramkasi va yozuv maydoni foni. */
+    val header: Color,
+    val headerFill: Color
 )
 
 fun pageColors(readerTheme: Int, p: Palette): PageColors = when {
     readerTheme == 2 || (readerTheme == 0 && p.isDark) -> PageColors(
         paper = DarkPalette.pagePaper, ink = DarkPalette.pageInk, frame = DarkPalette.pageFrame,
         highlight = DarkPalette.pageHighlight, playing = Color(0xFF1F4A3C), test = DarkPalette.pageTest,
-        soft = DarkPalette.inkSoft, dark = true
+        soft = DarkPalette.inkSoft, dark = true,
+        marker = Color(0xFF6CC4A4), markerFill = Color(0xFF14302A), header = Color(0xFF6CC4A4), headerFill = Color(0xFF122A24)
     )
     readerTheme == 1 -> PageColors(
         paper = Color(0xFFF4EAD2), ink = Color(0xFF33281A), frame = Color(0xFF9C7526),
         highlight = Color(0xFFE9D08C), playing = Color(0xFFCFE3D3), test = Color(0xFFE2D3B0),
-        soft = Color(0xFF65563E), dark = false
+        soft = Color(0xFF65563E), dark = false,
+        marker = Color(0xFF2C6A4E), markerFill = Color(0xFFEBE6CC), header = Color(0xFF2C6A4E), headerFill = Color(0xFFEDE3C4)
     )
     else -> PageColors(
         paper = LightPalette.pagePaper, ink = LightPalette.pageInk, frame = LightPalette.pageFrame,
         highlight = LightPalette.pageHighlight, playing = Color(0xFFD3EAD9), test = LightPalette.pageTest,
-        soft = LightPalette.inkSoft, dark = false
+        soft = LightPalette.inkSoft, dark = false,
+        marker = Color(0xFF1B6B55), markerFill = Color(0xFFE6F2EC), header = Color(0xFF1B6B55), headerFill = Color(0xFFF1F6F0)
     )
 }

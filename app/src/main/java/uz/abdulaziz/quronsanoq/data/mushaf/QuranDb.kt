@@ -47,7 +47,7 @@ data class Ayah(
         }
 }
 
-/** Mushaf qatoridagi bitta so'z: [text] — KFGQPC Hafs matni, [code] — QCF V1 bet shrifti glifi. */
+/** Mushaf qatoridagi bitta so'z: [text] — KFGQPC Hafs matni, [code] — 1441-h. bosma nusxa (QCF V4) bet shrifti glifi. */
 data class MushafWord(val ayahId: Int, val isEnd: Boolean, val text: String, val code: String)
 
 /** [kind]: 0 — matn, 1 — sura sarlavhasi, 2 — basmala. */
@@ -79,7 +79,15 @@ data class JuzInfo(val juz: Int, val firstAyah: Ayah, val page: Int)
 /** Yengil ko'rsatkich: sinov va rejalar uchun barcha oyatlar ro'yxati. */
 data class AyahIndex(val id: Int, val surah: Int, val ayah: Int, val page: Int)
 
-data class QuranMeta(val upem: Int, val refWidth: Int, val space: Int, val basmala: String, val source: String)
+/** [basmalaCodes] — 1-betdagi "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" so'zlarining 1441 shrift kodlari (sura boshidagi basmala uchun). */
+data class QuranMeta(
+    val upem: Int,
+    val refWidth: Int,
+    val space: Int,
+    val basmala: String,
+    val source: String,
+    val basmalaCodes: List<String> = emptyList()
+)
 
 /**
  * Ilovaga qo'shilgan mushaf bazasi (assets/quran/quran.db) — faqat o'qish uchun.
@@ -123,12 +131,17 @@ class QuranDb(private val context: Context) {
             d.rawQuery("SELECT key, value FROM meta", null).use { c ->
                 while (c.moveToNext()) map[c.getString(0)] = c.getString(1)
             }
+            val codes = ArrayList<String>(4)
+            d.rawQuery("SELECT words FROM line WHERE page = 1 AND kind = 0 ORDER BY line LIMIT 1", null).use { c ->
+                if (c.moveToFirst()) parseWords(c.getString(0)).filter { !it.isEnd && it.ayahId == 1 }.mapTo(codes) { it.code }
+            }
             QuranMeta(
                 upem = map["upem"]?.toIntOrNull() ?: 2048,
                 refWidth = map["ref_width"]?.toIntOrNull() ?: 41704,
                 space = map["space"]?.toIntOrNull() ?: 450,
                 basmala = map["basmala"] ?: "",
-                source = map["source"] ?: ""
+                source = map["source"] ?: "",
+                basmalaCodes = codes
             ).also { metaCache = it }
         }
     }
@@ -291,7 +304,7 @@ class QuranDb(private val context: Context) {
     companion object {
         const val ASSET = "quran/quran.db"
         /** Bazadagi meta.version bilan bir xil bo'lishi shart (tools/quran/build_quran_db.py DATA_VERSION). */
-        const val DATA_VERSION = 2
+        const val DATA_VERSION = 3
         const val PAGES = 604
         private const val AYAH_COLS = "id, surah, ayah, page, page_end, juz, hizb, rub, sajda, text, uz"
     }

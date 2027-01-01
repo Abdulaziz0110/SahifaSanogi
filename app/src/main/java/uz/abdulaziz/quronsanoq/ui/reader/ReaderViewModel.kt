@@ -302,6 +302,9 @@ class ReaderViewModel(
     fun setUseV1(v: Boolean) = container.settings.setUseV1Font(v)
     fun setKeepScreenOn(v: Boolean) = container.settings.setKeepScreenOn(v)
     fun downloadFonts() = container.mushafFonts.start()
+    fun autoDownloadFonts() {
+        if (container.settings.current.useV1Font) container.mushafFonts.startIfUnmetered()
+    }
     fun cancelFonts() = container.mushafFonts.cancel()
     fun typeface(page: Int) = container.mushafFonts.typeface(page)
 

@@ -1,4 +1,4 @@
 # Har versiyada 2-3 qator: ilova yangilangandan keyin "Nima yangi" oynasida chiqadi (version.json -> notes).
-Haqiqiy Qur'on: 604 betlik Madina mushafi, har bet asl nusxadagidek, o'zbekcha tarjima bilan
-Hifz: kunlik reja, yodlash sinovi, xarita va savollar; 183 ta duo, saqlanganlar, qidiruv
-Qorilar tilovati va takrorlash, yangi dizayn, ilova endi o'zi yangilanadi
+Mushaf endi 1441-yilgi Madina nashrida: harflar yirik va zich, qatorlar Quran for Android'dagi bilan bir xil
+Asl shrift Wi-Fi'da o'zi yuklanadi (53 MB, bir marta); yashil oyat belgilari va bezakli sura sarlavhasi
+Bet tepasida sura va juz, pastida bet raqami; tugmalar 3,5 soniyadan keyin o'zi yashirinadi

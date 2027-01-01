@@ -1,6 +1,11 @@
 package uz.abdulaziz.quronsanoq.robo
 
 import android.app.Activity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.Configuration
 import androidx.work.testing.SynchronousExecutor
@@ -36,7 +41,19 @@ class ShotApp : QuronApp() {
 @LooperMode(LooperMode.Mode.PAUSED)
 abstract class ShotBase : Kit() {
 
-    protected fun seed(dark: Boolean = false, empty: Boolean = false) {
+    /** Asl mushaf shriftlari (tools/quran/make_1441_pack.py keshi) bo'lsa, shu betlar uchun qo'yiladi. */
+    protected fun installPrintFonts(pages: List<Int>): Boolean {
+        val src = System.getProperty("shotFonts")?.takeIf { it.isNotBlank() }?.let { java.io.File(it) } ?: return false
+        if (!src.isDirectory) return false
+        val app = ApplicationProvider.getApplicationContext<QuronApp>()
+        val dir = java.io.File(app.filesDir, "mushaf_1441").apply { mkdirs() }
+        for (p in pages) java.io.File(src, "p$p.ttf").takeIf { it.exists() }?.copyTo(java.io.File(dir, "p$p.ttf"), overwrite = true)
+        java.io.File(dir, "ok-1").writeText("test")
+        app.container.mushafFonts.refresh()
+        return true
+    }
+
+    protected fun seed(dark: Boolean = false, empty: Boolean = false, lastPage: Int = 42) {
         val app = ApplicationProvider.getApplicationContext<QuronApp>()
         val c = app.container
         c.settings.setThemeMode(if (dark) 2 else 1)
@@ -44,7 +61,7 @@ abstract class ShotBase : Kit() {
         if (empty) return
         runBlocking {
             c.repository.ensureInitialized()
-            c.settings.setLastPage(42, System.currentTimeMillis())
+            c.settings.setLastPage(lastPage, System.currentTimeMillis())
             c.settings.setHifz(1, 10, true)
             // 30-juzning oxirgi betlari yodlangan, biri zaif, bittasi yodlanmoqda
             c.hifz.setStatus((590..604).toList(), HifzStatus.MEMORIZED)
@@ -120,7 +137,7 @@ class ShotsLight : ShotBase() {
 
         click(a, "Bugun")
         click(a, "Davom etish")
-        settle(3500)
+        settle(1500)
         shot(a, "new_14_mushaf_42")
         click(a, "Tarjima")
         settle(1500)
@@ -139,7 +156,9 @@ class ShotsReader : ShotBase() {
         seed()
         val (ctl, a) = launch()
         click(a, "Davom etish")
-        settle(3500)
+        settle(5000) // tugmalar o'zi yashirinadi — toza bet (Quran for Android'dagidek)
+        shot(a, "new_14b_mushaf_toza")
+        tapAt(a, 0.5f, 0.55f)
         click(a, "Yodlash sinovi")
         settle(800)
         repeat(12) { click(a, "Keyingi so'z", wait = 150) }
@@ -213,8 +232,9 @@ class ShotsDark : ShotBase() {
         val (ctl, a) = launch()
         shot(a, "dark_01_bugun")
         click(a, "Davom etish")
-        settle(3500)
+        settle(5000)
         shot(a, "dark_02_mushaf")
+        tapAt(a, 0.5f, 0.55f)
         click(a, "Orqaga")
         click(a, "Hifz")
         settle(1500)
@@ -243,7 +263,7 @@ class ShotsSmall : ShotBase() {
         shot(a, "small_03_duolar")
         click(a, "Bugun")
         click(a, "Davom etish")
-        settle(3500)
+        settle(1500)
         shot(a, "small_04_mushaf")
         close(null)
         ctl.pause().stop().destroy()
@@ -263,6 +283,88 @@ class ShotsEmpty : ShotBase() {
         click(a, "Saqlangan")
         shot(a, "empty_03_saqlangan")
         close(null)
+        ctl.pause().stop().destroy()
+    }
+}
+
+/** Asl 1441 shrifti bilan betlar: 385 (Qasas boshi), 1–2 (Fotiha, Baqara), tungi ko'rinish. */
+class ShotsPrint : ShotBase() {
+    @Test
+    fun printPages() {
+        seed(lastPage = 385)
+        org.junit.Assume.assumeTrue(installPrintFonts(listOf(1, 2, 384, 385, 386)))
+        val (ctl, a) = launch(ready = "Davom etish")
+        click(a, "Davom etish")
+        settle(5000)
+        shot(a, "print_385")
+        tapAt(a, 0.5f, 0.55f)
+        shot(a, "print_385_tugmalar")
+        click(a, "Orqaga")
+        click(a, "Qur'on")
+        settle(1500)
+        click(a, "Fotiha")
+        settle(5000)
+        shot(a, "print_001")
+        tapAt(a, 0.5f, 0.55f)
+        click(a, "Orqaga")
+        click(a, "Baqara")
+        settle(5000)
+        shot(a, "print_002")
+        close(null)
+        ctl.pause().stop().destroy()
+    }
+}
+
+/** Asl shrift: tungi ko'rinish va kichik ekran (320 dp, katta yozuv). */
+@Config(sdk = [34], qualifiers = "w320dp-h640dp-notnight-xhdpi", application = ShotApp::class)
+class ShotsPrintSmall : ShotBase() {
+    @Test
+    fun printSmallAndDark() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        seed(dark = true, lastPage = 42)
+        org.junit.Assume.assumeTrue(installPrintFonts(listOf(1, 41, 42, 43)))
+        val (ctl, a) = launch(ready = "Davom etish")
+        click(a, "Davom etish")
+        settle(5000)
+        shot(a, "print_042_tungi_320dp")
+        close(null)
+        ctl.pause().stop().destroy()
+    }
+}
+
+
+/** "Asl mushaf" bannerining holatlari: taklif, yuklanmoqda (foiz), xato — 320 dp va katta yozuvda. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+@Config(sdk = [34], qualifiers = "w320dp-h640dp-notnight-xhdpi", application = ShotApp::class)
+class ShotsFontBanner : Kit() {
+    @Test
+    fun banners() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        val ctl = Robolectric.buildActivity(androidx.activity.ComponentActivity::class.java).setup()
+        val a = ctl.get()
+        a.setContent {
+            uz.abdulaziz.quronsanoq.ui.theme.SahifaTheme(mode = 1) {
+                val light = uz.abdulaziz.quronsanoq.ui.theme.pageColors(0, uz.abdulaziz.quronsanoq.ui.theme.LightPalette)
+                val dark = uz.abdulaziz.quronsanoq.ui.theme.pageColors(2, uz.abdulaziz.quronsanoq.ui.theme.DarkPalette)
+                val pack = uz.abdulaziz.quronsanoq.data.mushaf.FontPackState.Downloading(23_000_000L, 52_881_171L)
+                val fail = uz.abdulaziz.quronsanoq.data.mushaf.FontPackState.Failed(uz.abdulaziz.quronsanoq.data.mushaf.FontPackState.Reason.NETWORK)
+                androidx.compose.foundation.layout.Column(
+                    androidx.compose.ui.Modifier.fillMaxSize().background(light.paper).padding(top = 30.dp)
+                ) {
+                    uz.abdulaziz.quronsanoq.ui.reader.FontBanner(uz.abdulaziz.quronsanoq.data.mushaf.FontPackState.NotInstalled, light, {}, {})
+                    uz.abdulaziz.quronsanoq.ui.reader.FontBanner(pack, light, {}, {})
+                    uz.abdulaziz.quronsanoq.ui.reader.FontBanner(fail, light, {}, {})
+                    androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize().background(dark.paper).padding(top = 6.dp)) {
+                        uz.abdulaziz.quronsanoq.ui.reader.FontBanner(uz.abdulaziz.quronsanoq.data.mushaf.FontPackState.NotInstalled, dark, {}, {})
+                        uz.abdulaziz.quronsanoq.ui.reader.FontBanner(pack, dark, {}, {})
+                    }
+                }
+            }
+        }
+        settle(1500)
+        shot(a, "banner_holatlari_320dp")
         ctl.pause().stop().destroy()
     }
 }

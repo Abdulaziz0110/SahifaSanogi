@@ -21,11 +21,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -36,7 +38,6 @@ import uz.abdulaziz.quronsanoq.R
 import uz.abdulaziz.quronsanoq.ui.kit.rememberLoaded
 import uz.abdulaziz.quronsanoq.data.mushaf.MushafPageData
 import uz.abdulaziz.quronsanoq.data.mushaf.QuranMeta
-import uz.abdulaziz.quronsanoq.data.mushaf.Surah
 import uz.abdulaziz.quronsanoq.engine.DurationFormat
 import uz.abdulaziz.quronsanoq.engine.PracticePlan
 import uz.abdulaziz.quronsanoq.ui.components.appContainer
@@ -121,7 +122,6 @@ fun PracticeScreen(startPage: Int, pageCount: Int, reps: Int, onExit: () -> Unit
         onDispose { view.keepScreenOn = false }
     }
     val meta by rememberLoaded<QuranMeta?>(null, Unit) { container.quranDb.meta() }
-    val surahs by rememberLoaded<List<Surah>>(emptyList(), Unit) { container.quranDb.surahs() }
     val page = s.progress.currentPage ?: s.progress.plan.pages.last()
     val data by rememberLoaded<MushafPageData?>(null, page) { container.quranDb.page(page) }
 
@@ -142,10 +142,14 @@ fun PracticeScreen(startPage: Int, pageCount: Int, reps: Int, onExit: () -> Unit
             if (s.phase == PracticePhase.FINISHED && s.summary != null) {
                 SummaryCard(s)
             } else if (d != null && m != null) {
+                // Mashqda ham o'qish oynasidagi shrift: asl mushaf yuklangan bo'lsa, o'shani ishlatadi
+                val fonts = container.mushafFonts
+                val usePrint = settings.useV1Font && fonts.isInstalled()
+                val family = remember(page, usePrint) { if (usePrint) fonts.typeface(page)?.let { FontFamily(it) } else null }
+                val basmala = remember(usePrint) { if (usePrint) fonts.typeface(1)?.let { FontFamily(it) } else null }
                 MushafPage(
-                    data = d, meta = m, font = MushafFont.Hafs, colors = colors,
-                    surahNameAr = { surahs.getOrNull(it - 1)?.nameAr ?: "" },
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp)
+                    data = d, meta = m, font = family?.let { MushafFont.Print(it, basmala) } ?: MushafFont.Hafs, colors = colors,
+                    modifier = Modifier.fillMaxSize()
                 )
             }
         }

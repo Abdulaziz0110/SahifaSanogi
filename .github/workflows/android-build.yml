@@ -198,30 +198,37 @@ jobs:
             app/build/test-results/
           if-no-files-found: ignore
 
-  # Print-identical mushaf page fonts (QCF V1, 604 files). Built once into the mushaf-v1 release,
-  # the app downloads it on request and checks it against mushaf-v1.json.
+  # Print-identical mushaf page fonts: 1441H Madinah print (King Fahd Complex QCF V4, colour layers
+  # removed), 604 files. Built once into the mushaf-1441 release; the app downloads it on Wi-Fi
+  # and checks it against mushaf-1441.json (sha256 + size).
   mushaf-fonts:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Build font pack if missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view mushaf-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "mushaf-v1 already exists"
+          if gh release view mushaf-1441 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "mushaf-1441 already exists"
             exit 0
           fi
-          python3 tools/quran/make_v1_pack.py out
-          gh release create mushaf-v1 out/mushaf-v1.zip out/mushaf-v1.json \
+          python -m pip install --quiet "fonttools==4.67.0"
+          python tools/quran/make_1441_pack.py out
+          gh release create mushaf-1441 out/mushaf-1441.zip out/mushaf-1441.json \
             --repo "$GITHUB_REPOSITORY" \
             --target "$(git rev-parse HEAD)" \
-            --title "Mushaf fonts (QCF V1)" \
-            --notes "604 page fonts of the 1405H Madinah mushaf (King Fahd Complex QCF V1, via quran.com). Downloaded by the app on request." \
+            --title "Mushaf fonts (1441H print)" \
+            --notes "604 page fonts of the 1441H Madinah mushaf (King Fahd Complex QCF V4 via quran.com, colour layers and hinting removed). Downloaded by the app on Wi-Fi." \
             --prerelease --latest=false
 
   # Screenshots of every screen (Robolectric, no emulator). Does not block the release.

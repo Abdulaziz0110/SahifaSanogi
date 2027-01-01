@@ -52,7 +52,6 @@ android {
         xmlReport = true
         htmlReport = true
         textReport = true
-        textOutput = file("stdout")
     }
 
     packaging {
@@ -80,6 +79,7 @@ android {
                 // Robolectric: har test alohida JVM'da (Room/coroutine ip-lari testlar orasida qolib ketmasin).
                 if (roboShots) it.setForkEvery(1L)
                 it.systemProperty("shots", (findProperty("shots") ?: "build/shots").toString())
+                findProperty("shotFonts")?.let { dir -> it.systemProperty("shotFonts", dir.toString()) }
                 findProperty("roboRepo")?.let { repo -> it.systemProperty("robolectric.dependency.repo.url", repo.toString()) }
             }
         }
