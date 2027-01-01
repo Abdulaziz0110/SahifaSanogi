@@ -263,9 +263,12 @@ FORBIDDEN = {
 for f, src in sources.items():
     if f.endswith("verify.py"):
         continue
+    is_test = "/src/robo/" in f or "/src/test/" in f
     code = re.sub(r"//.*", "", src)
     code = re.sub(r'"(?:\\.|[^"\\])*"', '""', code)
     for pat, what in FORBIDDEN.items():
+        if is_test and what == "runBlocking":
+            continue  # testlarda ruxsat etilgan
         for m in re.finditer(pat, code):
             line = code.count("\n", 0, m.start()) + 1
             err(f"{rel(f)}:{line}: taqiqlangan {what}")
@@ -298,8 +301,32 @@ for f, src in sources.items():
 for f, src in sources.items():
     for m in re.finditer(r"PendingIntent\.get\w+\(", src):
         args = split_args(src, m.end())
-        if not any("FLAG_IMMUTABLE" in a for a in args):
-            err(f"{rel(f)}: PendingIntent FLAG_IMMUTABLE'siz")
+        if any("FLAG_IMMUTABLE" in a for a in args):
+            continue
+        # Hujjatlashtirilgan istisno: PackageInstaller natijasi uchun MUTABLE shart (docs/STATUS.md).
+        before = src[max(0, m.start() - 600):m.start()]
+        if "Istisno" in before and "FLAG_MUTABLE" in before:
+            continue
+        err(f"{rel(f)}: PendingIntent FLAG_IMMUTABLE'siz")
+
+# 4j) Repoga sir kirmasin: ochiq kalit, parol, token
+SECRET_PATTERNS = [
+    (r"-----BEGIN (?:RSA |EC |OPENSSH |)PRIVATE KEY-----", "yopiq kalit"),
+    (r"ghp_[A-Za-z0-9]{30,}", "GitHub tokeni"),
+    (r"(?i)storePassword\s*=\s*\"[^\"]+\"", "kod ichida kalit paroli"),
+    (r"(?i)keyPassword\s*=\s*\"[^\"]+\"", "kod ichida kalit paroli"),
+]
+for f in text_files():
+    txt = open(f, encoding="utf-8", errors="replace").read()
+    for pat, what in SECRET_PATTERNS:
+        if re.search(pat, txt) and not f.endswith("verify.py"):
+            err(f"{rel(f)}: {what}")
+for dp, _, fns in os.walk(ROOT):
+    if "/.git" in dp or "/build" in dp:
+        continue
+    for fn in fns:
+        if fn.endswith((".jks", ".keystore")) or (fn.endswith(".p12") and not fn.endswith(".gpg")):
+            err(f"{rel(os.path.join(dp, fn))}: ochiq imzo kaliti repoda")
 
 # 4h) Glance faylida faqat androidx.glance importlari
 for f, src in sources.items():

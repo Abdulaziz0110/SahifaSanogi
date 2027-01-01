@@ -2,7 +2,7 @@ name: Android build
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ '**' ]
   workflow_dispatch:
 
 permissions:
@@ -87,11 +87,20 @@ jobs:
         if: env.SYNC_COMMITTED == '1'
         run: git push origin "HEAD:${GITHUB_REF_NAME}"
 
+      # 1) build
       - name: Build release APK
         run: gradle :app:assembleRelease --stacktrace --no-daemon
 
-      # Kalit repoda shifrlangan (signing/kalit.p12.gpg), paroli faqat KALIT secret'ida.
-      # Secret bo'lmasa, build faqat sinov uchun: telefondagi ilova ustiga o'rnatilmaydi.
+      # 2) test: if tests fail, nothing is released
+      - name: Unit tests
+        run: gradle :core:engine:test :app:testReleaseUnitTest --no-daemon
+
+      # 3) lint
+      - name: Lint
+        run: gradle :app:lintRelease --no-daemon
+
+      # 4) signing. The key is encrypted in the repo (signing/kalit.p12.gpg), the password lives only in the KALIT secret.
+      # Without the secret the APK is for testing only: it will not install over the app on the phone.
       - name: Imzolash
         id: imzo
         env:
@@ -100,7 +109,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$KALIT" ]; then
-            echo "::warning::KALIT secret'i yo'q. Bu APK faqat sinov uchun, telefonga o'rnatmang."
+            echo "::warning::KALIT secret is missing. This APK is for testing only, do not install it on the phone."
             echo "belgi=-SINOV" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -110,45 +119,70 @@ jobs:
           done
           echo "tayyor=1" >> "$GITHUB_OUTPUT"
 
-      - name: Rename APK
+      # 5) fixed-name APK + version.json for the in-app updater
+      - name: Prepare release files
         run: |
           set -euo pipefail
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk "out/SahifaSanogi-${GITHUB_RUN_NUMBER}.apk"
-
-      # Release assets do not count against the Actions artifact storage quota,
-      # and can be downloaded on the phone as a plain .apk file.
-      - name: Publish APK as GitHub Release
-        if: steps.imzo.outputs.tayyor == '1' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          TAG="build-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" out/*.apk \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$(git rev-parse HEAD)" \
-            --title "Sahifa Sanogi build ${GITHUB_RUN_NUMBER}" \
-            --notes "APK from commit $(git rev-parse --short HEAD). Install over the previous build."
-          # keep only the 5 newest build releases
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' \
-            | grep '^build-' | sort -t- -k2 -n -r | tail -n +6 \
-            | while read -r old; do gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; done
+          cp app/build/outputs/apk/release/app-release.apk out/SahifaSanogi.apk
+          SHA="$(sha256sum out/SahifaSanogi.apk | cut -d' ' -f1)"
+          SIZE="$(stat -c %s out/SahifaSanogi.apk)"
+          python3 - "$GITHUB_RUN_NUMBER" "$SHA" "$SIZE" <<'PY'
+          import json, sys, os
+          run, sha, size = int(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+          notes = []
+          path = "docs/NIMA-YANGI.txt"
+          if os.path.exists(path):
+              with open(path, encoding="utf-8") as f:
+                  notes = [l.strip() for l in f if l.strip() and not l.startswith("#")][:3]
+          info = {"versionCode": run, "versionName": "3.0.%d" % run, "apk": "SahifaSanogi.apk",
+                  "sha256": sha, "size": size, "notes": notes}
+          with open("out/version.json", "w", encoding="utf-8") as f:
+              json.dump(info, f, ensure_ascii=False)
+          print(json.dumps(info, ensure_ascii=False))
+          PY
 
       - name: Upload APK artifact
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: SahifaSanogi-apk${{ steps.imzo.outputs.belgi }}
-          path: out/*.apk
+          path: out/SahifaSanogi.apk
           retention-days: 7
           if-no-files-found: error
 
-      - name: Unit tests
-        run: gradle :core:engine:test :app:testReleaseUnitTest --no-daemon
-
-      - name: Lint
-        run: gradle :app:lintRelease --no-daemon
+      # main: normal release (the app updates itself from "latest").
+      # Other branches: pre-release test-N, it never becomes "latest", so phones do not update to it by themselves.
+      - name: Publish GitHub Release
+        if: steps.imzo.outputs.tayyor == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          grep -v '^#' docs/NIMA-YANGI.txt > out/notes.txt || true
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            TAG="build-${GITHUB_RUN_NUMBER}"
+            gh release create "$TAG" out/SahifaSanogi.apk out/version.json \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$(git rev-parse HEAD)" \
+              --title "Sahifa Sanogi 3.0.${GITHUB_RUN_NUMBER}" \
+              --notes-file out/notes.txt \
+              --latest
+          else
+            TAG="test-${GITHUB_RUN_NUMBER}"
+            gh release create "$TAG" out/SahifaSanogi.apk out/version.json \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$(git rev-parse HEAD)" \
+              --title "Sinov 3.0.${GITHUB_RUN_NUMBER} (${GITHUB_REF_NAME})" \
+              --notes "Test build from branch ${GITHUB_REF_NAME}, commit $(git rev-parse --short HEAD)." \
+              --prerelease --latest=false
+          fi
+          # keep only the 5 newest build-* and 5 newest test-* releases
+          for prefix in build test; do
+            gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' \
+              | grep "^${prefix}-" | sort -t- -k2 -n -r | tail -n +6 \
+              | while read -r old; do gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; done
+          done
 
       - name: Upload reports
         if: always()
@@ -162,4 +196,67 @@ jobs:
             core/engine/build/test-results/
             app/build/reports/
             app/build/test-results/
+          if-no-files-found: ignore
+
+  # Print-identical mushaf page fonts (QCF V1, 604 files). Built once into the mushaf-v1 release,
+  # the app downloads it on request and checks it against mushaf-v1.json.
+  mushaf-fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build font pack if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view mushaf-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "mushaf-v1 already exists"
+            exit 0
+          fi
+          python3 tools/quran/make_v1_pack.py out
+          gh release create mushaf-v1 out/mushaf-v1.zip out/mushaf-v1.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$(git rev-parse HEAD)" \
+            --title "Mushaf fonts (QCF V1)" \
+            --notes "604 page fonts of the 1405H Madinah mushaf (King Fahd Complex QCF V1, via quran.com). Downloaded by the app on request." \
+            --prerelease --latest=false
+
+  # Screenshots of every screen (Robolectric, no emulator). Does not block the release.
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Screenshots
+        run: gradle -Probo=1 "-Pshots=$GITHUB_WORKSPACE/shots" :app:testDebugUnitTest --tests '*Shots*' --no-daemon
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rasmlar
+          path: shots/
+          retention-days: 7
           if-no-files-found: ignore

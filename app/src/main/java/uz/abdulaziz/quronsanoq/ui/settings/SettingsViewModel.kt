@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import uz.abdulaziz.quronsanoq.AppContainer
 import uz.abdulaziz.quronsanoq.R
 import uz.abdulaziz.quronsanoq.data.AppSettings
@@ -22,25 +24,30 @@ import uz.abdulaziz.quronsanoq.data.BackupResult
 data class SettingsUiState(
     val settings: AppSettings,
     val latestSnapshotAt: Long?,
-    val busy: Boolean
+    val busy: Boolean,
+    val audioBytes: Long
 )
 
 class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
-    private val settingsStore = container.settings
+    private val store = container.settings
     private val backup = container.backupManager
     private val snapshotAt = MutableStateFlow(backup.latestSnapshotTime())
     private val busy = MutableStateFlow(false)
+    private val audioBytes = MutableStateFlow(0L)
     private val _messages = Channel<Int>(Channel.BUFFERED)
     val messages: Flow<Int> = _messages.receiveAsFlow()
 
-    val state: StateFlow<SettingsUiState> = combine(settingsStore.state, snapshotAt, busy) { s, snap, b ->
-        SettingsUiState(s, snap, b)
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5_000),
-        SettingsUiState(settingsStore.current, snapshotAt.value, false)
-    )
+    val fontPack = container.mushafFonts.state
+    val update = container.updater.state
+
+    init {
+        refreshAudioSize()
+    }
+
+    val state: StateFlow<SettingsUiState> = combine(store.state, snapshotAt, busy, audioBytes) { s, snap, b, a ->
+        SettingsUiState(s, snap, b, a)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState(store.current, snapshotAt.value, false, 0L))
 
     private fun message(@StringRes id: Int) {
         _messages.trySend(id)
@@ -59,17 +66,24 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun saveCore(target: Int, totalPages: Int, khatm: Int, goalMinutes: Int) = runBusy {
-        val totalChanged = totalPages != settingsStore.current.totalPages
-        if (totalChanged) backup.saveSafetySnapshot()
-        settingsStore.setCoreValues(target, totalPages, khatm, goalMinutes)
-        container.repository.ensureInitialized()
+    fun setGoal(minutes: Int) {
+        store.setDailyGoal(minutes)
         container.refreshWidget()
-        message(R.string.settings_saved)
     }
 
+    fun setTarget(value: Int) = store.setTarget(value)
+    fun setKhatm(value: Int) = store.setKhatmCount(value)
+    fun setTheme(mode: Int) = store.setThemeMode(mode)
+    fun setReaderTheme(mode: Int) = store.setReaderTheme(mode)
+    fun setUseV1(v: Boolean) = store.setUseV1Font(v)
+    fun setKeepScreenOn(v: Boolean) = store.setKeepScreenOn(v)
+    fun setReciter(id: String) = store.setReciter(id)
+    fun downloadFonts() = container.mushafFonts.start()
+    fun cancelFonts() = container.mushafFonts.cancel()
+    fun removeFonts() = container.mushafFonts.remove()
+
     fun setReminder(enabled: Boolean, hour: Int, minute: Int) {
-        settingsStore.setReminder(enabled, hour, minute)
+        store.setReminder(enabled, hour, minute)
         if (enabled) {
             container.workScheduler.scheduleReminder(hour, minute)
             message(R.string.reminder_set)
@@ -79,6 +93,21 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun notificationDenied() = message(R.string.reminder_permission_denied)
+
+    private fun refreshAudioSize() {
+        viewModelScope.launch { audioBytes.value = withContext(Dispatchers.IO) { container.audio.cacheSize() } }
+    }
+
+    fun clearAudio() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { container.audio.clearCache() }
+            refreshAudioSize()
+            message(R.string.audio_cleared)
+        }
+    }
+
+    fun checkUpdate() = container.updater.check(manual = true)
+    fun installUpdate() = container.updater.install(userInitiated = true)
 
     fun export(uri: Uri) = runBusy {
         message(if (backup.exportTo(uri) == BackupResult.Success) R.string.export_ok else R.string.export_fail)
@@ -104,16 +133,16 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         try {
             container.appContext.contentResolver.takePersistableUriPermission(uri, flags)
         } catch (e: SecurityException) {
-            // Ba'zi provayderlar doimiy ruxsat bermaydi — yozib ko'ramiz, natija holatda ko'rinadi.
+            // Ba'zi provayderlar doimiy ruxsat bermaydi — yozib ko'ramiz, natija xabarda ko'rinadi.
         }
-        settingsStore.setAutoBackup(uri.toString(), true)
+        store.setAutoBackup(uri.toString(), true)
         val result = backup.runAutoBackup()
         message(if (result == BackupResult.Success) R.string.auto_backup_ok else R.string.auto_backup_fail)
     }
 
     fun setAutoBackupEnabled(enabled: Boolean) {
-        val uri = settingsStore.current.autoBackupUri ?: return
-        settingsStore.setAutoBackup(uri, enabled)
+        val uri = store.current.autoBackupUri ?: return
+        store.setAutoBackup(uri, enabled)
     }
 
     fun runAutoBackupNow() = runBusy {
@@ -134,7 +163,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     private fun restartScheduling() {
-        val s = settingsStore.current
+        val s = store.current
         if (s.reminderEnabled) container.workScheduler.scheduleReminder(s.reminderHour, s.reminderMinute)
     }
 }

@@ -1,12 +1,9 @@
 package uz.abdulaziz.quronsanoq.ui.home
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,406 +15,346 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import uz.abdulaziz.quronsanoq.R
+import uz.abdulaziz.quronsanoq.Routes
 import uz.abdulaziz.quronsanoq.data.DayMath
 import uz.abdulaziz.quronsanoq.engine.DurationFormat
-import uz.abdulaziz.quronsanoq.engine.QuranLayout
-import uz.abdulaziz.quronsanoq.ui.components.AppIcons
-import uz.abdulaziz.quronsanoq.ui.components.NumberInputDialog
-import uz.abdulaziz.quronsanoq.ui.components.ProgressRing
-import uz.abdulaziz.quronsanoq.ui.components.SectionCard
-import uz.abdulaziz.quronsanoq.ui.components.SectionTitle
-import uz.abdulaziz.quronsanoq.ui.components.StatTile
+import uz.abdulaziz.quronsanoq.ui.components.appContainer
 import uz.abdulaziz.quronsanoq.ui.components.appViewModel
-import uz.abdulaziz.quronsanoq.ui.theme.NumberTextStyle
+import uz.abdulaziz.quronsanoq.ui.kit.CoverHeader
+import uz.abdulaziz.quronsanoq.ui.kit.IconAction
+import uz.abdulaziz.quronsanoq.ui.kit.PrimaryButton
+import uz.abdulaziz.quronsanoq.ui.kit.Ribbon
+import uz.abdulaziz.quronsanoq.ui.kit.RingMeter
+import uz.abdulaziz.quronsanoq.ui.kit.SCard
+import uz.abdulaziz.quronsanoq.ui.kit.SChip
+import uz.abdulaziz.quronsanoq.ui.kit.SIcon
+import uz.abdulaziz.quronsanoq.ui.kit.SRow
+import uz.abdulaziz.quronsanoq.ui.kit.SahifaDialog
+import uz.abdulaziz.quronsanoq.ui.kit.SectionTitle
+import uz.abdulaziz.quronsanoq.ui.kit.hijriDate
+import uz.abdulaziz.quronsanoq.ui.kit.minutesText
+import uz.abdulaziz.quronsanoq.ui.kit.uzDate
+import uz.abdulaziz.quronsanoq.ui.theme.Sahifa
+import uz.abdulaziz.quronsanoq.update.UpdateState
 
-private const val QURAN_APP_PACKAGE = "com.quran.labs.androidquran"
+/** Tez ochiladigan joylar: (sarlavha, sura, oyat). */
+val QUICK_OPEN = listOf(
+    Triple(R.string.quick_yasin, 36, 1),
+    Triple(R.string.quick_mulk, 67, 1),
+    Triple(R.string.quick_kahf, 18, 1),
+    Triple(R.string.quick_waqia, 56, 1),
+    Triple(R.string.quick_rahman, 55, 1),
+    Triple(R.string.quick_kursi, 2, 255),
+    Triple(R.string.quick_baqara_end, 2, 285)
+)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
     contentPadding: PaddingValues,
-    onStartPractice: (Int) -> Unit,
-    onOpenPage: (Int) -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenStats: () -> Unit
+    openReader: (page: Int, ayah: Int) -> Unit,
+    openTab: (String) -> Unit,
+    openDuaCategory: (String) -> Unit,
+    openPractice: (Int) -> Unit,
+    openSanoq: () -> Unit,
+    openStats: () -> Unit,
+    openSettings: () -> Unit
 ) {
     val vm = appViewModel { HomeViewModel(it) }
     val state by vm.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var showManual by remember { mutableStateOf(false) }
-    var showKhatm by remember { mutableStateOf(false) }
+    val container = appContainer()
+    val update by container.updater.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    val c = Sahifa.colors
+    var showTime by rememberSaveable { mutableStateOf(false) }
 
-    val months = stringArrayResource(R.array.month_names)
-    val weekdays = stringArrayResource(R.array.weekday_names)
-    val today = DayMath.today()
-    val dateText = stringResource(
-        R.string.home_date,
-        today.dayOfMonth,
-        months[today.monthValue - 1],
-        weekdays[today.dayOfWeek.value - 1]
-    )
-    val notFoundText = stringResource(R.string.quran_app_not_found)
-
-    LazyColumn(
-        modifier = Modifier
+    Column(
+        Modifier
             .fillMaxSize()
-            .statusBarsPadding(),
-        contentPadding = PaddingValues(
-            start = 16.dp,
-            end = 16.dp,
-            top = 8.dp,
-            bottom = contentPadding.calculateBottomPadding() + 16.dp
-        ),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = contentPadding.calculateBottomPadding() + 16.dp)
     ) {
-        item(key = "header") {
-            Column(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)) {
-                Text(
-                    text = stringResource(R.string.home_greeting),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = dateText,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        val today = DayMath.today()
+        val hijri = hijriDate(today)
+        CoverHeader(
+            title = stringResource(R.string.home_greeting),
+            subtitle = uzDate(today) + (hijri?.let { " · $it" } ?: ""),
+            actions = {
+                IconAction(R.drawable.ic_stats, stringResource(R.string.stats_title), openStats, tint = c.onCover)
+                IconAction(R.drawable.ic_settings, stringResource(R.string.settings_title), openSettings, tint = c.onCover)
+            },
+            bottom = { GoalBlock(state, onAddTime = { showTime = true }) }
+        )
+
+        if (update is UpdateState.Ready || update is UpdateState.NeedsPermission) {
+            UpdateBanner(onUpdate = { container.updater.install(userInitiated = true) })
+        }
+
+        // Davom etish: qizil lenta bilan
+        SCard(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp), padding = 0.dp) {
+            Box(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(18.dp)) {
+                    val info = state.continueInfo
+                    Text(
+                        stringResource(if (info != null || state.loading) R.string.home_last_read else R.string.quran_title),
+                        style = Sahifa.type.label, color = c.inkSoft
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    if (state.loading) {
+                        Spacer(Modifier.height(52.dp))
+                    } else if (info != null) {
+                        Text(
+                            stringResource(R.string.home_continue_surah, info.surahName),
+                            style = Sahifa.type.heading, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(end = 36.dp)
+                        )
+                        Text(stringResource(R.string.page_juz, info.page, info.juz), style = Sahifa.type.body, color = c.inkSoft)
+                    } else {
+                        Text(stringResource(R.string.home_start_reading), style = Sahifa.type.heading, color = c.ink, modifier = Modifier.padding(end = 36.dp))
+                        Text(stringResource(R.string.home_start_reading_sub), style = Sahifa.type.body, color = c.inkSoft)
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    PrimaryButton(
+                        text = stringResource(if (info != null) R.string.action_continue else R.string.action_open_mushaf),
+                        icon = R.drawable.ic_book_bookmark,
+                        onClick = { openReader(info?.page ?: 1, 0) },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                Ribbon(Modifier.align(Alignment.TopEnd).padding(end = 22.dp), width = 18.dp, height = 34.dp)
             }
         }
 
-        item(key = "goal") {
-            GoalCard(
-                state = state,
-                onStart = { onStartPractice(state.nextPage) },
-                onAddManual = { showManual = true }
+        // Bugungi hifz
+        SCard(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), onClick = { openTab(Routes.HIFZ) }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(CircleShape).background(c.learningTint), contentAlignment = Alignment.Center) {
+                    SIcon(R.drawable.ic_hifz_on, tint = c.learning, size = 24.dp)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.home_hifz_title), style = Sahifa.type.name, color = c.ink)
+                    Text(
+                        if (state.hifzStarted) stringResource(R.string.home_hifz_memorized, state.memorized) else stringResource(R.string.home_hifz_invite),
+                        style = Sahifa.type.label, color = c.inkSoft
+                    )
+                }
+                SIcon(R.drawable.ic_chevron, tint = c.inkSoft)
+            }
+            if (state.hifzStarted) {
+                Spacer(Modifier.height(14.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    PlanCount(stringResource(R.string.hifz_new), state.hifzNew.size, c.learning, Modifier.weight(1f))
+                    PlanCount(stringResource(R.string.hifz_recent), state.hifzRecent, c.accent, Modifier.weight(1f))
+                    PlanCount(stringResource(R.string.hifz_review), state.hifzReview, c.gold, Modifier.weight(1f))
+                }
+            }
+        }
+
+        // Zikr (vaqtga qarab)
+        val dhikrTitle = when (state.dhikr) {
+            "tong" -> R.string.home_dhikr_morning
+            "kech" -> R.string.home_dhikr_evening
+            else -> R.string.home_dhikr_istigfor
+        }
+        val dhikrIcon = when (state.dhikr) {
+            "tong" -> R.drawable.ic_sun_horizon
+            "kech" -> R.drawable.ic_moon_stars
+            else -> R.drawable.ic_sparkle
+        }
+        SCard(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), onClick = { openDuaCategory(state.dhikr) }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(CircleShape).background(c.goldTint), contentAlignment = Alignment.Center) {
+                    SIcon(dhikrIcon, tint = c.gold, size = 24.dp)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(dhikrTitle), style = Sahifa.type.name, color = c.ink)
+                    Text(stringResource(R.string.home_dhikr_sub), style = Sahifa.type.label, color = c.inkSoft)
+                }
+                SIcon(R.drawable.ic_chevron, tint = c.inkSoft)
+            }
+        }
+
+        SectionTitle(stringResource(R.string.home_quick_open))
+        FlowRow(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            for ((label, s, a) in QUICK_OPEN) {
+                SChip(stringResource(label), selected = false, onClick = {
+                    scope.launch {
+                        val ayah = container.quranDb.ayah(s, a) ?: return@launch
+                        openReader(ayah.page, ayah.id)
+                    }
+                })
+            }
+        }
+
+        SectionTitle(stringResource(R.string.home_tools))
+        SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), padding = 0.dp) {
+            SRow(
+                title = stringResource(R.string.practice_title),
+                subtitle = stringResource(R.string.home_practice_sub, state.nextPracticePage),
+                leading = { SIcon(R.drawable.ic_timer, tint = c.accent) },
+                trailing = { SIcon(R.drawable.ic_chevron, tint = c.inkSoft) },
+                onClick = { openPractice(state.nextPracticePage) }
+            )
+            uz.abdulaziz.quronsanoq.ui.kit.SDivider(inset = 56.dp)
+            SRow(
+                title = stringResource(R.string.sanoq_title),
+                subtitle = stringResource(R.string.home_sanoq_sub, state.pagesDone, state.target),
+                leading = { SIcon(R.drawable.ic_grid, tint = c.accent) },
+                trailing = { SIcon(R.drawable.ic_chevron, tint = c.inkSoft) },
+                onClick = openSanoq
+            )
+            uz.abdulaziz.quronsanoq.ui.kit.SDivider(inset = 56.dp)
+            SRow(
+                title = stringResource(R.string.home_add_time),
+                subtitle = stringResource(R.string.home_add_time_sub),
+                leading = { SIcon(R.drawable.ic_clock, tint = c.accent) },
+                trailing = { SIcon(R.drawable.ic_plus, tint = c.inkSoft) },
+                onClick = { showTime = true }
             )
         }
 
-        if (state.backupWarning && !state.loading) {
-            item(key = "backup") {
-                SectionCard(
-                    modifier = Modifier.clickable { onOpenSettings() },
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            Icons.Filled.Warning,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(
-                                    if (state.neverBackedUp) R.string.home_backup_never else R.string.home_backup_old
-                                ),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer
-                            )
-                            Text(
-                                text = stringResource(R.string.home_backup_hint),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer
-                            )
-                        }
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                    }
-                }
-            }
-        }
-
-        item(key = "continue") {
-            val juz = QuranLayout.juzForPage(state.nextPage, state.totalPages)
-            SectionCard(modifier = Modifier.clickable { onStartPractice(state.nextPage) }) {
+        if (state.backupDue) {
+            SCard(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), onClick = openSettings, color = c.goldTint, border = false) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        AppIcons.Book,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(28.dp)
-                    )
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(
-                                if (state.hasHistory) R.string.home_continue_title else R.string.home_begin_title
-                            ),
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(
-                            text = stringResource(R.string.home_continue_page, state.nextPage, juz),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    SIcon(R.drawable.ic_backup, tint = c.gold)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.home_backup_due), style = Sahifa.type.label, color = c.ink, modifier = Modifier.weight(1f))
+                    SIcon(R.drawable.ic_chevron, tint = c.gold)
                 }
-            }
-        }
-
-        item(key = "speed") {
-            SectionCard(modifier = Modifier.clickable { onOpenStats() }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle(stringResource(R.string.home_speed_title), Modifier.weight(1f))
-                    Icon(AppIcons.BarChart, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                }
-                Spacer(Modifier.height(12.dp))
-                Row {
-                    StatTile(
-                        label = stringResource(R.string.home_speed_today, state.todayReadings),
-                        value = state.todayAvgMillis?.let { DurationFormat.clock(it) } ?: stringResource(R.string.dash),
-                        modifier = Modifier.weight(1f)
-                    )
-                    StatTile(
-                        label = stringResource(R.string.home_speed_month),
-                        value = state.monthAvgMillis?.let { DurationFormat.clock(it) } ?: stringResource(R.string.dash),
-                        modifier = Modifier.weight(1f),
-                        accent = MaterialTheme.colorScheme.tertiary
-                    )
-                }
-            }
-        }
-
-        item(key = "progress") {
-            val fraction = if (state.totalPages > 0) state.pagesDone.toFloat() / state.totalPages else 0f
-            SectionCard {
-                SectionTitle(stringResource(R.string.home_progress_title))
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = stringResource(R.string.home_pages_done, state.pagesDone, state.totalPages, state.target),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = { fraction },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(8.dp),
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                )
-                Spacer(Modifier.height(16.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    StatTile(
-                        label = stringResource(R.string.home_average_count),
-                        value = stringResource(R.string.decimal_one, state.averageCount),
-                        modifier = Modifier.weight(1f)
-                    )
-                    StatTile(
-                        label = stringResource(R.string.home_khatm),
-                        value = state.khatmCount.toString(),
-                        modifier = Modifier.weight(1f),
-                        accent = MaterialTheme.colorScheme.tertiary
-                    )
-                    IconButton(onClick = { showKhatm = true }) {
-                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.home_khatm_edit))
-                    }
-                }
-            }
-        }
-
-        if (state.attention.isNotEmpty()) {
-            item(key = "attention") {
-                AttentionCard(state = state, onOpenPage = onOpenPage)
-            }
-        }
-
-        item(key = "open_quran") {
-            OutlinedButton(
-                onClick = { openQuranApp(context, notFoundText) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(AppIcons.Book, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.home_open_quran))
             }
         }
     }
 
-    if (showManual) {
-        NumberInputDialog(
-            title = stringResource(R.string.manual_time_title),
-            label = stringResource(R.string.manual_time_label),
-            initial = null,
-            range = 1..600,
-            onConfirm = {
-                vm.addManualMinutes(it)
-                showManual = false
-            },
-            onDismiss = { showManual = false }
-        )
-    }
-    if (showKhatm) {
-        NumberInputDialog(
-            title = stringResource(R.string.home_khatm_edit),
-            label = stringResource(R.string.home_khatm),
-            initial = state.khatmCount,
-            range = 0..10_000,
-            onConfirm = {
-                vm.setKhatmCount(it)
-                showKhatm = false
-            },
-            onDismiss = { showKhatm = false }
-        )
+    if (showTime) {
+        AddTimeDialog(onDismiss = { showTime = false }, onAdd = {
+            vm.addManualMinutes(it)
+            showTime = false
+        })
     }
 }
 
 @Composable
-private fun GoalCard(state: HomeUiState, onStart: () -> Unit, onAddManual: () -> Unit) {
+private fun GoalBlock(state: HomeUiState, onAddTime: () -> Unit) {
+    val c = Sahifa.colors
     val minutes = DurationFormat.minutes(state.todayMillis)
-    val goal = state.goalMinutes.coerceAtLeast(1)
-    val progress = state.todayMillis.toFloat() / (goal * 60_000L).toFloat()
-    val percent = (progress * 100f).toInt()
-    SectionCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            ProgressRing(
-                progress = progress,
-                size = 136.dp,
-                stroke = 12.dp,
-                trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        text = minutes.toString(),
-                        style = MaterialTheme.typography.displaySmall.merge(NumberTextStyle),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    Text(
-                        text = stringResource(R.string.goal_of_minutes, goal),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-            Spacer(Modifier.width(18.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.home_goal_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = if (progress >= 1f) {
-                        stringResource(R.string.home_goal_done)
-                    } else {
-                        stringResource(R.string.home_goal_percent, percent)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-                Spacer(Modifier.height(10.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        AppIcons.Flame,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.streak_days, state.streak.current),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.streak_best, state.streak.longest),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
-                )
+    val fraction = if (state.goalMinutes > 0) minutes.toFloat() / state.goalMinutes else 0f
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        RingMeter(fraction, Modifier.size(112.dp), stroke = 11.dp) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(minutes.toString(), style = Sahifa.type.display.copy(fontSize = Sahifa.type.number.fontSize), color = c.onCover)
+                Text(stringResource(R.string.home_of_goal, state.goalMinutes), style = Sahifa.type.small, color = c.onCoverSoft)
             }
         }
-        Spacer(Modifier.height(18.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(onClick = onStart, modifier = Modifier.weight(1f)) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null)
+        Spacer(Modifier.width(18.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                if (minutes >= state.goalMinutes) stringResource(R.string.home_goal_done) else stringResource(R.string.home_goal_left, minutesText((state.goalMinutes - minutes).coerceAtLeast(0))),
+                style = Sahifa.type.name, color = c.onCover
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SIcon(R.drawable.ic_flame, tint = c.goldBright, size = 20.dp)
                 Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.home_start_practice))
+                Text(stringResource(R.string.home_streak, state.streak.current), style = Sahifa.type.label, color = c.onCover)
             }
-            FilledTonalButton(onClick = onAddManual) {
-                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.home_add_time))
+            Spacer(Modifier.height(10.dp))
+            Box(
+                Modifier.clip(RoundedCornerShape(50)).background(c.coverDeep).clickable(onClick = onAddTime).padding(horizontal = 14.dp, vertical = 9.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SIcon(R.drawable.ic_plus, tint = c.goldBright, size = 18.dp)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.home_add_time_short), style = Sahifa.type.label, color = c.onCover)
+                }
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun AttentionCard(state: HomeUiState, onOpenPage: (Int) -> Unit) {
-    SectionCard {
-        SectionTitle(stringResource(R.string.home_attention_title))
-        Text(
-            text = stringResource(R.string.home_attention_hint, state.target),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(10.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            state.attention.forEach { page ->
-                AssistChip(
-                    onClick = { onOpenPage(page.pageNumber) },
-                    label = {
-                        Text(stringResource(R.string.home_attention_chip, page.pageNumber, page.readCount, state.target))
-                    }
-                )
-            }
-        }
+private fun PlanCount(label: String, count: Int, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+    val c = Sahifa.colors
+    Column(modifier.clip(RoundedCornerShape(14.dp)).background(c.cardAlt).padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Text(count.toString(), style = Sahifa.type.number, color = color)
+        Text(label, style = Sahifa.type.small, color = c.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
-private fun openQuranApp(context: Context, notFoundText: String) {
-    val launch = context.packageManager.getLaunchIntentForPackage(QURAN_APP_PACKAGE)
-    if (launch != null) {
-        context.startActivity(launch)
-        return
-    }
-    Toast.makeText(context, notFoundText, Toast.LENGTH_SHORT).show()
-    val targets = listOf(
-        "market://details?id=$QURAN_APP_PACKAGE",
-        "https://play.google.com/store/apps/details?id=$QURAN_APP_PACKAGE"
-    )
-    for (target in targets) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            return
-        } catch (e: ActivityNotFoundException) {
-            // keyingi variantni sinab ko'ramiz
+@Composable
+private fun UpdateBanner(onUpdate: () -> Unit) {
+    val c = Sahifa.colors
+    SCard(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp), color = c.accentTint, border = false) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SIcon(R.drawable.ic_update, tint = c.accent)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.update_ready_title), style = Sahifa.type.name, color = c.ink)
+                Text(stringResource(R.string.update_ready_banner), style = Sahifa.type.small, color = c.inkSoft)
+            }
         }
+        Spacer(Modifier.height(12.dp))
+        PrimaryButton(stringResource(R.string.action_update), onUpdate, Modifier.fillMaxWidth(), icon = R.drawable.ic_download)
+    }
+}
+
+@Composable
+fun AddTimeDialog(onDismiss: () -> Unit, onAdd: (Int) -> Unit) {
+    var text by rememberSaveable { mutableStateOf("15") }
+    val c = Sahifa.colors
+    val value = text.toIntOrNull()?.takeIf { it in 1..600 }
+    SahifaDialog(
+        title = stringResource(R.string.home_add_time),
+        confirm = stringResource(R.string.action_add),
+        onConfirm = { if (value != null) onAdd(value) },
+        onDismiss = onDismiss,
+        dismiss = stringResource(R.string.action_cancel)
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (m in listOf(10, 15, 30, 60)) {
+                SChip(stringResource(R.string.fmt_min, m), selected = text == m.toString(), onClick = { text = m.toString() })
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+            value = text,
+            onValueChange = { t -> text = t.filter { it.isDigit() }.take(3) },
+            singleLine = true,
+            label = { Text(stringResource(R.string.home_add_time_field)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            isError = value == null,
+            textStyle = Sahifa.type.body,
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = c.accent, focusedLabelColor = c.accent, cursorColor = c.accent)
+        )
     }
 }

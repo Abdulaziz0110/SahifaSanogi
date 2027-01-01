@@ -11,6 +11,17 @@ import org.junit.Test
 class QuizAudioUpdateTest {
 
     @Test
+    fun continuationShowsFollowingAyahsForShortOnes() {
+        assertEquals(3, Quiz.continuationCount(listOf(1, 3, 8)))
+        assertEquals(1, Quiz.continuationCount(listOf(15, 4)))
+        assertEquals(2, Quiz.continuationCount(listOf(5, 9, 3)))
+        assertEquals(1, Quiz.continuationCount(listOf(2)))
+        assertEquals(0, Quiz.continuationCount(emptyList()))
+        assertEquals(3, Quiz.continuationCount(listOf(1, 1, 1, 1)))
+    }
+
+
+    @Test
     fun quizAvoidsRecentAndBuildsOptions() {
         val pool = (1..5).map { QuizAyah(it, 112 + (it % 3), it, 604) }
         val rnd = Random(3)

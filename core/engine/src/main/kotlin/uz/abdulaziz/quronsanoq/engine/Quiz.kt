@@ -43,4 +43,20 @@ object Quiz {
         wordCount <= 7 -> 2
         else -> 3
     }
+
+    /**
+     * "Davomini ayt" javobida nechta oyat ko'rsatiladi: qisqa oyatdan keyin davomi ham chiqsin
+     * (masalan, bir so'zli oyatdan keyin keyingi 1-2 oyat), jami kamida [minWords] so'z, ko'pi bilan [maxAyahs] oyat.
+     */
+    fun continuationCount(wordCounts: List<Int>, minWords: Int = 12, maxAyahs: Int = 3): Int {
+        var total = 0
+        var n = 0
+        for (w in wordCounts) {
+            if (n >= maxAyahs) break
+            total += w
+            n++
+            if (total >= minWords) break
+        }
+        return n
+    }
 }

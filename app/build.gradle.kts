@@ -9,8 +9,10 @@ plugins {
 
 fun envOrNull(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank() }
 
-val releaseKeystore = rootProject.file("signing/release.jks")
-val hasReleaseKeystore = releaseKeystore.exists()
+// Versiya raqami = GitHub Actions run raqami (workflow fayli nomi o'zgarmasin, aks holda raqam 1 dan boshlanadi).
+val buildNumber = envOrNull("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+// Robolectric rasmlari: -Probo=1 bo'lganda src/robo testlari qo'shiladi.
+val roboShots = (findProperty("robo") as String?) == "1"
 
 android {
     namespace = "uz.abdulaziz.quronsanoq"
@@ -20,27 +22,17 @@ android {
         applicationId = "uz.abdulaziz.quronsanoq"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = buildNumber
+        versionName = "3.0.$buildNumber"
     }
 
-    signingConfigs {
-        create("app") {
-            storeFile = releaseKeystore
-            storePassword = envOrNull("SIGNING_STORE_PASSWORD") ?: "sahifa-sanogi-key"
-            keyAlias = envOrNull("SIGNING_KEY_ALIAS") ?: "sahifa"
-            keyPassword = envOrNull("SIGNING_KEY_PASSWORD") ?: envOrNull("SIGNING_STORE_PASSWORD") ?: "sahifa-sanogi-key"
-        }
-    }
-
+    // Imzo: release APK CI'da vaqtinchalik kalit bilan yig'iladi, keyin signing/imzola.sh uni haqiqiy kalit bilan
+    // qayta imzolaydi (kalit repoda shifrlangan, paroli faqat GitHub Secrets'da — KALIT). Kodda parol yo'q.
     buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = if (hasReleaseKeystore) signingConfigs.getByName("app") else signingConfigs.getByName("debug")
-        }
-        debug {
-            if (hasReleaseKeystore) signingConfig = signingConfigs.getByName("app")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -66,6 +58,30 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+
+    androidResources {
+        // Mushaf bazasi siqilmasin: birinchi ochilishda tez nusxalanadi.
+        noCompress += "db"
+    }
+
+    sourceSets {
+        getByName("test") {
+            if (roboShots) java.srcDir("src/robo/java")
+        }
+    }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.maxHeapSize = "3g"
+                // Robolectric: har test alohida JVM'da (Room/coroutine ip-lari testlar orasida qolib ketmasin).
+                if (roboShots) it.setForkEvery(1L)
+                it.systemProperty("shots", (findProperty("shots") ?: "build/shots").toString())
+                findProperty("roboRepo")?.let { repo -> it.systemProperty("robolectric.dependency.repo.url", repo.toString()) }
+            }
         }
     }
 }
@@ -106,4 +122,12 @@ dependencies {
     implementation("androidx.glance:glance-material3:1.1.1")
 
     testImplementation("junit:junit:4.13.2")
+    if (roboShots) {
+        testImplementation("org.robolectric:robolectric:4.16.1")
+        testImplementation("androidx.test:core:1.6.1")
+        testImplementation("androidx.test.ext:junit:1.2.1")
+        testImplementation("androidx.work:work-testing:2.10.0")
+        testImplementation(composeBom)
+        testImplementation("androidx.compose.ui:ui-test-junit4")
+    }
 }

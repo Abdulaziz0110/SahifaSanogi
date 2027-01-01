@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_launcher.py yasaydi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M54.00,27.00 L61.32,34.33 L71.68,34.32 L71.67,44.68 L79.00,52.00 L71.67,59.32 L71.68,69.68 L61.32,69.67 L54.00,77.00 L46.68,69.67 L36.32,69.68 L36.33,59.32 L29.00,52.00 L36.33,44.68 L36.32,34.32 L46.68,34.33 Z M40.00,52.00 A14.00,14.00 0 1,0 68.00,52.00 A14.00,14.00 0 1,0 40.00,52.00 Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M57.64,43.22 L58.16,47.84 L62.78,48.36 L59.89,52.00 L62.78,55.64 L58.16,56.16 L57.64,60.78 L54.00,57.89 L50.36,60.78 L49.84,56.16 L45.22,55.64 L48.11,52.00 L45.22,48.36 L49.84,47.84 L50.36,43.22 L54.00,46.11 Z" />
+</vector>

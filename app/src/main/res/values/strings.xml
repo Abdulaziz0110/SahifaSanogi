@@ -1,223 +1,376 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py yasaydi: qo'lda o'zgartirmang. -->
 <resources>
     <string name="app_name">Sahifa Sanog\'i</string>
     <string name="tab_home">Bugun</string>
-    <string name="tab_pages">Betlar</string>
-    <string name="tab_stats">Statistika</string>
-    <string name="tab_settings">Sozlamalar</string>
-    <string name="action_apply">Qo\'llash</string>
-    <string name="action_back">Orqaga</string>
+    <string name="tab_quran">Qur\'on</string>
+    <string name="tab_hifz">Hifz</string>
+    <string name="tab_duas">Duolar</string>
+    <string name="action_ok">Yaxshi</string>
     <string name="action_cancel">Bekor qilish</string>
     <string name="action_close">Yopish</string>
-    <string name="action_confirm">Ha, tasdiqlayman</string>
     <string name="action_save">Saqlash</string>
-    <string name="confirm_title">Tasdiqlang</string>
-    <string name="dash" translatable="false">—</string>
-    <string name="decimal_one" translatable="false">%1$.1f</string>
-    <string name="delta_faster" translatable="false">-%1$s</string>
-    <string name="delta_slower" translatable="false">+%1$s</string>
-    <string name="symbol_minus" translatable="false">−</string>
-    <string name="symbol_plus" translatable="false">+</string>
-    <string name="symbol_minus_one" translatable="false">−1</string>
-    <string name="symbol_plus_one" translatable="false">+1</string>
-    <string name="input_range">%1$d – %2$d oralig\'ida</string>
-    <string name="juz_short">%1$d-juz</string>
-    <string name="minutes_short">%1$d daq</string>
-    <string name="hours_minutes">%1$d soat %2$d daq</string>
-    <string name="percent_value" translatable="false">%1$d%%</string>
-    <string name="percent_faster">%1$d%% tezroq</string>
-    <string name="percent_slower">%1$d%% sekinroq</string>
-    <string name="time_hh_mm" translatable="false">%1$02d:%2$02d</string>
+    <string name="action_saved">Saqlangan</string>
+    <string name="action_add">Qo\'shish</string>
+    <string name="action_clear">Tozalash</string>
+    <string name="action_continue">Davom etish</string>
+    <string name="action_open_mushaf">Mushafni ochish</string>
+    <string name="action_open_in_mushaf">Mushafda ochish</string>
+    <string name="action_copy">Nusxalash</string>
+    <string name="action_share">Ulashish</string>
+    <string name="action_delete">O\'chirish</string>
+    <string name="action_favorite">Sevimli</string>
+    <string name="action_next">Keyingisi</string>
+    <string name="action_note">Izoh</string>
+    <string name="action_read">O\'qish</string>
+    <string name="action_repeat">Takrorlash</string>
+    <string name="action_reset">Nolga tushirish</string>
+    <string name="action_restore">Tiklash</string>
+    <string name="action_retry">Qayta urinish</string>
+    <string name="action_start">Boshlash</string>
+    <string name="action_stop">To\'xtatish</string>
+    <string name="action_undo">Qaytarish</string>
+    <string name="action_update">Yangilash</string>
+    <string name="all">Barchasi</string>
+    <string name="saved">Saqlandi</string>
+    <string name="copied">Nusxalandi</string>
+    <string name="select_all">Hammasini tanlash</string>
+    <string name="selected_n">%1$d ta tanlandi</string>
+    <string name="n_of_m">%1$d / %2$d</string>
+    <string name="times_n">%1$d marta</string>
+    <string name="days_n">%1$d kun</string>
+    <string name="fmt_min">%1$d daq</string>
+    <string name="fmt_hours">%1$d soat</string>
+    <string name="fmt_hours_min">%1$d soat %2$d daq</string>
+    <string name="cd_back">Orqaga</string>
+    <string name="cd_clear">Tozalash</string>
+    <string name="cd_less">Kamaytirish</string>
+    <string name="cd_more">Ko\'paytirish</string>
+    <string name="page_n">%1$d-bet</string>
+    <string name="juz_n">%1$d-juz</string>
+    <string name="page_juz">%1$d-bet · %2$d-juz</string>
+    <string name="juz_hizb">%1$d-juz · %2$d-hizb</string>
+    <string name="makki">Makkiy</string>
+    <string name="madani">Madaniy</string>
+    <string name="surah_row_sub">%1$d oyat · %2$d-bet</string>
+    <string name="surah_num_name">%1$d. %2$s</string>
+    <string name="juz_row_sub">%1$s, %2$d-oyatdan · %3$d-bet</string>
+    <string name="juz_memorized">%1$d/%2$d bet</string>
+    <string name="ayah_ref">%1$s, %2$d:%3$d</string>
+    <string name="ayah_ref_short">%1$d:%2$d-oyat</string>
+    <string name="translation_credit">Tarjima: Muhammad Sodiq Muhammad Yusuf</string>
     <string name="home_greeting">Assalomu alaykum</string>
-    <string name="home_date">%1$d-%2$s, %3$s</string>
-    <string name="home_goal_title">Bugungi maqsad</string>
-    <string name="goal_of_minutes">/ %1$d daqiqa</string>
-    <string name="home_goal_percent">Maqsadning %1$d%% qismi bajarildi</string>
+    <string name="home_of_goal">/ %1$d daq</string>
     <string name="home_goal_done">Bugungi maqsad bajarildi. Barakalla!</string>
-    <string name="streak_days">Seriya: %1$d kun</string>
-    <string name="streak_best">Eng uzun seriya: %1$d kun</string>
-    <string name="home_start_practice">Mashq</string>
-    <string name="home_add_time">Vaqt</string>
-    <string name="home_backup_never">Zaxira nusxa hali olinmagan</string>
-    <string name="home_backup_old">Oxirgi zaxira 7 kundan eski</string>
-    <string name="home_backup_hint">Ma\'lumotlaringiz faqat shu telefonda. Sozlamalarda Google Drive\'ga zaxiralang.</string>
-    <string name="home_continue_title">Davom etish</string>
-    <string name="home_begin_title">Birinchi mashqni boshlang</string>
-    <string name="home_continue_page">%1$d-bet · %2$d-juz</string>
-    <string name="home_speed_title">O\'qish tezligi</string>
-    <string name="home_speed_today">Bugun bir bet o\'rtacha (%1$d o\'qish)</string>
-    <string name="home_speed_month">Oxirgi 30 kun o\'rtacha</string>
-    <string name="home_progress_title">Umumiy holat</string>
-    <string name="home_pages_done">%1$d / %2$d bet maqsadga (%3$d marta) yetgan</string>
-    <string name="home_average_count">Bir betni o\'rtacha o\'qish soni</string>
-    <string name="home_khatm">Yakunlangan hatmlar</string>
-    <string name="home_khatm_edit">Hatmlar sonini o\'zgartirish</string>
-    <string name="home_attention_title">E\'tibor talab qiladigan betlar</string>
-    <string name="home_attention_hint">Maqsad (%1$d marta)dan eng uzoq betlar</string>
-    <string name="home_attention_chip">%1$d-bet · %2$d/%3$d</string>
-    <string name="home_open_quran">Qur\'on ilovasini ochish</string>
-    <string name="quran_app_not_found">Qur\'on ilovasi topilmadi, Play Market ochilmoqda</string>
-    <string name="manual_time_title">O\'qish vaqtini qo\'shish</string>
-    <string name="manual_time_label">Daqiqa (ilovadan tashqari o\'qilgan)</string>
-    <string name="pages_selected">%1$d ta bet tanlandi</string>
-    <string name="pages_select_all">Ko\'rinayotganlarning hammasini tanlash</string>
-    <string name="pages_plus_one">Har biriga +1</string>
-    <string name="pages_set_value">Qiymat o\'rnatish</string>
-    <string name="pages_value_label">Sanoq qiymati</string>
-    <string name="pages_range_button">Oraliq</string>
-    <string name="pages_search_hint">Bet raqami</string>
-    <string name="pages_filter_all">Barchasi</string>
-    <string name="pages_long_press_hint">Bir nechta betni tanlash uchun betni bosib turing</string>
-    <string name="pages_empty">Bunday bet topilmadi</string>
-    <string name="pages_confirm_plus">Tanlangan %1$d ta betning har biriga +1 qo\'shiladi. Davom etasizmi?</string>
-    <string name="pages_confirm_set">Tanlangan %1$d ta betning barchasiga %2$d qiymati o\'rnatiladi. Davom etasizmi?</string>
-    <string name="range_title">Oraliqqa sanoq kiritish</string>
-    <string name="range_from">Boshlanish beti</string>
-    <string name="range_to">Tugash beti</string>
-    <string name="range_confirm">%1$d-betdan %2$d-betgacha (%3$d ta bet) sanoq %4$d ga o\'rnatiladi. Davom etasizmi?</string>
-    <string name="detail_title">%1$d-bet</string>
-    <string name="detail_juz">%1$d-juz</string>
-    <string name="detail_count" translatable="false">%1$d / %2$d</string>
-    <string name="detail_count_label">O\'qilgan / maqsad</string>
-    <string name="detail_manual">Qo\'lda kiritish</string>
-    <string name="detail_confirm_change">%1$d-betning sanog\'i %2$d dan %3$d ga o\'zgartiriladi. Tasdiqlaysizmi?</string>
-    <string name="detail_speed_title">Shu bet bo\'yicha sekundomer</string>
-    <string name="detail_speed_empty">Bu bet hali sekundomer bilan o\'qilmagan. Mashq bo\'limida o\'qisangiz, vaqtlar shu yerda chiqadi.</string>
-    <string name="detail_recent">Oxirgi o\'qishlar</string>
-    <string name="stat_average">O\'rtacha</string>
-    <string name="stat_best">Eng tez</string>
-    <string name="stat_readings">O\'qishlar</string>
-    <string name="setup_title">Mashq rejasi</string>
-    <string name="setup_intro">Bugungi vazifani tanlang: qaysi betdan boshlab nechta bet va har birini necha marta o\'qiysiz. Har bir o\'qishdan keyin katta tugmani bosasiz — sekundomer har bir o\'qish vaqtini alohida yozadi.</string>
-    <string name="setup_start_page">Boshlanish beti</string>
-    <string name="setup_page_count">Betlar soni</string>
-    <string name="setup_reps">Har bir betni necha marta</string>
-    <string name="setup_plan_title">Reja</string>
-    <string name="setup_plan_pages">%1$d – %2$d-betlar (%3$d – %4$d-juz)</string>
-    <string name="setup_plan_total">%1$d ta bet × %2$d marta = %3$d o\'qish</string>
-    <string name="setup_go">Boshlash</string>
+    <string name="home_goal_left">Maqsadgacha %1$s</string>
+    <string name="home_streak">Seriya: %1$d kun</string>
+    <string name="home_add_time">Vaqt qo\'shish</string>
+    <string name="home_add_time_short">Vaqt</string>
+    <string name="home_add_time_sub">Qog\'oz mushafda o\'qigan vaqtingiz</string>
+    <string name="home_add_time_field">Daqiqa</string>
+    <string name="home_last_read">Oxirgi o\'qilgan joy</string>
+    <string name="home_continue_surah">%1$s surasi</string>
+    <string name="home_start_reading">O\'qishni boshlang</string>
+    <string name="home_start_reading_sub">604 betlik Madina mushafi</string>
+    <string name="home_hifz_title">Bugungi hifz</string>
+    <string name="home_hifz_memorized">%1$d bet yodlangan</string>
+    <string name="home_hifz_invite">Yodlash rejasini boshlang</string>
+    <string name="home_dhikr_morning">Tong zikrlari</string>
+    <string name="home_dhikr_evening">Kechki zikrlar</string>
+    <string name="home_dhikr_istigfor">Istig\'for va tasbeh</string>
+    <string name="home_dhikr_sub">Sanagich bilan o\'qing</string>
+    <string name="home_quick_open">Tez ochish</string>
+    <string name="home_tools">Sanoq va mashq</string>
+    <string name="home_practice_sub">Sekundomer bilan · %1$d-betdan</string>
+    <string name="home_sanoq_sub">%1$d bet %2$d martadan o\'qilgan</string>
+    <string name="home_backup_due">Zaxira ikki haftadan beri olinmagan. Saqlash uchun bosing.</string>
+    <string name="quick_yasin">Yosin</string>
+    <string name="quick_mulk">Mulk</string>
+    <string name="quick_kahf">Kahf</string>
+    <string name="quick_waqia">Voqi\'a</string>
+    <string name="quick_rahman">Rahmon</string>
+    <string name="quick_kursi">Oyatal kursi</string>
+    <string name="quick_baqara_end">Baqara oxiri</string>
+    <string name="quran_title">Qur\'oni Karim</string>
+    <string name="quran_subtitle">114 sura · 30 juz · 604 bet</string>
+    <string name="quran_tab_surahs">Suralar</string>
+    <string name="quran_tab_juz">Juzlar</string>
+    <string name="quran_tab_saved">Saqlangan</string>
+    <string name="saved_empty_title">Hali hech narsa saqlanmagan</string>
+    <string name="saved_empty_text">O\'qiyotganda oyatni bosib turing va \"Saqlash\"ni tanlang yoki tepadagi lentani bosing.</string>
+    <string name="bookmark_saved">Sura saqlandi</string>
+    <string name="bookmark_page_saved">Bet saqlandi</string>
+    <string name="bookmark_removed">O\'chirildi</string>
+    <string name="bookmark_ayah_title">%1$s, %2$d:%3$d</string>
+    <string name="bookmark_surah_title">%1$s surasi</string>
+    <string name="bookmark_page_title">%1$d-bet</string>
+    <string name="bookmark_page_sub">%1$s · %2$d-juz</string>
+    <string name="search_title">Qidiruv</string>
+    <string name="search_hint">Sura, oyat, bet yoki so\'z</string>
+    <string name="search_examples">Masalan</string>
+    <string name="search_help">\"2:255\" — oyat, \"45-bet\", \"30-juz\", sura nomi, o\'zbekcha yoki arabcha so\'z.</string>
+    <string name="search_nothing">Hech narsa topilmadi</string>
+    <string name="search_found">%1$d ta oyat topildi</string>
+    <string name="search_open_page">Betni ochish</string>
+    <string name="search_ayah_ref">%1$d:%2$d · %3$d-bet</string>
+    <string name="reader_count">O\'qildi: %1$d / %2$d</string>
+    <string name="reader_translation">Tarjima</string>
+    <string name="reader_hide">Yodlash sinovi</string>
+    <string name="reader_bookmark">Betni saqlash</string>
+    <string name="reader_settings">Ko\'rinish va tinglash</string>
+    <string name="reader_listen">Tinglash</string>
+    <string name="reader_read_plus">O\'qidim +1</string>
+    <string name="reader_theme_day">Kunduzgi</string>
+    <string name="reader_theme_sepia">Sepiya</string>
+    <string name="reader_theme_night">Tungi</string>
+    <string name="reader_keep_on">O\'qiyotganda ekran o\'chmasin</string>
+    <string name="note_label">Izoh</string>
+    <string name="repeat_times_q">Bu oyat necha marta takrorlansin?</string>
+    <string name="hide_title">Yodlash sinovi</string>
+    <string name="hide_progress">%1$d / %2$d so\'z</string>
+    <string name="hide_next_word">Keyingi so\'z</string>
+    <string name="hide_next_ayah">Oyat</string>
+    <string name="hide_show_all">Hammasini ochish</string>
+    <string name="hide_again">Qaytadan yashirish</string>
+    <string name="hide_rate_q">Qanday esladingiz?</string>
+    <string name="rate_easy">Oson</string>
+    <string name="rate_good">Yaxshi</string>
+    <string name="rate_hard">Qiyin</string>
+    <string name="rate_forgot">Unutdim</string>
+    <string name="audio_title">Tilovat</string>
+    <string name="audio_channel">Tilovat</string>
+    <string name="audio_notif_title">%1$d-sura, %2$d-oyat</string>
+    <string name="audio_basmala">%1$s: Bismilloh</string>
+    <string name="audio_loading">Yuklanmoqda…</string>
+    <string name="audio_offline">Internet yo\'q: tilovat yuklanmadi</string>
+    <string name="audio_error">Tilovatni ochib bo\'lmadi</string>
+    <string name="audio_play">Tinglash</string>
+    <string name="audio_pause">To\'xtatib turish</string>
+    <string name="audio_next">Keyingi oyat</string>
+    <string name="audio_prev">Oldingi oyat</string>
+    <string name="audio_stop">Yopish</string>
+    <string name="audio_cleared">Yuklangan tilovatlar o\'chirildi</string>
+    <string name="reciter">Qori</string>
+    <string name="repeat_ayah">Har oyat</string>
+    <string name="repeat_ayah_sub">necha marta o\'qilsin</string>
+    <string name="repeat_range">Butun oraliq</string>
+    <string name="repeat_range_sub">necha marta takrorlansin</string>
+    <string name="font_pack_title">Aniq bosma mushaf</string>
+    <string name="font_pack_sub">Qog\'oz Madina mushafidagi bilan bir xil harflar (604 bet shrifti, ≈55 MB, bir marta yuklanadi)</string>
+    <string name="font_pack_download">Yuklab olish</string>
+    <string name="font_pack_connecting">Ulanmoqda…</string>
+    <string name="font_pack_downloading">Yuklanmoqda: %1$d%% · %2$d / %3$d MB</string>
+    <string name="font_pack_installing">O\'rnatilmoqda: %1$d%%</string>
+    <string name="font_pack_use">Bosma mushaf shrifti</string>
+    <string name="font_pack_fail_network">Internet yo\'q yoki uzildi. Qayta urinib ko\'ring — qolgan joyidan davom etadi.</string>
+    <string name="font_pack_fail_checksum">Fayl buzilib keldi. Qayta yuklab oling.</string>
+    <string name="font_pack_fail_storage">Telefonda joy yetmadi. Joy bo\'shatib, qayta urinib ko\'ring.</string>
+    <string name="font_pack_remove">Bosma mushaf shriftini o\'chirish</string>
+    <string name="font_pack_remove_text">Shriftlar o\'chiriladi va mushaf ichki shrift bilan ko\'rsatiladi. Kerak bo\'lsa, qayta yuklab olish mumkin.</string>
+    <string name="hifz_title">Hifz</string>
+    <string name="hifz_subtitle">Yodlash va takrorlash</string>
+    <string name="hifz_pages_memorized">bet yodlangan</string>
+    <string name="hifz_progress_sub">Qur\'onning %1$d%% · %2$d juz to\'liq</string>
+    <string name="hifz_map">Xarita</string>
+    <string name="hifz_map_sub">%1$d yodlangan · %2$d yodlanmoqda</string>
+    <string name="hifz_map_hint">Betni bosing — holatini o\'zgartiring. Bosib turing — bir nechtasini tanlang. Juz nomi — butun juzni tanlaydi.</string>
+    <string name="hifz_plan_settings">Reja</string>
+    <string name="hifz_new">Yangi dars</string>
+    <string name="hifz_new_sub">Bugun yodlanadigan bet</string>
+    <string name="hifz_recent">Yaqin takror</string>
+    <string name="hifz_recent_sub">Oxirgi 7 kunda yodlanganlar</string>
+    <string name="hifz_review">Eski takror</string>
+    <string name="hifz_review_sub">Takrorlash vaqti kelganlar · muddati o\'tgan: %1$d</string>
+    <string name="hifz_all_done">Bugungi reja bajarildi</string>
+    <string name="hifz_done_today">Bugun %1$d bet takrorlandi</string>
+    <string name="hifz_review_none">Bugun takror yo\'q</string>
+    <string name="hifz_tomorrow">Ertaga %1$d bet takrorlanadi</string>
+    <string name="hifz_weak_title">Zaif betlar</string>
+    <string name="hifz_weak_sub">Ko\'proq takrorlang</string>
+    <string name="juz_short">juz</string>
+    <string name="hifz_memorized_btn">Yodladim</string>
+    <string name="hifz_memorized_msg">Yodlangan deb belgilandi</string>
+    <string name="hifz_reviewed">Takrorladim</string>
+    <string name="hifz_test_page">Yashirib sinash</string>
+    <string name="hifz_page_title">%1$d-bet</string>
+    <string name="hifz_status_none">Yodlanmagan</string>
+    <string name="hifz_status_learning">Yodlanmoqda</string>
+    <string name="hifz_status_memorized">Yodlangan</string>
+    <string name="hifz_status_weak">Zaif</string>
+    <string name="hifz_weak_toggle">Zaif (ko\'proq takrorlansin)</string>
+    <string name="hifz_reviews_n">Takrorlangan: %1$d marta · mustahkamlik: %2$d/7</string>
+    <string name="hifz_clear_status">Holatni tozalash</string>
+    <string name="hifz_start_title">Yodlashni boshlang</string>
+    <string name="hifz_start_text">Har kuni yangi bet, yaqinda yodlanganlar va eski takror — ilova o\'zi rejalab beradi.</string>
+    <string name="hifz_start_back">30-juzdan boshlash</string>
+    <string name="hifz_start_forward">Boshidan (1-betdan)</string>
+    <string name="hifz_mark_existing">Oldin yodlaganlarimni belgilash</string>
+    <string name="hifz_daily_new">Kuniga yangi bet</string>
+    <string name="hifz_daily_new_sub">yangi dars</string>
+    <string name="hifz_daily_review">Kuniga eski takror</string>
+    <string name="hifz_daily_review_sub">eng ko\'p necha bet</string>
+    <string name="hifz_direction">Yo\'nalish</string>
+    <string name="hifz_dir_back">30-juzdan</string>
+    <string name="hifz_dir_forward">Boshidan</string>
+    <string name="quiz_title">Sinov</string>
+    <string name="quiz_score">To\'g\'ri: %1$d / %2$d</string>
+    <string name="quiz_mode_continue">Davomini ayt</string>
+    <string name="quiz_mode_surah">Qaysi sura?</string>
+    <string name="quiz_pool_memorized">Yodlanganlar</string>
+    <string name="quiz_pool_juz30">30-juz</string>
+    <string name="quiz_pool_all">Butun Qur\'on</string>
+    <string name="quiz_pool_size">Savollar olinadigan oyatlar: %1$d</string>
+    <string name="quiz_continue_q">Oyatni davom ettiring:</string>
+    <string name="quiz_surah_q">Bu oyat qaysi surada?</string>
+    <string name="quiz_reveal">Javobni ko\'rish</string>
+    <string name="quiz_knew">Bildim</string>
+    <string name="quiz_didnt">Bilmadim</string>
+    <string name="quiz_right">To\'g\'ri</string>
+    <string name="quiz_wrong">Xato</string>
+    <string name="quiz_empty_title">Yodlangan bet yo\'q</string>
+    <string name="quiz_empty_text">Xaritada yodlagan betlaringizni belgilang yoki \"30-juz\"ni tanlang.</string>
+    <string name="duas_title">Duolar</string>
+    <string name="duas_subtitle">%1$d ta duo va zikr</string>
+    <string name="duas_search_hint">Duo qidirish</string>
+    <string name="duas_favorites">Sevimlilar</string>
+    <string name="duas_categories">Bo\'limlar</string>
+    <string name="duas_count">%1$d ta</string>
+    <string name="duas_source">Manba: \"Hisnul Muslim\" (Sa\'id al-Qahtoniy); Qur\'ondagi duolar mushafdan.</string>
+    <string name="dua_reading">O\'qilishi</string>
+    <string name="dua_meaning">Ma\'nosi</string>
+    <string name="dua_read">O\'qidim</string>
+    <string name="dua_read_done">O\'qildi</string>
+    <string name="sanoq_title">Betlar sanog\'i</string>
+    <string name="sanoq_sub">%1$d bet maqsadga yetgan (%2$d marta)</string>
+    <string name="sanoq_find">Bet raqami</string>
+    <string name="sanoq_plus_one">+1 qo\'shish</string>
+    <string name="sanoq_set_value">Qiymat berish</string>
+    <string name="sanoq_count">O\'qilgan</string>
+    <string name="sanoq_target">Maqsad: %1$d marta</string>
+    <string name="sanoq_speed">O\'rtacha %1$s · eng tez %2$s · %3$d o\'qish</string>
     <string name="practice_title">Mashq</string>
-    <string name="practice_page">%1$d-bet</string>
-    <string name="practice_rep_line">%1$d-juz · takror %2$d / %3$d</string>
-    <string name="practice_overall">%1$d / %2$d o\'qish</string>
-    <string name="practice_current_reading">joriy o\'qish</string>
-    <string name="practice_paused">pauza</string>
-    <string name="practice_session_time">Mashq vaqti</string>
-    <string name="practice_today_goal">Bugun (maqsad %1$d)</string>
-    <string name="practice_page_avg">Bet o\'rtachasi</string>
-    <string name="practice_undo">Oxirgi o\'qishni bekor qilish</string>
-    <string name="practice_start">Boshlash</string>
+    <string name="practice_start_page">Boshlanish beti</string>
+    <string name="practice_pages">Betlar soni</string>
+    <string name="practice_reps">Har bet necha marta</string>
+    <string name="practice_plan">Reja</string>
+    <string name="practice_plan_pages">%1$d–%2$d-betlar</string>
+    <string name="practice_plan_total">%1$d bet × %2$d marta = %3$d o\'qish</string>
+    <string name="practice_rep">Takror %1$d / %2$d</string>
+    <string name="practice_prev_avg">Oldingi o\'rtacha: %1$s</string>
+    <string name="practice_current_read">Joriy o\'qish</string>
+    <string name="practice_today">Bugun %1$d / %2$d daq</string>
     <string name="practice_done_reading">O\'qidim</string>
-    <string name="practice_pause">Pauza</string>
-    <string name="practice_resume">Davom etish</string>
     <string name="practice_finish">Mashqni yakunlash</string>
-    <string name="practice_ready_hint">Boshlash tugmasini bosing va o\'qishni boshlang</string>
-    <string name="practice_laps_title">%1$d-bet o\'qishlari</string>
-    <string name="practice_lap_label">%1$d-takror</string>
-    <string name="practice_finish_title">Mashqni yakunlaysizmi?</string>
-    <string name="practice_finish_message">Shu paytgacha %1$d ta o\'qish saqlangan. Ular yo\'qolmaydi.</string>
-    <string name="summary_title">Mashq yakunlandi</string>
-    <string name="summary_time">Umumiy vaqt</string>
-    <string name="summary_avg">Bir bet o\'rtacha</string>
-    <string name="summary_best_page">Eng tez (%1$d-bet)</string>
-    <string name="summary_faster">Oldingi 30 kunga nisbatan %1$d%% tezroq</string>
-    <string name="summary_slower">Oldingi 30 kunga nisbatan %1$d%% sekinroq</string>
-    <string name="summary_compare_hint">Oldingi o\'rtacha: %1$s</string>
-    <string name="summary_goal_done">Bugungi vaqt maqsadi bajarildi!</string>
-    <string name="summary_goal_left">Bugungi maqsadgacha %1$d daqiqa qoldi</string>
-    <string name="summary_tajweed_note">Tezlik — faqat bitta ko\'rsatkich. Tajvid va to\'g\'ri talaffuz har doim birinchi o\'rinda.</string>
-    <string name="summary_close">Yopish</string>
-    <string name="stats_level_title">Tezlik darajasi (oxirgi 30 kun)</string>
-    <string name="stats_level_unknown">Aniqlanmoqda</string>
-    <string name="stats_level_need">Hozircha %1$d ta o\'qish bor, kamida %2$d ta kerak</string>
-    <string name="stats_level_next">Keyingi daraja: bir bet o\'rtacha %1$s dan tez</string>
-    <string name="stats_level_top">Eng yuqori daraja. Barakalla!</string>
-    <string name="level_beginner">Boshlang\'ich</string>
-    <string name="level_developing">Rivojlanayotgan</string>
-    <string name="level_confident">Ishonchli</string>
-    <string name="level_fluent">Ravon</string>
-    <string name="level_master">Mohir</string>
-    <string name="stats_avg_month">Bir bet o\'rtacha</string>
-    <string name="stats_change">Oldingi 30 kunga nisbatan</string>
-    <string name="stats_week_title">Oxirgi 7 kun</string>
-    <string name="stats_week_hint">Daqiqalarda. Chiziq — kunlik maqsad (%1$d daqiqa)</string>
-    <string name="stats_trend_title">Bir bet o\'qish vaqti</string>
-    <string name="stats_trend_hint">Kunlik o\'rtacha, oxirgi 30 kun. Chiziq pasaysa — tezlashyapsiz.</string>
-    <string name="stats_trend_empty">Grafik uchun kamida 2 kun sekundomer bilan o\'qish kerak.</string>
-    <string name="stats_trend_range">Eng tez kun: %1$s · eng sekin kun: %2$s</string>
-    <string name="stats_heat_title">12 haftalik kalendar</string>
-    <string name="stats_heat_hint">Har bir katak — bir kun. To\'qroq rang — maqsadga yaqinroq.</string>
-    <string name="stats_streak_now">Joriy seriya (kun)</string>
-    <string name="stats_streak_best">Eng uzun seriya (kun)</string>
+    <string name="practice_summary">Mashq yakunlandi</string>
+    <string name="practice_total_time">Jami vaqt</string>
+    <string name="practice_readings">O\'qishlar</string>
+    <string name="practice_avg">Bir bet o\'rtacha</string>
+    <string name="practice_best">Eng tez</string>
+    <string name="practice_best_page">Eng tez: %1$d-bet</string>
+    <string name="stats_title">Statistika</string>
     <string name="stats_total_time">Jami o\'qish vaqti</string>
     <string name="stats_total_readings">Jami o\'qishlar</string>
-    <string name="stats_juz_title">Juzlar xaritasi (maqsadga yetgan betlar)</string>
-    <string name="stats_slowest_title">Ko\'proq mashq kerak betlar</string>
-    <string name="stats_slowest_hint">Oxirgi 90 kunda o\'rtacha eng uzoq o\'qilgan betlar</string>
-    <string name="stats_fastest_title">Eng ravon betlar</string>
-    <string name="goals_title">Maqsadlar</string>
-    <string name="goal_daily_minutes">Kunlik maqsad (daqiqa)</string>
-    <string name="goal_target_count">Har bir betni necha marta o\'qish</string>
-    <string name="goal_total_pages">Mushafdagi jami betlar</string>
-    <string name="goal_khatm">Yakunlangan hatmlar</string>
-    <string name="goals_confirm">Sozlamalarni saqlaysizmi?</string>
-    <string name="goals_confirm_total">Betlar soni o\'zgaryapti. Oldin xavfsizlik nusxasi olinadi, mavjud sanoqlar saqlanadi. Davom etasizmi?</string>
-    <string name="settings_saved">Sozlamalar saqlandi</string>
-    <string name="reminder_title">Kunlik eslatma</string>
-    <string name="reminder_desc">Belgilangan vaqtda maqsad bajarilmagan bo\'lsa eslatadi</string>
-    <string name="reminder_time">Eslatma vaqti</string>
+    <string name="stats_streak">Joriy seriya</string>
+    <string name="stats_longest">Eng uzun seriya</string>
+    <string name="stats_speed">O\'qish tezligi</string>
+    <string name="stats_level_unknown">Aniqlanmoqda</string>
+    <string name="stats_avg_page">Bir bet o\'rtacha %1$s · oxirgi 30 kunda %2$d o\'qish</string>
+    <string name="stats_need_samples">Daraja uchun kamida 5 ta o\'qish kerak (hozir %1$d)</string>
+    <string name="stats_faster">Oldingi oyga nisbatan %1$d%% tezroq</string>
+    <string name="stats_slower">Oldingi oyga nisbatan %1$d%% sekinroq</string>
+    <string name="stats_next_level">Keyingi daraja: bir bet %1$d soniyadan tez</string>
+    <string name="stats_week">Oxirgi 7 kun</string>
+    <string name="stats_goal_line">Punktir — kunlik maqsad (%1$d daq)</string>
+    <string name="stats_heatmap">12 hafta</string>
+    <string name="stats_heatmap_legend">Har katak — bir kun; to\'qroq — maqsadga yaqinroq</string>
+    <string name="stats_slowest">Eng sekin betlar</string>
+    <string name="stats_fastest">Eng tez betlar</string>
+    <string name="stats_juz">Juzlar sanog\'i</string>
+    <string name="stats_juz_sub">maqsadga yetgan betlar ulushi</string>
+    <string name="settings_title">Sozlamalar</string>
+    <string name="settings_goals">Maqsadlar</string>
+    <string name="settings_daily_goal">Kunlik maqsad</string>
+    <string name="settings_daily_goal_sub">daqiqa</string>
+    <string name="settings_target">Har betni o\'qish</string>
+    <string name="settings_target_sub">necha marta (sanoq uchun)</string>
+    <string name="settings_khatm">Yakunlangan xatmlar</string>
+    <string name="settings_reminder">Eslatma</string>
+    <string name="settings_reminder_on">Kunlik eslatma</string>
+    <string name="settings_reminder_sub">Maqsad bajarilmagan bo\'lsa eslatadi</string>
+    <string name="settings_reminder_time">Eslatma vaqti</string>
     <string name="reminder_set">Eslatma yoqildi</string>
-    <string name="reminder_permission_denied">Bildirishnomaga ruxsat berilmadi. Uni telefon sozlamalaridan yoqishingiz mumkin.</string>
-    <string name="backup_title">Zaxira nusxa</string>
-    <string name="backup_desc">Eksport tugmasini bosing va saqlash oynasida Google Drive\'ni tanlang — fayl telefondan tashqarida saqlanadi. Telefon almashsa yoki ilova o\'chsa, shu fayldan to\'liq tiklanadi.</string>
+    <string name="reminder_permission_denied">Bildirishnomaga ruxsat berilmadi. Uni telefon sozlamalaridan yoqish mumkin.</string>
+    <string name="settings_look">Ko\'rinish</string>
+    <string name="settings_theme">Mavzu</string>
+    <string name="theme_system">Tizim</string>
+    <string name="theme_light">Yorug\'</string>
+    <string name="theme_dark">Qorong\'i</string>
+    <string name="settings_page_color">Mushaf beti rangi</string>
+    <string name="settings_audio">Tinglash</string>
+    <string name="settings_audio_cache">Yuklangan tilovatlar</string>
+    <string name="settings_audio_cache_sub">%1$d MB · internetsiz eshitish uchun</string>
+    <string name="settings_backup">Zaxira</string>
+    <string name="backup_export">Faylga saqlash</string>
+    <string name="backup_export_sub">Masalan, Google Drive\'ga</string>
+    <string name="backup_import">Fayldan tiklash</string>
+    <string name="backup_import_sub">Oldin olingan zaxiradan</string>
+    <string name="backup_auto">Avto-zaxira</string>
+    <string name="backup_auto_sub">Har kuni bir faylga o\'zi yozadi</string>
     <string name="backup_last">Oxirgi zaxira: %1$s</string>
-    <string name="backup_last_never">Hali zaxira olinmagan</string>
-    <string name="backup_export">Zaxira faylini saqlash</string>
-    <string name="backup_import">Zaxiradan tiklash</string>
-    <string name="backup_file_prefix" translatable="false">sahifa_sanogi</string>
-    <string name="auto_backup_file_prefix" translatable="false">sahifa_sanogi_avto</string>
-    <string name="import_confirm">Tiklash hozirgi barcha ma\'lumotlarni fayldagisi bilan almashtiradi. Oldin hozirgi holatning xavfsizlik nusxasi olinadi. Eski ilovadagi zaxira fayllari ham qabul qilinadi.</string>
-    <string name="import_choose_file">Faylni tanlash</string>
-    <string name="import_ok">Ma\'lumotlar tiklandi</string>
-    <string name="import_bad_format">Fayl formati noto\'g\'ri — hech narsa o\'zgartirilmadi</string>
-    <string name="import_fail">Faylni o\'qib bo\'lmadi — hech narsa o\'zgartirilmadi</string>
+    <string name="backup_now">Hozir saqlash</string>
+    <string name="backup_change_file">Faylni almashtirish</string>
     <string name="export_ok">Zaxira fayli saqlandi</string>
     <string name="export_fail">Zaxira saqlanmadi. Boshqa joyni tanlab ko\'ring.</string>
-    <string name="auto_backup_title">Avto-zaxira (har kuni)</string>
-    <string name="auto_backup_desc">Bir marta fayl tanlaysiz (masalan, Google Drive\'da), ilova uni har kuni yangilab turadi</string>
-    <string name="auto_backup_choose">Faylni tanlash</string>
-    <string name="auto_backup_change">Faylni almashtirish</string>
-    <string name="auto_backup_now">Hozir</string>
-    <string name="auto_backup_no_file">Avto-zaxira fayli tanlanmagan</string>
-    <string name="auto_backup_pending">Fayl tanlangan, birinchi zaxira kutilmoqda</string>
-    <string name="auto_backup_last">Oxirgi avto-zaxira: %1$s</string>
-    <string name="auto_backup_last_failed">Oxirgi avto-zaxira yozilmadi. Faylni qayta tanlang yoki qo\'lda eksport qiling.</string>
+    <string name="import_ok">Ma\'lumotlar tiklandi</string>
+    <string name="import_fail">Faylni o\'qib bo\'lmadi — hech narsa o\'zgartirilmadi</string>
+    <string name="import_bad_format">Fayl formati noto\'g\'ri — hech narsa o\'zgartirilmadi</string>
+    <string name="import_confirm_title">Zaxiradan tiklansinmi?</string>
+    <string name="import_confirm_text">Hozirgi ma\'lumotlar zaxiradagi bilan almashtiriladi. Undan oldin ilova ichida xavfsizlik nusxasi olinadi.</string>
     <string name="auto_backup_ok">Avto-zaxira yozildi</string>
     <string name="auto_backup_fail">Avto-zaxira yozilmadi — tanlangan joy yozishga ruxsat bermadi</string>
-    <string name="snapshot_title">Oldingi holatga qaytarish</string>
-    <string name="snapshot_desc">Tiklash, tozalash yoki betlar sonini o\'zgartirishdan oldin ilova avtomatik nusxa oladi (oxirgi 5 tasi saqlanadi).</string>
-    <string name="snapshot_none">Hozircha xavfsizlik nusxasi yo\'q</string>
-    <string name="snapshot_restore">%1$s holatiga qaytarish</string>
+    <string name="snapshot_restore">Oldingi holatga qaytarish</string>
+    <string name="snapshot_sub">Xavfsizlik nusxasi: %1$s</string>
     <string name="snapshot_confirm">Hozirgi ma\'lumotlar xavfsizlik nusxasidagi holat bilan almashtiriladi. Davom etasizmi?</string>
     <string name="snapshot_restored">Oldingi holat tiklandi</string>
     <string name="snapshot_fail">Nusxani tiklab bo\'lmadi</string>
-    <string name="reset_title">Barcha sanoqlarni nolga tushirish</string>
-    <string name="reset_desc">Betlar sanog\'i 0 bo\'ladi. Sekundomer tarixi saqlanadi. Oldin xavfsizlik nusxasi olinadi.</string>
-    <string name="reset_button">Tozalash</string>
-    <string name="reset_word" translatable="false">TOZALASH</string>
-    <string name="reset_confirm">Tasdiqlash uchun %1$s so\'zini yozing</string>
+    <string name="settings_app">Ilova</string>
+    <string name="update_check">Yangilanishni tekshirish</string>
+    <string name="update_checking">Tekshirilmoqda…</string>
+    <string name="update_up_to_date">Eng yangi versiya o\'rnatilgan</string>
+    <string name="update_downloading">Yangi versiya yuklanmoqda: %1$d%%</string>
+    <string name="update_ready_version">%1$s versiya tayyor</string>
+    <string name="update_needs_permission">O\'rnatish uchun ruxsat kerak: \"Yangilash\"ni bosing</string>
+    <string name="update_installing">O\'rnatilmoqda…</string>
+    <string name="update_fail_network">Internet yo\'q. Keyinroq o\'zi tekshiradi.</string>
+    <string name="update_fail_checksum">Fayl buzilib keldi. Qayta tekshiring.</string>
+    <string name="update_fail_install">O\'rnatilmadi. \"Yangilash\"ni qayta bosing.</string>
+    <string name="update_channel">Yangilanish</string>
+    <string name="update_ready_title">Yangi versiya tayyor</string>
+    <string name="update_ready_text">O\'rnatish uchun bosing</string>
+    <string name="update_ready_banner">Ma\'lumotlaringiz saqlanadi, oldin zaxira olinadi</string>
+    <string name="whats_new_row">Nima yangi</string>
+    <string name="whats_new_title">Nima yangi — %1$s</string>
+    <string name="copy_problem">Muammoni nusxalash</string>
+    <string name="copy_problem_sub">Versiya va oxirgi xato — chatga tashlash uchun</string>
+    <string name="no_crash">Xato yozilmagan.</string>
+    <string name="credits_title">Manbalar</string>
+    <string name="credits_text">Mushaf joylashuvi va matni: Quran.com (1405-h. Madina mushafi, KFGQPC Uthmanic Hafs). Tarjima: Muhammad Sodiq Muhammad Yusuf. Duolar: \"Hisnul Muslim\". Tilovatlar: everyayah.com. Shriftlar: Manrope, Literata, Amiri (OFL). Ikonkalar: Phosphor (MIT).</string>
+    <string name="reset_title">Sanoqlarni nolga tushirish</string>
+    <string name="reset_sub">Betlar sanog\'i 0 bo\'ladi. Hifz va saqlanganlar qoladi.</string>
+    <string name="reset_confirm">Barcha betlar sanog\'i 0 ga tushiriladi. Oldin xavfsizlik nusxasi olinadi va undan qaytarish mumkin bo\'ladi.</string>
     <string name="reset_done">Sanoqlar tozalandi. Kerak bo\'lsa, oldingi holatga qaytarish mumkin.</string>
-    <string name="about_version">Sahifa Sanog\'i, versiya %1$s</string>
+    <string name="version_line">Versiya %1$s (%2$d)</string>
     <string name="notif_channel_name">Kunlik eslatma</string>
     <string name="notif_channel_desc">Kunlik o\'qish maqsadi haqida eslatma</string>
     <string name="notif_reminder_title">Bugungi o\'qish</string>
     <string name="notif_reminder_text">Bugun %1$d daqiqa o\'qildi, maqsad %2$d daqiqa. Bir necha bet o\'qib, seriyani uzmang.</string>
-    <string name="widget_label">Sahifa Sanog\'i — bugun</string>
-    <string name="widget_description">Bugungi o\'qish vaqti va seriya</string>
+    <string name="widget_label">Sahifa Sanog\'i</string>
+    <string name="widget_description">Bugungi o\'qish vaqti, maqsad va seriya</string>
     <string name="widget_title">Bugungi o\'qish</string>
     <string name="widget_minutes">%1$d / %2$d daqiqa</string>
     <string name="widget_streak">Seriya: %1$d kun</string>
-    <string-array name="month_names">
+    <string name="widget_continue">%1$d-bet</string>
+    <string-array name="months">
         <item>yanvar</item>
         <item>fevral</item>
         <item>mart</item>
@@ -226,12 +379,12 @@
         <item>iyun</item>
         <item>iyul</item>
         <item>avgust</item>
-        <item>sentyabr</item>
-        <item>oktyabr</item>
+        <item>sentabr</item>
+        <item>oktabr</item>
         <item>noyabr</item>
         <item>dekabr</item>
     </string-array>
-    <string-array name="weekday_names">
+    <string-array name="weekdays">
         <item>dushanba</item>
         <item>seshanba</item>
         <item>chorshanba</item>
@@ -240,13 +393,39 @@
         <item>shanba</item>
         <item>yakshanba</item>
     </string-array>
-    <string-array name="weekday_short">
+    <string-array name="weekdays_short">
         <item>Du</item>
         <item>Se</item>
-        <item>Ch</item>
+        <item>Cho</item>
         <item>Pa</item>
         <item>Ju</item>
-        <item>Sh</item>
+        <item>Sha</item>
         <item>Ya</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabiul avval</item>
+        <item>Rabiul oxir</item>
+        <item>Jumodul avval</item>
+        <item>Jumodul oxir</item>
+        <item>Rajab</item>
+        <item>Sha\'bon</item>
+        <item>Ramazon</item>
+        <item>Shavvol</item>
+        <item>Zulqa\'da</item>
+        <item>Zulhijja</item>
+    </string-array>
+    <string-array name="speed_levels">
+        <item>Boshlovchi</item>
+        <item>Rivojlanmoqda</item>
+        <item>Ishonchli</item>
+        <item>Ravon</item>
+        <item>Usta</item>
+    </string-array>
+    <string-array name="whats_new_default">
+        <item>Haqiqiy Qur\'on: 604 betlik Madina mushafi, har bet asl nusxadagidek, o\'zbekcha tarjima bilan</item>
+        <item>Hifz: kunlik reja (yangi dars, yaqin va eski takror), yodlash sinovi, xarita va savollar</item>
+        <item>183 ta duo va zikr, saqlangan oyatlar, qidiruv, qorilar tilovati va takrorlash</item>
     </string-array>
 </resources>

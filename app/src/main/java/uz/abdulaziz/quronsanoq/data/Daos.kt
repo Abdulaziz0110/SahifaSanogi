@@ -129,3 +129,78 @@ interface ReadingDao {
     @Query("DELETE FROM page_readings")
     suspend fun clear()
 }
+
+@Dao
+interface BookmarkDao {
+
+    @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
+    suspend fun getAll(): List<BookmarkEntity>
+
+    @Query("SELECT * FROM bookmarks WHERE kind = :kind AND surah = :surah AND ayah = :ayah AND page = :page LIMIT 1")
+    suspend fun find(kind: Int, surah: Int, ayah: Int, page: Int): BookmarkEntity?
+
+    @Query("SELECT * FROM bookmarks WHERE kind = 0 AND surah = :surah AND ayah = :ayah LIMIT 1")
+    suspend fun findAyah(surah: Int, ayah: Int): BookmarkEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(bookmark: BookmarkEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(bookmarks: List<BookmarkEntity>)
+
+    @Query("DELETE FROM bookmarks WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("DELETE FROM bookmarks")
+    suspend fun clear()
+}
+
+@Dao
+interface HifzDao {
+
+    @Query("SELECT * FROM hifz_pages ORDER BY page ASC")
+    fun observeAll(): Flow<List<HifzEntity>>
+
+    @Query("SELECT * FROM hifz_pages ORDER BY page ASC")
+    suspend fun getAll(): List<HifzEntity>
+
+    @Query("SELECT * FROM hifz_pages WHERE page = :page LIMIT 1")
+    suspend fun get(page: Int): HifzEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(entity: HifzEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(entities: List<HifzEntity>)
+
+    @Query("DELETE FROM hifz_pages WHERE page IN (:pages)")
+    suspend fun delete(pages: List<Int>)
+
+    @Query("DELETE FROM hifz_pages")
+    suspend fun clear()
+}
+
+@Dao
+interface DuaDao {
+
+    @Query("SELECT duaId FROM dua_favorites ORDER BY addedAt DESC")
+    fun observeFavorites(): Flow<List<String>>
+
+    @Query("SELECT duaId FROM dua_favorites ORDER BY addedAt DESC")
+    suspend fun favorites(): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun add(favorite: DuaFavoriteEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addAll(favorites: List<DuaFavoriteEntity>)
+
+    @Query("DELETE FROM dua_favorites WHERE duaId = :id")
+    suspend fun remove(id: String)
+
+    @Query("DELETE FROM dua_favorites")
+    suspend fun clear()
+}

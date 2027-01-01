@@ -2,34 +2,10 @@
 <!-- tools/gen_theme.py yasaydi: qo'lda o'zgartirmang -->
 <resources>
     <color name="s_paper">#FBF7EC</color>
-    <color name="s_card">#FFFEFA</color>
-    <color name="s_card_alt">#F3ECDB</color>
-    <color name="s_line">#E2D8C4</color>
-    <color name="s_ink">#1F1B15</color>
-    <color name="s_ink_soft">#5E5648</color>
     <color name="s_cover">#0F4A3A</color>
     <color name="s_cover_deep">#0A3629</color>
     <color name="s_on_cover">#F7F0DC</color>
     <color name="s_on_cover_soft">#C9D8CF</color>
-    <color name="s_gold">#7A5B12</color>
     <color name="s_gold_bright">#E4C477</color>
-    <color name="s_gold_tint">#F4E6C2</color>
     <color name="s_accent">#0F6B52</color>
-    <color name="s_on_accent">#FFFFFF</color>
-    <color name="s_accent_tint">#DCEDE4</color>
-    <color name="s_ribbon">#A3222E</color>
-    <color name="s_on_ribbon">#FFFFFF</color>
-    <color name="s_ribbon_tint">#F6DCDC</color>
-    <color name="s_learning">#245F93</color>
-    <color name="s_learning_tint">#DCE8F4</color>
-    <color name="s_weak">#9A4716</color>
-    <color name="s_weak_tint">#F7E2D3</color>
-    <color name="s_done">#7A5B12</color>
-    <color name="s_done_tint">#F4E6C2</color>
-    <color name="s_error">#B3261E</color>
-    <color name="s_page_paper">#FFFCF3</color>
-    <color name="s_page_ink">#141210</color>
-    <color name="s_page_frame">#B58A2E</color>
-    <color name="s_page_highlight">#F2DF9E</color>
-    <color name="s_page_test">#E8DFC9</color>
 </resources>

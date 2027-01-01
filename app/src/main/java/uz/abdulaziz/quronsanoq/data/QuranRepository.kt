@@ -2,7 +2,10 @@ package uz.abdulaziz.quronsanoq.data
 
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
+import uz.abdulaziz.quronsanoq.engine.BackupBookmark
+import uz.abdulaziz.quronsanoq.engine.BackupCodec
 import uz.abdulaziz.quronsanoq.engine.BackupData
+import uz.abdulaziz.quronsanoq.engine.BackupHifz
 import uz.abdulaziz.quronsanoq.engine.BackupPage
 import uz.abdulaziz.quronsanoq.engine.BackupReading
 import uz.abdulaziz.quronsanoq.engine.BackupSession
@@ -15,6 +18,9 @@ class QuranRepository(
     private val pageDao = db.pageDao()
     private val sessionDao = db.sessionDao()
     private val readingDao = db.readingDao()
+    private val bookmarkDao = db.bookmarkDao()
+    private val hifzDao = db.hifzDao()
+    private val duaDao = db.duaDao()
 
     val pages: Flow<List<PageEntity>> = pageDao.observeAll()
     val sessions: Flow<List<SessionEntity>> = sessionDao.observeAll()
@@ -155,7 +161,7 @@ class QuranRepository(
         val s = settings.current
         return db.withTransaction {
             BackupData(
-                formatVersion = 2,
+                formatVersion = BackupCodec.CURRENT_VERSION,
                 exportedAt = now(),
                 targetCount = s.targetCount,
                 totalPages = s.totalPages,
@@ -167,7 +173,14 @@ class QuranRepository(
                 },
                 readings = readingDao.getAll().map {
                     BackupReading(it.sessionId, it.pageNumber, it.durationMillis, it.readAt)
-                }
+                },
+                bookmarks = bookmarkDao.getAll().map {
+                    BackupBookmark(it.kind, it.surah, it.ayah, it.page, it.note, it.color, it.createdAt)
+                },
+                hifz = hifzDao.getAll().map {
+                    BackupHifz(it.page, it.status, it.strength, it.lastReviewDay, it.memorizedDay, it.reviews, it.weak)
+                },
+                duaFavorites = duaDao.favorites()
             )
         }
     }
@@ -180,11 +193,12 @@ class QuranRepository(
             sessionDao.clear()
             pageDao.clear()
             val byNumber = data.pages.associateBy { it.pageNumber }
-            pageDao.insertAll((1..data.totalPages).map { n ->
+            val total = QuranLayout.STANDARD_PAGES
+            pageDao.insertAll((1..total).map { n ->
                 val p = byNumber[n]
                 PageEntity(
                     pageNumber = n,
-                    juz = QuranLayout.juzForPage(n, data.totalPages),
+                    juz = QuranLayout.juzForPage(n, total),
                     readCount = p?.readCount ?: 0,
                     lastUpdated = p?.lastUpdated ?: 0L
                 )
@@ -195,8 +209,22 @@ class QuranRepository(
             readingDao.insertAll(data.readings.map {
                 ReadingEntity(sessionId = it.sessionId, pageNumber = it.pageNumber, durationMillis = it.durationMillis, readAt = it.readAt)
             })
+            // v1/v2 zaxirada bu bo'limlar yo'q: hozirgi saqlanganlar va yodlash holati o'chirilmaydi.
+            if (data.formatVersion >= 3) {
+                bookmarkDao.clear()
+                hifzDao.clear()
+                duaDao.clear()
+                bookmarkDao.insertAll(data.bookmarks.map {
+                    BookmarkEntity(kind = it.kind, surah = it.surah, ayah = it.ayah, page = it.page, note = it.note, color = it.color, createdAt = it.createdAt)
+                })
+                hifzDao.upsertAll(data.hifz.filter { it.page in 1..QuranLayout.STANDARD_PAGES }.map {
+                    HifzEntity(it.page, it.status, it.strength, it.lastReviewDay, it.memorizedDay, it.reviews, it.weak)
+                })
+                val now = now()
+                duaDao.addAll(data.duaFavorites.mapIndexed { i, id -> DuaFavoriteEntity(id, now - i) })
+            }
         }
-        settings.setCoreValues(data.targetCount, data.totalPages, data.khatmCount, goal)
+        settings.setCoreValues(data.targetCount, data.khatmCount, goal)
         settings.juzMappingVersion = SettingsStore.CURRENT_JUZ_MAPPING_VERSION
     }
 

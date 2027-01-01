@@ -19,6 +19,9 @@ object DayMath {
 
     fun today(zone: ZoneId = zone()): LocalDate = LocalDate.now(zone)
 
+    /** Yodlash rejasi uchun kun raqami (1970-01-01 dan beri). */
+    fun epochDay(day: LocalDate = today()): Long = day.toEpochDay()
+
     /** Har bir kun uchun jami faol o'qish vaqti. */
     fun activeByDay(sessions: List<SessionEntity>, zone: ZoneId = zone()): Map<LocalDate, Long> {
         val map = HashMap<LocalDate, Long>()

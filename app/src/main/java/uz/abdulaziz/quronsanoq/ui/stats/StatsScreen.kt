@@ -1,40 +1,29 @@
 package uz.abdulaziz.quronsanoq.ui.stats
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -43,394 +32,170 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uz.abdulaziz.quronsanoq.R
 import uz.abdulaziz.quronsanoq.engine.DurationFormat
 import uz.abdulaziz.quronsanoq.engine.SpeedLevel
-import uz.abdulaziz.quronsanoq.ui.components.SectionCard
-import uz.abdulaziz.quronsanoq.ui.components.SectionTitle
-import uz.abdulaziz.quronsanoq.ui.components.StatTile
 import uz.abdulaziz.quronsanoq.ui.components.appViewModel
-import uz.abdulaziz.quronsanoq.ui.theme.NumberTextStyle
+import uz.abdulaziz.quronsanoq.ui.kit.NumberTile
+import uz.abdulaziz.quronsanoq.ui.kit.PaperTopBar
+import uz.abdulaziz.quronsanoq.ui.kit.SCard
+import uz.abdulaziz.quronsanoq.ui.kit.SDivider
+import uz.abdulaziz.quronsanoq.ui.kit.SRow
+import uz.abdulaziz.quronsanoq.ui.kit.SecondaryButton
+import uz.abdulaziz.quronsanoq.ui.kit.SectionTitle
+import uz.abdulaziz.quronsanoq.ui.kit.minutesText
+import uz.abdulaziz.quronsanoq.ui.theme.Sahifa
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StatsScreen(contentPadding: PaddingValues, onOpenPage: (Int) -> Unit) {
+fun StatsScreen(onBack: () -> Unit, openSanoq: (Int) -> Unit) {
     val vm = appViewModel { StatsViewModel(it) }
-    val state by vm.state.collectAsStateWithLifecycle()
-
-    Scaffold(
-        modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.tab_stats)) }) }
-    ) { inner ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(inner),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            item(key = "level") { LevelCard(state) }
-            item(key = "week") { WeekCard(state) }
-            item(key = "trend") { TrendCard(state) }
-            item(key = "heat") { HeatmapCard(state) }
-            item(key = "totals") { TotalsCard(state) }
-            item(key = "juz") { JuzCard(state) }
-            if (state.slowest.isNotEmpty()) {
-                item(key = "pages") { PageSpeedCard(state, onOpenPage) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun levelName(level: SpeedLevel): String = stringResource(
-    when (level) {
-        SpeedLevel.BEGINNER -> R.string.level_beginner
-        SpeedLevel.DEVELOPING -> R.string.level_developing
-        SpeedLevel.CONFIDENT -> R.string.level_confident
-        SpeedLevel.FLUENT -> R.string.level_fluent
-        SpeedLevel.MASTER -> R.string.level_master
-    }
-)
-
-@Composable
-private fun LevelCard(state: StatsUiState) {
-    SectionCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
-        Text(
-            text = stringResource(R.string.stats_level_title),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-        val level = state.level
-        if (level == null) {
-            Text(
-                text = stringResource(R.string.stats_level_unknown),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Text(
-                text = stringResource(R.string.stats_level_need, state.monthSamples, 5),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            return@SectionCard
-        }
-        Text(
-            text = levelName(level),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-        Spacer(Modifier.height(10.dp))
-        Row {
-            StatTile(
-                label = stringResource(R.string.stats_avg_month),
-                value = state.monthAvgMillis?.let { DurationFormat.clock(it) } ?: stringResource(R.string.dash),
-                modifier = Modifier.weight(1f)
-            )
-            val change = state.changePercent
-            StatTile(
-                label = stringResource(R.string.stats_change),
-                value = when {
-                    change == null -> stringResource(R.string.dash)
-                    change <= 0 -> stringResource(R.string.percent_faster, -change)
-                    else -> stringResource(R.string.percent_slower, change)
-                },
-                modifier = Modifier.weight(1f),
-                accent = MaterialTheme.colorScheme.tertiary
-            )
-        }
-        val next = level.nextThresholdSeconds
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = if (next == null) {
-                stringResource(R.string.stats_level_top)
-            } else {
-                stringResource(R.string.stats_level_next, DurationFormat.clock(next * 1000L))
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-        )
-        Text(
-            text = stringResource(R.string.summary_tajweed_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-        )
-    }
-}
-
-@Composable
-private fun WeekCard(state: StatsUiState) {
-    val weekdays = stringArrayResource(R.array.weekday_short)
-    val barColor = MaterialTheme.colorScheme.primary
-    val doneColor = MaterialTheme.colorScheme.tertiary
-    val goalColor = MaterialTheme.colorScheme.outline
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    SectionCard {
-        SectionTitle(stringResource(R.string.stats_week_title))
-        Text(
-            text = stringResource(R.string.stats_week_hint, state.goalMinutes),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(12.dp))
-        val maxMinutes = maxOf(state.goalMinutes.toLong(), state.week.maxOfOrNull { it.minutes } ?: 0L, 1L)
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(140.dp)
-        ) {
-            val n = state.week.size.coerceAtLeast(1)
-            val slot = size.width / n
-            val barWidth = slot * 0.56f
-            state.week.forEachIndexed { i, bar ->
-                val left = i * slot + (slot - barWidth) / 2f
-                drawRoundRect(
-                    color = trackColor,
-                    topLeft = Offset(left, 0f),
-                    size = Size(barWidth, size.height),
-                    cornerRadius = CornerRadius(barWidth / 3f)
-                )
-                val h = size.height * (bar.minutes.toFloat() / maxMinutes.toFloat())
-                if (h > 0f) {
-                    drawRoundRect(
-                        color = if (bar.minutes >= state.goalMinutes) doneColor else barColor,
-                        topLeft = Offset(left, size.height - h),
-                        size = Size(barWidth, h),
-                        cornerRadius = CornerRadius(barWidth / 3f)
-                    )
+    val s by vm.state.collectAsStateWithLifecycle()
+    val c = Sahifa.colors
+    Column(Modifier.fillMaxSize()) {
+        PaperTopBar(stringResource(R.string.stats_title), onBack)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+            SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                Row {
+                    NumberTile(minutesText(s.totalMillis / 60_000L), stringResource(R.string.stats_total_time), Modifier.weight(1f))
+                    NumberTile(s.totalReadings.toString(), stringResource(R.string.stats_total_readings), Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(14.dp))
+                Row {
+                    NumberTile(stringResource(R.string.days_n, s.streak.current), stringResource(R.string.stats_streak), Modifier.weight(1f), color = c.gold)
+                    NumberTile(stringResource(R.string.days_n, s.streak.longest), stringResource(R.string.stats_longest), Modifier.weight(1f))
                 }
             }
-            val goalY = size.height * (1f - state.goalMinutes.toFloat() / maxMinutes.toFloat())
-            drawLine(
-                color = goalColor,
-                start = Offset(0f, goalY),
-                end = Offset(size.width, goalY),
-                strokeWidth = 2.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))
-            )
-        }
-        Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth()) {
-            state.week.forEach { bar ->
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+
+            SectionTitle(stringResource(R.string.stats_speed))
+            SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                val level = s.level
+                Text(
+                    if (level != null) stringArrayResource(R.array.speed_levels)[level.ordinal] else stringResource(R.string.stats_level_unknown),
+                    style = Sahifa.type.heading, color = c.ink
+                )
+                Text(
+                    if (s.monthAvgMillis != null) stringResource(R.string.stats_avg_page, DurationFormat.clock(s.monthAvgMillis ?: 0L), s.monthSamples)
+                    else stringResource(R.string.stats_need_samples, s.monthSamples),
+                    style = Sahifa.type.label, color = c.inkSoft
+                )
+                val change = s.changePercent
+                if (change != null) {
+                    Spacer(Modifier.height(6.dp))
                     Text(
-                        text = bar.minutes.toString(),
-                        style = MaterialTheme.typography.labelMedium.merge(NumberTextStyle)
-                    )
-                    Text(
-                        text = weekdays[bar.day.dayOfWeek.value - 1],
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        if (change <= 0) stringResource(R.string.stats_faster, -change) else stringResource(R.string.stats_slower, change),
+                        style = Sahifa.type.bodyStrong, color = if (change <= 0) c.done else c.weak
                     )
                 }
+                if (level != null && level != SpeedLevel.MASTER) {
+                    val next = level.nextThresholdSeconds
+                    if (next != null) Text(stringResource(R.string.stats_next_level, next), style = Sahifa.type.small, color = c.inkSoft)
+                }
             }
-        }
-    }
-}
 
-@Composable
-private fun TrendCard(state: StatsUiState) {
-    val lineColor = MaterialTheme.colorScheme.primary
-    val gridColor = MaterialTheme.colorScheme.outlineVariant
-    val pointColor = MaterialTheme.colorScheme.tertiary
-    SectionCard {
-        SectionTitle(stringResource(R.string.stats_trend_title))
-        Text(
-            text = stringResource(R.string.stats_trend_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(12.dp))
-        val points = state.trend
-        if (points.size < 2) {
-            Text(
-                text = stringResource(R.string.stats_trend_empty),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            return@SectionCard
-        }
-        val minV = points.minOf { it.averageMillis }
-        val maxV = points.maxOf { it.averageMillis }
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(150.dp)
-        ) {
-            val pad = 8.dp.toPx()
-            val w = size.width - pad * 2
-            val h = size.height - pad * 2
-            for (k in 0..3) {
-                val y = pad + h * k / 3f
-                drawLine(gridColor, Offset(pad, y), Offset(pad + w, y), strokeWidth = 1.dp.toPx())
-            }
-            val span = (maxV - minV).coerceAtLeast(1L).toFloat()
-            val path = Path()
-            val coords = points.mapIndexed { i, p ->
-                val x = pad + w * i / (points.size - 1).toFloat()
-                val y = pad + h * (1f - (p.averageMillis - minV).toFloat() / span)
-                Offset(x, y)
-            }
-            coords.forEachIndexed { i, o -> if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y) }
-            drawPath(path, lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
-            coords.forEach { drawCircle(pointColor, radius = 4.dp.toPx(), center = it) }
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.stats_trend_range, DurationFormat.clock(minV), DurationFormat.clock(maxV)),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-@Composable
-private fun HeatmapCard(state: StatsUiState) {
-    val empty = MaterialTheme.colorScheme.surfaceContainerHighest
-    val full = MaterialTheme.colorScheme.primary
-    SectionCard {
-        SectionTitle(stringResource(R.string.stats_heat_title))
-        Text(
-            text = stringResource(R.string.stats_heat_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(12.dp))
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(12f / 7f)
-        ) {
-            val cols = 12
-            val rows = 7
-            val gap = 3.dp.toPx()
-            val cell = minOf((size.width - gap * (cols - 1)) / cols, (size.height - gap * (rows - 1)) / rows)
-            state.heatmap.forEachIndexed { i, c ->
-                if (c.inFuture) return@forEachIndexed
-                val col = i / rows
-                val row = i % rows
-                val color = if (c.fraction <= 0f) empty else lerp(empty, full, 0.25f + 0.75f * c.fraction)
-                drawRoundRect(
-                    color = color,
-                    topLeft = Offset(col * (cell + gap), row * (cell + gap)),
-                    size = Size(cell, cell),
-                    cornerRadius = CornerRadius(cell / 4f)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TotalsCard(state: StatsUiState) {
-    SectionCard {
-        Row {
-            StatTile(
-                label = stringResource(R.string.stats_streak_now),
-                value = state.streak.current.toString(),
-                modifier = Modifier.weight(1f),
-                accent = MaterialTheme.colorScheme.tertiary
-            )
-            StatTile(
-                label = stringResource(R.string.stats_streak_best),
-                value = state.streak.longest.toString(),
-                modifier = Modifier.weight(1f)
-            )
-        }
-        Spacer(Modifier.height(14.dp))
-        Row {
-            StatTile(
-                label = stringResource(R.string.stats_total_time),
-                value = stringResource(
-                    R.string.hours_minutes,
-                    state.totalMillis / 3_600_000L,
-                    (state.totalMillis / 60_000L) % 60L
-                ),
-                modifier = Modifier.weight(1f)
-            )
-            StatTile(
-                label = stringResource(R.string.stats_total_readings),
-                value = state.totalReadings.toString(),
-                modifier = Modifier.weight(1f),
-                accent = MaterialTheme.colorScheme.secondary
-            )
-        }
-    }
-}
-
-@Composable
-private fun JuzCard(state: StatsUiState) {
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    val done = MaterialTheme.colorScheme.primary
-    SectionCard {
-        SectionTitle(stringResource(R.string.stats_juz_title))
-        Spacer(Modifier.height(10.dp))
-        state.juz.chunked(6).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                row.forEach { j ->
-                    val bg = lerp(track, done, j.fraction)
-                    val fg = if (j.fraction > 0.55f) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(1f)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(bg),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(j.juz.toString(), style = MaterialTheme.typography.titleSmall, color = fg)
-                            Text(
-                                text = stringResource(R.string.percent_value, (j.fraction * 100f).toInt()),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = fg,
-                                textAlign = TextAlign.Center
-                            )
+            SectionTitle(stringResource(R.string.stats_week))
+            SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                val days = stringArrayResource(R.array.weekdays_short)
+                val max = (s.week.maxOfOrNull { it.minutes } ?: 0L).coerceAtLeast(s.goalMinutes.toLong()).coerceAtLeast(1L)
+                val goal = s.goalMinutes.toFloat() / max
+                val bar = c.accent
+                val track = c.cardAlt
+                val goalColor = c.gold
+                Canvas(Modifier.fillMaxWidth().height(140.dp)) {
+                    val n = s.week.size.coerceAtLeast(1)
+                    val slot = size.width / n
+                    val bw = slot * 0.5f
+                    for ((i, d) in s.week.withIndex()) {
+                        val x = slot * i + (slot - bw) / 2
+                        drawRoundRect(track, Offset(x, 0f), Size(bw, size.height), CornerRadius(bw / 2))
+                        val h = size.height * (d.minutes.toFloat() / max)
+                        if (h > 0f) drawRoundRect(bar, Offset(x, size.height - h), Size(bw, h), CornerRadius(bw / 2))
+                    }
+                    val gy = size.height * (1f - goal)
+                    drawLine(goalColor, Offset(0f, gy), Offset(size.width, gy), strokeWidth = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 10f)))
+                }
+                Row(Modifier.fillMaxWidth()) {
+                    for (d in s.week) {
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(d.minutes.toString(), style = Sahifa.type.small, color = c.ink, textAlign = TextAlign.Center)
+                            Text(days[d.day.dayOfWeek.value - 1], style = Sahifa.type.small, color = c.inkSoft, textAlign = TextAlign.Center)
                         }
                     }
                 }
+                Text(stringResource(R.string.stats_goal_line, s.goalMinutes), style = Sahifa.type.small, color = c.gold, modifier = Modifier.padding(top = 6.dp))
             }
-            Spacer(Modifier.height(6.dp))
+
+            SectionTitle(stringResource(R.string.stats_heatmap))
+            SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                val empty = c.cardAlt
+                val full = c.accent
+                Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+                    val cols = 12
+                    val rows = 7
+                    val gap = 3.dp.toPx()
+                    val cell = minOf((size.width - gap * (cols - 1)) / cols, (size.height - gap * (rows - 1)) / rows)
+                    for ((i, h) in s.heatmap.withIndex()) {
+                        val col = i / 7
+                        val row = i % 7
+                        if (h.inFuture) continue
+                        val color = if (h.fraction <= 0f) empty else full.copy(alpha = 0.25f + 0.75f * h.fraction)
+                        drawRoundRect(color, Offset(col * (cell + gap), row * (cell + gap)), Size(cell, cell), CornerRadius(3.dp.toPx()))
+                    }
+                }
+                Text(stringResource(R.string.stats_heatmap_legend), style = Sahifa.type.small, color = c.inkSoft, modifier = Modifier.padding(top = 6.dp))
+            }
+
+            if (s.slowest.isNotEmpty()) {
+                SectionTitle(stringResource(R.string.stats_slowest))
+                SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), padding = 0.dp) {
+                    for ((i, p) in s.slowest.withIndex()) {
+                        if (i > 0) SDivider(inset = 18.dp)
+                        SRow(
+                            title = stringResource(R.string.page_n, p.page),
+                            trailing = { Text(DurationFormat.clock(p.averageMillis), style = Sahifa.type.bodyStrong, color = c.weak) },
+                            onClick = { openSanoq(p.page) },
+                            minHeight = 54.dp
+                        )
+                    }
+                }
+            }
+            if (s.fastest.isNotEmpty()) {
+                SectionTitle(stringResource(R.string.stats_fastest))
+                SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), padding = 0.dp) {
+                    for ((i, p) in s.fastest.withIndex()) {
+                        if (i > 0) SDivider(inset = 18.dp)
+                        SRow(
+                            title = stringResource(R.string.page_n, p.page),
+                            trailing = { Text(DurationFormat.clock(p.averageMillis), style = Sahifa.type.bodyStrong, color = c.done) },
+                            onClick = { openSanoq(p.page) },
+                            minHeight = 54.dp
+                        )
+                    }
+                }
+            }
+
+            SectionTitle(stringResource(R.string.stats_juz))
+            SCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                val done = c.done
+                val track = c.cardAlt
+                Canvas(Modifier.fillMaxWidth().height(80.dp)) {
+                    val n = 30
+                    val gap = 3.dp.toPx()
+                    val w = (size.width - gap * (n - 1)) / n
+                    for ((i, j) in s.juz.withIndex()) {
+                        val x = i * (w + gap)
+                        drawRoundRect(track, Offset(x, 0f), Size(w, size.height), CornerRadius(w / 2))
+                        val h = size.height * j.fraction
+                        if (h > 0f) drawRoundRect(done, Offset(x, size.height - h), Size(w, h), CornerRadius(w / 2))
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("1", style = Sahifa.type.small, color = c.inkSoft)
+                    Text(stringResource(R.string.stats_juz_sub), style = Sahifa.type.small, color = c.inkSoft)
+                    Text("30", style = Sahifa.type.small, color = c.inkSoft)
+                }
+            }
+            SecondaryButton(
+                stringResource(R.string.sanoq_title), { openSanoq(0) },
+                Modifier.fillMaxWidth().padding(16.dp), icon = R.drawable.ic_grid
+            )
+            Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars).width(1.dp))
         }
-    }
-}
-
-@Composable
-private fun PageSpeedCard(state: StatsUiState, onOpenPage: (Int) -> Unit) {
-    SectionCard {
-        SectionTitle(stringResource(R.string.stats_slowest_title))
-        Text(
-            text = stringResource(R.string.stats_slowest_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(Modifier.height(6.dp))
-        state.slowest.forEach { PageSpeedRow(it, onOpenPage) }
-        Spacer(Modifier.height(12.dp))
-        SectionTitle(stringResource(R.string.stats_fastest_title))
-        Spacer(Modifier.height(6.dp))
-        state.fastest.forEach { PageSpeedRow(it, onOpenPage) }
-    }
-}
-
-@Composable
-private fun PageSpeedRow(item: PageSpeed, onOpenPage: (Int) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .clickable { onOpenPage(item.page) }
-            .padding(vertical = 8.dp, horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = stringResource(R.string.detail_title, item.page),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            text = DurationFormat.clock(item.averageMillis),
-            style = MaterialTheme.typography.titleMedium.merge(NumberTextStyle),
-            color = MaterialTheme.colorScheme.primary
-        )
     }
 }

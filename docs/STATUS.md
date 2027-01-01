@@ -1,37 +1,51 @@
-# Sahifa Sanog'i 2.0 — holat
+# Sahifa Sanog'i 3.0 — holat
 
-Belgilar: **VERIFIED** — kompilyatsiya qilinib testlar bilan tekshirilgan; **IMPLEMENTED-UNVERIFIED** — kod yozilgan, statik tekshiruvdan o'tgan, lekin Android build/qurilmada hali sinalmagan; **NOT-IMPLEMENTED** — qilinmagan.
+Belgilar: **VERIFIED** — shu yerda yoki GitHub Actions'da test/yig'ish bilan tekshirilgan; **IMPLEMENTED-UNVERIFIED** — kod yozilgan, kompilyatsiya va emulyatorsiz rasmlardan o'tgan, lekin haqiqiy telefonda sinalmagan; **NOT-IMPLEMENTED** — qilinmagan.
 
-## VERIFIED (kotlinc 2.1.0 + JUnit, 27 test)
-- Haqiqiy juz taqsimoti (604 betlik Madina mushafi): 1-, 7-, 11-juz 21 bet; 6-, 10-juz 19 bet; 30-juz 23 bet; qolganlari 20 bet. Boshqa bet soni uchun nisbiy taqsimot.
-- Sekundomer mantig'i: pauza vaqti hisobga olinmaydi, o'qishni bekor qilish vaqtni qaytaradi.
-- Mashq rejasi: betlar oralig'i, takrorlar, mushaf oxiridan 1-betga o'tish, bekor qilish.
-- Statistika: o'rtacha/mediana/eng tez, 5 soniyadan qisqa tasodifiy bosishlar hisobga olinmaydi, tezlik darajasi, foizdagi o'zgarish, kunlik va bet bo'yicha o'rtachalar.
-- Seriya (streak): bugun bajarilmagan bo'lsa kechadan sanaladi, eng uzun seriya, oy chegarasi.
-- Zaxira formati: eski ilova (Gson) fayllari o'qiladi, yangi v2 format to'liq qaytadi, buzuq fayllar rad etiladi.
-- Statik tekshiruv (`tools/verify.py`): barcha R.string kalitlari, format argumentlari soni va turi, ichki importlar, opt-in'lar, BOM/NBSP, taqiqlangan konstruksiyalar, Room migration, yml ASCII — 0 xato.
+## VERIFIED
 
-## VERIFIED (GitHub Actions, build-3)
-- `:app:assembleRelease` — APK yig'ildi va doimiy kalit bilan imzolandi (release `build-3`).
-- `:core:engine:test` va `:app:testReleaseUnitTest` — o'tdi.
-- `:app:lintRelease` — 0 xato (vidjetdagi RestrictedApi xatosi tuzatildi).
+### Mantiq (`:core:engine`, 43 ta JUnit test)
+- Haqiqiy juz taqsimoti (604 betlik Madina mushafi), sekundomer, mashq rejasi, statistika, seriya.
+- Zaxira formati: eski ilova (Gson) fayllari, v2 va yangi v3 (xatcho'plar, hifz holati, sevimli duolar) to'liq qaytadi, buzuq fayl rad etiladi.
+- Arabcha matnni normallashtirish (harakatlarsiz, alif/ya/ta-marbuta shakllari) — Python'dagi baza yasovchi bilan 624 qatorli moslik testi.
+- Qidiruv so'rovlari: `2:255`, `45-bet`, `30-juz`, sura nomi (lotin/arab), o'zbekcha va arabcha so'z.
+- Mushaf qatorini kenglik bo'yicha tekislash (geometriya).
+- Hifz rejasi: yangi dars (sabaq), yaqin takror (7 kun), eski takror (oraliqlar 1-2-4-7-12-20-30 kun), baholash, zaif betlar.
+- Sinov: savol tanlash, "qaysi sura?" variantlari, javobda keyingi oyatlar soni.
+- Qori tilovati rejasi (oyat va oraliqni takrorlash, basmala qo'shish; Fotiha va Tavbada yo'q).
+- Yangilanish: `version.json` tahlili (SHA-256, versiya), 6 soatlik tekshiruv oralig'i.
+- `duas.json`: 183 duo, 14 bo'lim, takror id yo'q, Qur'on oyatlari havolasi to'g'ri.
 
-## IMPLEMENTED-UNVERIFIED (kompilyatsiya qilingan, qurilmada hali sinalmagan)
-- Compose + Material 3 yangi dizayn (zumrad/oltin/qog'oz palitra, tungi rejim).
-- Bugun ekrani: kunlik vaqt maqsadi halqasi (standart 60 daqiqa), seriya, davom etish, tezlik, umumiy holat, e'tibor talab betlar, zaxira ogohlantirishi.
-- Mashq: reja tuzish, katta "O'qidim" tugmasi, har bir o'qish vaqti, bet o'rtachasiga nisbatan farq, pauza, bekor qilish, ekran o'chmaydi, yakuniy xulosa.
-- Betlar: to'r, juz filtri, qidiruv, ko'p tanlash, +1/qiymat/oraliq, bet kartasi (sekundomer tarixi bilan).
-- Statistika: daraja, 7 kunlik ustunlar, 30 kunlik tezlik grafigi, 12 haftalik kalendar, juzlar xaritasi, sekin/tez betlar.
-- Sozlamalar: maqsadlar, kunlik eslatma (WorkManager, bildirishnoma ruxsati tekshiriladi), eksport/import, avto-zaxira fayli (har kuni), xavfsizlik nusxalari (oxirgi 5 ta), TOZALASH bilan nolga tushirish.
-- Bosh ekran vidjeti (Glance): bugungi daqiqalar va seriya.
-- Room 1 -> 2 migration (pages jadvali o'zgarmaydi, ikki yangi jadval).
-- Android Auto Backup qoidalari (baza + sozlamalar Google hisobiga).
+### Ma'lumot
+- `quran.db`: 604 bet, 6236 oyat, 114 sura; har betning 15 qatori quran.com V1 (1405-h. Madina mushafi) joylashuvidan, matn KFGQPC Hafs; o'zbekcha tarjima — Muhammad Sodiq Muhammad Yusuf.
+- Duolar matni `tools/duas/build_duas.py` bilan ochiq bazadan olingan va tozalangan (NFC, tatvilsiz); qunut, saharlik, iftorlik va Qadr kechasi duolari qo'shimcha manbalar bilan solishtirilgan.
+
+### Android
+- Room 2 → 3 migratsiyasi: Robolectric testida eski v2 baza (aynan eski sxema) ochilib, betlar, o'qishlar va sessiyalar saqlangani tekshirildi.
+- `:app:compileDebugKotlin`, `:app:assembleRelease`, `:app:lintRelease` — shu yerda o'tdi (GitHub Actions natijasi pastda).
+- Emulyatorsiz rasmlar (Robolectric, `Shots.kt`): yorug', qorong'i, 320 dp + 130% yozuv, klaviatura ochiq (qidiruv), bo'sh holat — hamma asosiy ekran.
+- `tools/verify.py`: R.string kalitlari, format argumentlari, importlar, opt-in'lar, taqiqlangan konstruksiyalar, PendingIntent, yml ASCII, repoda sir yo'qligi — 0 xato.
+
+## IMPLEMENTED-UNVERIFIED (telefonda sinalmagan)
+- Mushaf o'quvchi: 604 bet varaqlash (o'ngdan chapga), oyatni bosib turish varag'i (saqlash, nusxalash, tinglash, tarjima), tarjima sahifasi, kunduzgi/sepiya/tungi bet, ekran o'chmasligi.
+- Aniq bosma mushaf: 604 bet shrifti (QCF V1) yuklab olish — foizli, uzilsa davom etadi, SHA-256 tekshiriladi. Shrift to'plami GitHub Release `mushaf-v1`'da.
+- Yodlash sinovi (yashirish rejimi): so'zma-so'z yoki oyatma-oyat ochish, baholash.
+- Qori tilovati: 10 qori, oyat/oraliq takrori, oyatni kuzatib belgilash, bildirishnomada boshqaruv, internetsiz eshitish uchun kesh.
+- Hifz: kunlik reja, xarita (604 bet), sinov, reja sozlamalari.
+- Duolar: bo'limlar, varaqlash, sanagich (tebranish bilan), sevimlilar, qidiruv, nusxalash/ulashish.
+- O'zi yangilanish: ochilganda (6 soatda bir) tekshiradi, fonda yuklaydi, Android 12+ da so'ramasdan o'rnatadi (`USER_ACTION_NOT_REQUIRED`), ilova ishlatilayotganda o'rnatmaydi, o'rnatishdan oldin avtomatik zaxira oladi. "Nima yangi" oynasi, "Muammoni nusxalash" tugmasi.
+- Vidjet, kunlik eslatma, faylga zaxira va avto-zaxira (eski funksiyalar, yangi ko'rinishda).
 
 ## NOT-IMPLEMENTED
-- Google Drive API orqali to'g'ridan-to'g'ri sinxron (Google hisobiga kirish talab qiladi). O'rniga: tizim fayl oynasi orqali Drive'dagi faylga eksport va avto-zaxira. Drive provayderi faylni qayta yozishga ruxsat bermasa, ilova buni "avto-zaxira yozilmadi" deb ko'rsatadi.
+- Tajvid ranglari va so'zma-so'z tilovat belgisi (faqat oyat darajasida belgilanadi).
+- Google Drive API orqali to'g'ridan-to'g'ri sinxron (o'rniga tizim fayl oynasi orqali Drive'ga zaxira).
+- Boshqa tillardagi tarjimalar (faqat o'zbekcha).
 
-## Muhim: eski ilovadan o'tish
-Eski APK GitHub runner'ning tasodifiy debug kaliti bilan imzolangan. Yangi APK doimiy kalit bilan imzolanadi, shuning uchun ustidan o'rnatib bo'lmaydi:
-1. Eski ilovada **Sozlamalar -> Faylga eksport** (Google Drive'ga).
-2. Eski ilovani o'chiring, yangisini o'rnating.
-3. **Sozlamalar -> Zaxiradan tiklash** — eski fayl to'liq qabul qilinadi, juzlar to'g'ri qayta hisoblanadi.
+## Hujjatlashtirilgan istisno
+- `update/Updater.kt`: PackageInstaller natijasi uchun PendingIntent Android 12+ da `FLAG_MUTABLE` — tizim o'rnatish holatini shu intentga yozadi, IMMUTABLE bo'lsa natija kelmaydi. Intent ilovaning o'z qabul qiluvchisiga aniq (explicit) yo'naltirilgan.
+
+## Ruxsatlar
+- `INTERNET` yangi qo'shildi: tilovat audiosi, aniq mushaf shrifti va yangilanish uchun. Qur'on matni, tarjima va duolar ilova ichida, internetsiz ishlaydi.
+
+## 2.0 dan o'tish
+- 3.0 xuddi shu kalit bilan imzolanadi, shuning uchun 2.0 ustidan o'rnatiladi va ma'lumot saqlanadi (Room 2 → 3 migratsiyasi). 2.0 da yangilovchi yo'q, shuning uchun birinchi marta qo'lda o'rnatiladi, keyingilari o'zi keladi.

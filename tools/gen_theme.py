@@ -117,12 +117,15 @@ def main():
     if bad:
         sys.exit(1)
 
-    # XML (eski oynalar, tizim paneli, vidjet)
+    # XML (tizim oynasi mavzusi, vidjet): faqat XML'da ishlatiladigan ranglar
+    XML_KEYS = {"paper", "accent", "cover", "coverDeep", "onCover", "onCoverSoft", "goldBright"}
     for folder, pal in (("values", LIGHT), ("values-night", DARK)):
         d = os.path.join(ROOT, "app", "src", "main", "res", folder)
         os.makedirs(d, exist_ok=True)
         lines = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- tools/gen_theme.py yasaydi: qo'lda o'zgartirmang -->", "<resources>"]
         for k, v in pal.items():
+            if k not in XML_KEYS:
+                continue  # Compose o'zi Palette.kt'dan oladi; XML'ga faqat ishlatiladiganlari
             snake = "".join("_" + c.lower() if c.isupper() else c for c in k)
             lines.append(f'    <color name="s_{snake}">{v}</color>')
         lines.append("</resources>")

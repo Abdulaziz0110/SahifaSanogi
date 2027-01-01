@@ -34,15 +34,21 @@ Kontrast: `tools/gen_theme.py` 30 juftni tekshiradi, hammasi ≥ 4.5:1.
 
 ## Ekranlar ro'yxati va holati
 
-- [x] Engine: qidiruv, mushaf joylashuvi, hifz rejasi, sinov, audio reja, yangilanish, duolar, zaxira v3 (41+ test)
+- [x] Engine: qidiruv, mushaf joylashuvi, hifz rejasi, sinov, audio reja, yangilanish, duolar, zaxira v3 (42 test)
 - [x] Ma'lumot: quran.db (604 bet, 6236 oyat, tarjima), duas.json (183 duo)
-- [ ] Dizayn to'plami (Theme, tugma, karta, qator, varaq, lenta, menyu)
-- [ ] Bugun
-- [ ] Qur'on: suralar / juzlar / saqlanganlar / qidiruv
-- [ ] O'quvchi (mushaf beti, oyat varag'i, yashirish rejimi, audio, ko'rinish)
-- [ ] Hifz: reja, xarita, sinov
-- [ ] Duolar: bo'limlar, duo, sanagich, sevimlilar
-- [ ] Sanoq (eski Betlar), Mashq (haqiqiy bet bilan), Statistika, Sozlamalar
-- [ ] Dialoglar, vidjet, ilova belgisi
-- [ ] Yangilovchi, Nima yangi, Muammoni nusxalash
-- [ ] Rasmlar: yorug', qorong'i, klaviatura, katta yozuv, 320 dp, bo'sh, yuklanish, xato
+- [x] Dizayn to'plami: `ui/kit/Kit.kt` (tugma, karta, qator, varaq, lenta, halqa, chip, qidiruv maydoni, bo'sh holat, dialog), `ui/kit/Nav.kt` (muqova menyusi)
+- [x] Bugun
+- [x] Qur'on: suralar / juzlar / saqlanganlar / qidiruv
+- [x] O'quvchi: mushaf beti (Canvas), oyat varag'i, yashirish rejimi, audio paneli, ko'rinish varag'i, tarjima
+- [x] Hifz: reja, xarita, sinov (3 xil savol)
+- [x] Duolar: bo'limlar, duo (varaqlash, sanagich), sevimlilar, qidiruv
+- [x] Sanoq (eski Betlar), Mashq (haqiqiy bet bilan), Statistika, Sozlamalar
+- [x] Dialoglar (SahifaDialog), vidjet, ilova belgisi (gen_launcher.py)
+- [x] Yangilovchi, Nima yangi, Muammoni nusxalash
+- [ ] Rasmlar: yorug', qorong'i, klaviatura, katta yozuv + 320 dp, bo'sh — Robolectric (`Shots.kt`, har klass alohida JVM)
+
+## Ishni davom ettirish
+
+1. `python3 tools/verify.py` — 0 xato bo'lishi kerak.
+2. `gradle :core:engine:test :app:assembleRelease :app:lintRelease`
+3. Rasmlar: `gradle -Probo=1 -ProboRepo=<google mirror> -Pshots=/papka :app:testDebugUnitTest --tests '*Shots*'`
