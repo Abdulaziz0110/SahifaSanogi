@@ -249,8 +249,9 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      # Robolectric android-all jars come from Google's Maven Central mirror (Maven Central often answers 429).
       - name: Screenshots
-        run: gradle -Probo=1 "-Pshots=$GITHUB_WORKSPACE/shots" :app:testDebugUnitTest --tests '*Shots*' --no-daemon
+        run: gradle -Probo=1 "-ProboRepo=https://maven-central.storage-download.googleapis.com/maven2/" "-Pshots=$GITHUB_WORKSPACE/shots" :app:testDebugUnitTest --tests '*Shots*' --no-daemon
 
       - name: Upload screenshots
         if: always()
